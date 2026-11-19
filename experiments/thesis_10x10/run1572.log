@@ -1,0 +1,4908 @@
+============================================================
+  TRACK-MDP  —  RECTANGULAR GRID TRAINING
+============================================================
+  Run number  : 1572
+  Grid        : 10 rows × 10 cols (100 cells)
+  Iterations  : 2800
+  Eval every  : 10
+  Mode        : train + eval (from scratch)
+
+  Grid       : 10 rows × 10 cols  (100 cells)
+  num_trans  : 4
+  movement   : moore   max_sensors (k): 9   seed: 1   train ep cap: none   sensor budget: none
+  missing_state = 201
+  cum_probs  : [0.2817, 0.5633, 0.845, 0.995]
+2026-11-18 21:42:01,210	INFO worker.py:2013 -- Started a local Ray instance.
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+2026-11-18 21:42:07,064	WARNING training_grid_rect.py:325 -- DeprecationWarning: `build` has been deprecated. Use `AlgorithmConfig.build_algo` instead. This will raise an error in the future!
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm.py:527: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+`UnifiedLogger` will be removed in Ray 2.7.
+  return UnifiedLogger(config, logdir, loggers=None)
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `JsonLogger interface is deprecated in favor of the `ray.tune.json.JsonLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `CSVLogger interface is deprecated in favor of the `ray.tune.csv.CSVLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `TBXLogger interface is deprecated in favor of the `ray.tune.tensorboardx.TBXLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+[2026-11-18 21:42:07,136 E 1880325 1880325] core_worker.cc:2232: Actor with class name: 'RolloutWorker' and ID: '2b6cdedd13c1c9dff0c85f0e01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+2026-11-18 21:42:15,963	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+Starting from checkpoint: /home/hari/Documents/Projects/trackmdp-iobt/experiments/thesis_10x10/general_base/agent_run1580_ppo/best
+2026-11-18 21:42:15,989	INFO trainable.py:578 -- Restored on 192.168.4.116 from checkpoint: Checkpoint(filesystem=local, path=/home/hari/Documents/Projects/trackmdp-iobt/experiments/thesis_10x10/general_base/agent_run1580_ppo/best)
+
+Training for 2800 iterations (eval every 10) ...
+
+  Detector: transition streams (784), delta_F 0.01, warm restart to /home/hari/Documents/Projects/trackmdp-iobt/experiments/thesis_10x10/general_base/agent_run1580_ppo/best
+
+  >>> movement model O0 (model 0) active in 5 worker envs + eval env
+
+2026-11-18 21:42:16,026	WARNING training_grid_rect.py:132 -- DeprecationWarning: `compute_single_action` has been deprecated. `Algorithm.compute_single_action` should no longer be used. Get the RLModule instance through `Algorithm.get_module([module ID])`, then compute actions through `RLModule.forward_inference({'obs': [obs batch]})`. This will raise an error in the future!
+
+  ── EVAL @ iter 0 (before training) ──
+     Accuracy    : 0.6878  (68.78%)  [upstream metric; tracked-only 59.59%]
+     Reward      : -360.175 ± 429.936
+     Ep length   : 190.8 steps
+     Sensors/step: 10.44
+
+2026-11-18 21:43:08,023	WARNING train_ops.py:114 -- DeprecationWarning: `ray.rllib.execution.train_ops.multi_gpu_train_one_step` has been deprecated. This will raise an error in the future!
+  iter     1/2800  reward=-394.697
+  iter     2/2800  reward=-509.316
+  iter     3/2800  reward=-539.167
+  iter     4/2800  reward=-563.866
+  iter     5/2800  reward=-509.343
+  iter     6/2800  reward=-501.541
+  iter     7/2800  reward=-522.836
+  iter     8/2800  reward=-468.487
+  iter     9/2800  reward=-460.498
+  iter    10/2800  reward=-438.928
+
+  ── EVAL @ iter 10 ──
+     Accuracy    : 0.7184  (71.84%)  [upstream metric; tracked-only 63.18%]
+     Reward      : -302.417 ± 292.282
+     Ep length   : 180.9 steps
+     Sensors/step: 9.77
+
+  ★ New best: 0.7184 (saved to ./agent_run1572_ppo/best)
+  iter    11/2800  reward=-461.805
+  iter    12/2800  reward=-411.598
+  iter    13/2800  reward=-379.574
+  iter    14/2800  reward=-386.602
+  iter    15/2800  reward=-408.833
+  iter    16/2800  reward=-369.042
+  iter    17/2800  reward=-362.881
+  iter    18/2800  reward=-362.312
+  iter    19/2800  reward=-332.026
+  iter    20/2800  reward=-374.038
+
+  ── EVAL @ iter 20 ──
+     Accuracy    : 0.7000  (70.00%)  [upstream metric; tracked-only 61.51%]
+     Reward      : -356.287 ± 360.739
+     Ep length   : 205.4 steps
+     Sensors/step: 10.08
+
+  iter    21/2800  reward=-380.258
+  iter    22/2800  reward=-382.023
+  iter    23/2800  reward=-361.873
+  iter    24/2800  reward=-356.673
+  iter    25/2800  reward=-391.167
+  iter    26/2800  reward=-386.418
+  iter    27/2800  reward=-397.888
+  iter    28/2800  reward=-444.736
+  iter    29/2800  reward=-378.702
+  iter    30/2800  reward=-375.737
+
+  ── EVAL @ iter 30 ──
+     Accuracy    : 0.7323  (73.23%)  [upstream metric; tracked-only 67.51%]
+     Reward      : -253.339 ± 216.691
+     Ep length   : 192.8 steps
+     Sensors/step: 9.31
+
+  ★ New best: 0.7323 (saved to ./agent_run1572_ppo/best)
+  iter    31/2800  reward=-385.338
+  iter    32/2800  reward=-350.164
+  iter    33/2800  reward=-342.034
+  iter    34/2800  reward=-359.728
+  iter    35/2800  reward=-371.836
+  iter    36/2800  reward=-365.265
+  iter    37/2800  reward=-353.363
+  iter    38/2800  reward=-326.486
+  iter    39/2800  reward=-335.580
+  iter    40/2800  reward=-292.549
+
+  ── EVAL @ iter 40 ──
+     Accuracy    : 0.7385  (73.85%)  [upstream metric; tracked-only 66.66%]
+     Reward      : -310.338 ± 311.809
+     Ep length   : 216.2 steps
+     Sensors/step: 9.48
+
+  ★ New best: 0.7385 (saved to ./agent_run1572_ppo/best)
+  iter    41/2800  reward=-304.403
+  iter    42/2800  reward=-331.296
+  iter    43/2800  reward=-342.297
+  iter    44/2800  reward=-342.518
+  iter    45/2800  reward=-334.419
+  iter    46/2800  reward=-323.591
+  iter    47/2800  reward=-320.483
+  iter    48/2800  reward=-335.472
+  iter    49/2800  reward=-316.689
+  iter    50/2800  reward=-350.154
+
+  ── EVAL @ iter 50 ──
+     Accuracy    : 0.7570  (75.70%)  [upstream metric; tracked-only 70.85%]
+     Reward      : -262.744 ± 258.735
+     Ep length   : 215.1 steps
+     Sensors/step: 8.94
+
+  ★ New best: 0.7570 (saved to ./agent_run1572_ppo/best)
+  iter    51/2800  reward=-334.274
+  iter    52/2800  reward=-355.926
+  iter    53/2800  reward=-338.006
+  iter    54/2800  reward=-368.622
+  iter    55/2800  reward=-348.857
+  iter    56/2800  reward=-355.839
+  iter    57/2800  reward=-349.868
+  iter    58/2800  reward=-339.086
+  iter    59/2800  reward=-319.002
+  iter    60/2800  reward=-334.340
+
+  ── EVAL @ iter 60 ──
+     Accuracy    : 0.8165  (81.65%)  [upstream metric; tracked-only 77.37%]
+     Reward      : -195.926 ± 197.470
+     Ep length   : 215.4 steps
+     Sensors/step: 8.18
+
+  ★ New best: 0.8165 (saved to ./agent_run1572_ppo/best)
+  iter    61/2800  reward=-332.256
+  iter    62/2800  reward=-286.229
+  iter    63/2800  reward=-291.302
+  iter    64/2800  reward=-309.551
+  iter    65/2800  reward=-273.114
+  iter    66/2800  reward=-294.821
+  iter    67/2800  reward=-320.889
+  iter    68/2800  reward=-358.088
+  iter    69/2800  reward=-351.268
+  iter    70/2800  reward=-364.187
+
+  ── EVAL @ iter 70 ──
+     Accuracy    : 0.8080  (80.80%)  [upstream metric; tracked-only 77.47%]
+     Reward      : -184.328 ± 151.870
+     Ep length   : 209.3 steps
+     Sensors/step: 8.15
+
+  iter    71/2800  reward=-327.778
+  iter    72/2800  reward=-302.844
+  iter    73/2800  reward=-274.751
+  iter    74/2800  reward=-273.555
+  iter    75/2800  reward=-277.346
+  iter    76/2800  reward=-304.073
+  iter    77/2800  reward=-319.042
+  iter    78/2800  reward=-335.522
+  iter    79/2800  reward=-317.124
+  iter    80/2800  reward=-336.069
+
+  ── EVAL @ iter 80 ──
+     Accuracy    : 0.8239  (82.39%)  [upstream metric; tracked-only 79.07%]
+     Reward      : -159.264 ± 145.381
+     Ep length   : 174.7 steps
+     Sensors/step: 8.31
+
+  ★ New best: 0.8239 (saved to ./agent_run1572_ppo/best)
+  iter    81/2800  reward=-306.351
+  iter    82/2800  reward=-305.705
+  iter    83/2800  reward=-296.114
+  iter    84/2800  reward=-304.305
+  iter    85/2800  reward=-289.466
+  iter    86/2800  reward=-297.546
+  iter    87/2800  reward=-311.883
+  iter    88/2800  reward=-302.990
+  iter    89/2800  reward=-316.424
+  iter    90/2800  reward=-315.440
+
+  ── EVAL @ iter 90 ──
+     Accuracy    : 0.8437  (84.37%)  [upstream metric; tracked-only 81.14%]
+     Reward      : -162.651 ± 138.223
+     Ep length   : 202.8 steps
+     Sensors/step: 8.16
+
+  ★ New best: 0.8437 (saved to ./agent_run1572_ppo/best)
+  iter    91/2800  reward=-311.774
+  iter    92/2800  reward=-300.408
+  iter    93/2800  reward=-281.102
+  iter    94/2800  reward=-258.970
+  iter    95/2800  reward=-228.087
+  iter    96/2800  reward=-228.108
+  iter    97/2800  reward=-250.948
+  iter    98/2800  reward=-251.876
+  iter    99/2800  reward=-268.232
+  iter   100/2800  reward=-297.876
+
+  ── EVAL @ iter 100 ──
+     Accuracy    : 0.8598  (85.98%)  [upstream metric; tracked-only 80.96%]
+     Reward      : -162.624 ± 148.497
+     Ep length   : 192.2 steps
+     Sensors/step: 8.06
+
+  ★ New best: 0.8598 (saved to ./agent_run1572_ppo/best)
+  iter   101/2800  reward=-281.738
+  iter   102/2800  reward=-273.450
+  iter   103/2800  reward=-247.638
+  iter   104/2800  reward=-251.687
+  iter   105/2800  reward=-253.912
+  iter   106/2800  reward=-249.808
+  iter   107/2800  reward=-233.437
+  iter   108/2800  reward=-210.540
+  iter   109/2800  reward=-183.714
+  iter   110/2800  reward=-200.726
+
+  ── EVAL @ iter 110 ──
+     Accuracy    : 0.8570  (85.70%)  [upstream metric; tracked-only 82.21%]
+     Reward      : -143.301 ± 147.497
+     Ep length   : 198.3 steps
+     Sensors/step: 7.79
+
+  iter   111/2800  reward=-224.572
+  iter   112/2800  reward=-221.404
+  iter   113/2800  reward=-224.643
+  iter   114/2800  reward=-252.605
+  iter   115/2800  reward=-244.840
+  iter   116/2800  reward=-236.918
+  iter   117/2800  reward=-237.590
+  iter   118/2800  reward=-243.057
+  iter   119/2800  reward=-229.289
+  iter   120/2800  reward=-237.974
+
+  ── EVAL @ iter 120 ──
+     Accuracy    : 0.8465  (84.65%)  [upstream metric; tracked-only 82.28%]
+     Reward      : -128.840 ± 110.749
+     Ep length   : 162.0 steps
+     Sensors/step: 8.18
+
+  iter   121/2800  reward=-260.636
+  iter   122/2800  reward=-251.860
+  iter   123/2800  reward=-285.548
+  iter   124/2800  reward=-264.587
+  iter   125/2800  reward=-243.046
+  iter   126/2800  reward=-236.353
+  iter   127/2800  reward=-243.293
+  iter   128/2800  reward=-225.237
+  iter   129/2800  reward=-230.940
+  iter   130/2800  reward=-248.105
+
+  ── EVAL @ iter 130 ──
+     Accuracy    : 0.8650  (86.50%)  [upstream metric; tracked-only 82.61%]
+     Reward      : -137.281 ± 123.626
+     Ep length   : 181.5 steps
+     Sensors/step: 7.73
+
+  ★ New best: 0.8650 (saved to ./agent_run1572_ppo/best)
+  iter   131/2800  reward=-235.201
+  iter   132/2800  reward=-229.798
+  iter   133/2800  reward=-225.615
+  iter   134/2800  reward=-234.056
+  iter   135/2800  reward=-221.794
+  iter   136/2800  reward=-234.114
+  iter   137/2800  reward=-252.692
+  iter   138/2800  reward=-246.793
+  iter   139/2800  reward=-273.805
+  iter   140/2800  reward=-281.814
+
+  ── EVAL @ iter 140 ──
+     Accuracy    : 0.8591  (85.91%)  [upstream metric; tracked-only 82.37%]
+     Reward      : -156.194 ± 152.891
+     Ep length   : 199.2 steps
+     Sensors/step: 7.82
+
+  iter   141/2800  reward=-287.944
+  iter   142/2800  reward=-269.949
+  iter   143/2800  reward=-240.441
+  iter   144/2800  reward=-244.974
+  iter   145/2800  reward=-233.014
+  iter   146/2800  reward=-211.498
+  iter   147/2800  reward=-223.086
+  iter   148/2800  reward=-212.935
+  iter   149/2800  reward=-197.870
+  iter   150/2800  reward=-198.378
+
+  ── EVAL @ iter 150 ──
+     Accuracy    : 0.8526  (85.26%)  [upstream metric; tracked-only 83.69%]
+     Reward      : -116.570 ± 93.419
+     Ep length   : 177.8 steps
+     Sensors/step: 7.68
+
+  iter   151/2800  reward=-185.498
+  iter   152/2800  reward=-201.814
+  iter   153/2800  reward=-203.258
+  iter   154/2800  reward=-214.658
+  iter   155/2800  reward=-207.492
+  iter   156/2800  reward=-203.358
+  iter   157/2800  reward=-190.228
+  iter   158/2800  reward=-172.674
+  iter   159/2800  reward=-189.088
+  iter   160/2800  reward=-204.167
+
+  ── EVAL @ iter 160 ──
+     Accuracy    : 0.8794  (87.94%)  [upstream metric; tracked-only 84.87%]
+     Reward      : -119.048 ± 107.759
+     Ep length   : 185.1 steps
+     Sensors/step: 7.61
+
+  ★ New best: 0.8794 (saved to ./agent_run1572_ppo/best)
+  iter   161/2800  reward=-200.828
+  iter   162/2800  reward=-199.307
+  iter   163/2800  reward=-212.874
+  iter   164/2800  reward=-190.264
+  iter   165/2800  reward=-196.665
+  iter   166/2800  reward=-198.894
+  iter   167/2800  reward=-205.124
+  iter   168/2800  reward=-208.862
+  iter   169/2800  reward=-195.160
+  iter   170/2800  reward=-173.468
+
+  ── EVAL @ iter 170 ──
+     Accuracy    : 0.8860  (88.60%)  [upstream metric; tracked-only 86.15%]
+     Reward      : -100.302 ± 84.315
+     Ep length   : 182.6 steps
+     Sensors/step: 7.39
+
+  ★ New best: 0.8860 (saved to ./agent_run1572_ppo/best)
+  iter   171/2800  reward=-168.125
+  iter   172/2800  reward=-172.272
+  iter   173/2800  reward=-158.251
+  iter   174/2800  reward=-177.855
+  iter   175/2800  reward=-198.272
+  iter   176/2800  reward=-182.157
+  iter   177/2800  reward=-180.284
+  iter   178/2800  reward=-193.103
+  iter   179/2800  reward=-187.180
+  iter   180/2800  reward=-167.951
+
+  ── EVAL @ iter 180 ──
+     Accuracy    : 0.8724  (87.24%)  [upstream metric; tracked-only 84.67%]
+     Reward      : -126.871 ± 104.530
+     Ep length   : 208.6 steps
+     Sensors/step: 7.58
+
+  iter   181/2800  reward=-182.310
+  iter   182/2800  reward=-188.645
+  iter   183/2800  reward=-190.583
+  iter   184/2800  reward=-172.661
+  iter   185/2800  reward=-178.013
+  iter   186/2800  reward=-165.828
+  iter   187/2800  reward=-165.578
+  iter   188/2800  reward=-157.923
+  iter   189/2800  reward=-170.956
+  iter   190/2800  reward=-184.371
+
+  ── EVAL @ iter 190 ──
+     Accuracy    : 0.8869  (88.69%)  [upstream metric; tracked-only 86.69%]
+     Reward      : -102.986 ± 87.274
+     Ep length   : 192.7 steps
+     Sensors/step: 7.43
+
+  ★ New best: 0.8869 (saved to ./agent_run1572_ppo/best)
+  iter   191/2800  reward=-189.076
+  iter   192/2800  reward=-182.713
+  iter   193/2800  reward=-184.306
+  iter   194/2800  reward=-168.780
+  iter   195/2800  reward=-162.023
+  iter   196/2800  reward=-167.493
+  iter   197/2800  reward=-180.069
+  iter   198/2800  reward=-164.645
+  iter   199/2800  reward=-169.009
+  iter   200/2800  reward=-167.401
+
+  ── EVAL @ iter 200 ──
+     Accuracy    : 0.9086  (90.86%)  [upstream metric; tracked-only 88.81%]
+     Reward      : -101.559 ± 87.008
+     Ep length   : 207.8 steps
+     Sensors/step: 7.19
+
+  ★ New best: 0.9086 (saved to ./agent_run1572_ppo/best)
+  iter   201/2800  reward=-156.937
+  iter   202/2800  reward=-154.275
+  iter   203/2800  reward=-163.143
+  iter   204/2800  reward=-157.389
+  iter   205/2800  reward=-149.196
+  iter   206/2800  reward=-136.356
+  iter   207/2800  reward=-162.403
+  iter   208/2800  reward=-160.002
+  iter   209/2800  reward=-157.102
+  iter   210/2800  reward=-157.324
+
+  ── EVAL @ iter 210 ──
+     Accuracy    : 0.8973  (89.73%)  [upstream metric; tracked-only 87.09%]
+     Reward      : -123.688 ± 99.762
+     Ep length   : 223.2 steps
+     Sensors/step: 7.45
+
+  iter   211/2800  reward=-170.658
+  iter   212/2800  reward=-153.570
+  iter   213/2800  reward=-153.856
+  iter   214/2800  reward=-165.904
+  iter   215/2800  reward=-170.234
+  iter   216/2800  reward=-185.529
+  iter   217/2800  reward=-183.377
+  iter   218/2800  reward=-190.828
+  iter   219/2800  reward=-182.896
+  iter   220/2800  reward=-150.060
+
+  ── EVAL @ iter 220 ──
+     Accuracy    : 0.8917  (89.17%)  [upstream metric; tracked-only 86.72%]
+     Reward      : -111.869 ± 97.300
+     Ep length   : 190.7 steps
+     Sensors/step: 7.50
+
+  iter   221/2800  reward=-143.972
+  iter   222/2800  reward=-128.745
+  iter   223/2800  reward=-129.741
+  iter   224/2800  reward=-134.076
+  iter   225/2800  reward=-138.214
+  iter   226/2800  reward=-138.117
+  iter   227/2800  reward=-134.179
+  iter   228/2800  reward=-128.732
+  iter   229/2800  reward=-120.223
+  iter   230/2800  reward=-137.285
+
+  ── EVAL @ iter 230 ──
+     Accuracy    : 0.8952  (89.52%)  [upstream metric; tracked-only 87.44%]
+     Reward      : -81.990 ± 72.015
+     Ep length   : 175.3 steps
+     Sensors/step: 7.07
+
+  iter   231/2800  reward=-143.358
+  iter   232/2800  reward=-153.422
+  iter   233/2800  reward=-166.217
+  iter   234/2800  reward=-163.574
+  iter   235/2800  reward=-163.990
+  iter   236/2800  reward=-151.344
+  iter   237/2800  reward=-142.592
+  iter   238/2800  reward=-143.846
+  iter   239/2800  reward=-150.234
+  iter   240/2800  reward=-149.513
+
+  ── EVAL @ iter 240 ──
+     Accuracy    : 0.9103  (91.03%)  [upstream metric; tracked-only 88.54%]
+     Reward      : -105.028 ± 94.894
+     Ep length   : 248.3 steps
+     Sensors/step: 7.09
+
+  ★ New best: 0.9103 (saved to ./agent_run1572_ppo/best)
+  iter   241/2800  reward=-153.245
+  iter   242/2800  reward=-143.163
+  iter   243/2800  reward=-136.610
+  iter   244/2800  reward=-128.633
+  iter   245/2800  reward=-113.606
+  iter   246/2800  reward=-123.522
+  iter   247/2800  reward=-126.401
+  iter   248/2800  reward=-117.741
+  iter   249/2800  reward=-120.542
+  iter   250/2800  reward=-130.618
+
+  ── EVAL @ iter 250 ──
+     Accuracy    : 0.8909  (89.09%)  [upstream metric; tracked-only 87.67%]
+     Reward      : -81.767 ± 60.644
+     Ep length   : 179.8 steps
+     Sensors/step: 7.25
+
+  iter   251/2800  reward=-124.606
+  iter   252/2800  reward=-125.328
+  iter   253/2800  reward=-130.780
+  iter   254/2800  reward=-131.464
+  iter   255/2800  reward=-132.696
+  iter   256/2800  reward=-126.344
+  iter   257/2800  reward=-117.027
+  iter   258/2800  reward=-110.240
+  iter   259/2800  reward=-107.890
+  iter   260/2800  reward=-113.863
+
+  ── EVAL @ iter 260 ──
+     Accuracy    : 0.9226  (92.26%)  [upstream metric; tracked-only 91.70%]
+     Reward      : -58.153 ± 59.589
+     Ep length   : 186.1 steps
+     Sensors/step: 6.76
+
+  ★ New best: 0.9226 (saved to ./agent_run1572_ppo/best)
+  iter   261/2800  reward=-123.268
+  iter   262/2800  reward=-117.194
+  iter   263/2800  reward=-119.657
+  iter   264/2800  reward=-115.590
+  iter   265/2800  reward=-113.070
+  iter   266/2800  reward=-120.156
+  iter   267/2800  reward=-125.212
+  iter   268/2800  reward=-118.972
+  iter   269/2800  reward=-119.091
+  iter   270/2800  reward=-109.138
+
+  ── EVAL @ iter 270 ──
+     Accuracy    : 0.9339  (93.39%)  [upstream metric; tracked-only 92.29%]
+     Reward      : -56.723 ± 44.451
+     Ep length   : 184.9 steps
+     Sensors/step: 6.84
+
+  ★ New best: 0.9339 (saved to ./agent_run1572_ppo/best)
+  iter   271/2800  reward=-108.748
+  iter   272/2800  reward=-102.503
+  iter   273/2800  reward= -96.223
+  iter   274/2800  reward=-104.093
+  iter   275/2800  reward=-107.493
+  iter   276/2800  reward= -99.556
+  iter   277/2800  reward= -94.491
+  iter   278/2800  reward= -97.836
+  iter   279/2800  reward= -94.889
+  iter   280/2800  reward= -95.566
+
+  ── EVAL @ iter 280 ──
+     Accuracy    : 0.9278  (92.78%)  [upstream metric; tracked-only 91.46%]
+     Reward      : -56.397 ± 44.660
+     Ep length   : 176.7 steps
+     Sensors/step: 6.84
+
+  iter   281/2800  reward= -91.470
+  iter   282/2800  reward= -99.846
+  iter   283/2800  reward= -96.935
+  iter   284/2800  reward=-100.742
+  iter   285/2800  reward=-106.535
+  iter   286/2800  reward=-112.561
+  iter   287/2800  reward=-111.250
+  iter   288/2800  reward=-105.398
+  iter   289/2800  reward= -99.622
+  iter   290/2800  reward= -99.668
+
+  ── EVAL @ iter 290 ──
+     Accuracy    : 0.9265  (92.65%)  [upstream metric; tracked-only 92.54%]
+     Reward      : -52.115 ± 40.139
+     Ep length   : 188.4 steps
+     Sensors/step: 6.69
+
+  iter   291/2800  reward=-100.897
+  iter   292/2800  reward=-100.234
+  iter   293/2800  reward= -99.905
+  iter   294/2800  reward= -99.645
+  iter   295/2800  reward=-105.676
+  iter   296/2800  reward= -93.148
+  iter   297/2800  reward= -84.096
+  iter   298/2800  reward= -83.891
+  iter   299/2800  reward= -79.981
+  iter   300/2800  reward= -88.338
+
+  ── EVAL @ iter 300 ──
+     Accuracy    : 0.9254  (92.54%)  [upstream metric; tracked-only 91.94%]
+     Reward      : -50.405 ± 40.670
+     Ep length   : 178.3 steps
+     Sensors/step: 6.76
+
+  iter   301/2800  reward= -95.822
+  iter   302/2800  reward= -86.488
+  iter   303/2800  reward= -88.621
+  iter   304/2800  reward= -92.127
+  iter   305/2800  reward= -91.194
+  iter   306/2800  reward= -89.779
+  iter   307/2800  reward= -86.080
+  iter   308/2800  reward= -78.834
+  iter   309/2800  reward= -75.582
+  iter   310/2800  reward= -81.836
+
+  ── EVAL @ iter 310 ──
+     Accuracy    : 0.9446  (94.46%)  [upstream metric; tracked-only 93.40%]
+     Reward      : -40.145 ± 33.623
+     Ep length   : 172.4 steps
+     Sensors/step: 6.52
+
+  ★ New best: 0.9446 (saved to ./agent_run1572_ppo/best)
+  iter   311/2800  reward= -84.030
+  iter   312/2800  reward= -84.451
+  iter   313/2800  reward= -89.210
+  iter   314/2800  reward= -92.686
+  iter   315/2800  reward= -89.588
+  iter   316/2800  reward= -90.316
+  iter   317/2800  reward= -89.755
+  iter   318/2800  reward= -82.354
+  iter   319/2800  reward= -82.786
+  iter   320/2800  reward= -78.508
+
+  ── EVAL @ iter 320 ──
+     Accuracy    : 0.9501  (95.01%)  [upstream metric; tracked-only 94.36%]
+     Reward      : -49.001 ± 39.838
+     Ep length   : 191.7 steps
+     Sensors/step: 6.81
+
+  ★ New best: 0.9501 (saved to ./agent_run1572_ppo/best)
+  iter   321/2800  reward= -84.419
+  iter   322/2800  reward= -80.134
+  iter   323/2800  reward= -79.874
+  iter   324/2800  reward= -84.030
+  iter   325/2800  reward= -84.558
+  iter   326/2800  reward= -81.332
+  iter   327/2800  reward= -86.541
+  iter   328/2800  reward= -82.973
+  iter   329/2800  reward= -82.790
+  iter   330/2800  reward= -86.447
+
+  ── EVAL @ iter 330 ──
+     Accuracy    : 0.9624  (96.24%)  [upstream metric; tracked-only 95.64%]
+     Reward      : -36.742 ± 28.844
+     Ep length   : 156.1 steps
+     Sensors/step: 6.74
+
+  ★ New best: 0.9624 (saved to ./agent_run1572_ppo/best)
+  iter   331/2800  reward= -81.565
+  iter   332/2800  reward= -82.526
+  iter   333/2800  reward= -82.117
+  iter   334/2800  reward= -90.134
+  iter   335/2800  reward= -85.570
+  iter   336/2800  reward= -86.004
+  iter   337/2800  reward= -81.845
+  iter   338/2800  reward= -79.854
+  iter   339/2800  reward= -77.553
+  iter   340/2800  reward= -80.092
+
+  ── EVAL @ iter 340 ──
+     Accuracy    : 0.9586  (95.86%)  [upstream metric; tracked-only 94.72%]
+     Reward      : -45.410 ± 42.207
+     Ep length   : 195.5 steps
+     Sensors/step: 6.72
+
+  iter   341/2800  reward= -76.460
+  iter   342/2800  reward= -74.291
+  iter   343/2800  reward= -82.054
+  iter   344/2800  reward= -85.566
+  iter   345/2800  reward= -79.320
+  iter   346/2800  reward= -76.644
+  iter   347/2800  reward= -76.373
+  iter   348/2800  reward= -75.614
+  iter   349/2800  reward= -77.574
+  iter   350/2800  reward= -76.417
+
+  ── EVAL @ iter 350 ──
+     Accuracy    : 0.9609  (96.09%)  [upstream metric; tracked-only 95.31%]
+     Reward      : -42.106 ± 32.803
+     Ep length   : 189.6 steps
+     Sensors/step: 6.65
+
+  iter   351/2800  reward= -78.329
+  iter   352/2800  reward= -78.486
+  iter   353/2800  reward= -67.024
+  iter   354/2800  reward= -63.775
+  iter   355/2800  reward= -68.527
+  iter   356/2800  reward= -69.774
+  iter   357/2800  reward= -70.042
+  iter   358/2800  reward= -67.240
+  iter   359/2800  reward= -65.980
+  iter   360/2800  reward= -67.360
+
+  ── EVAL @ iter 360 ──
+     Accuracy    : 0.9496  (94.96%)  [upstream metric; tracked-only 94.63%]
+     Reward      : -45.839 ± 40.339
+     Ep length   : 219.4 steps
+     Sensors/step: 6.60
+
+  iter   361/2800  reward= -63.708
+  iter   362/2800  reward= -66.191
+  iter   363/2800  reward= -66.986
+  iter   364/2800  reward= -69.044
+  iter   365/2800  reward= -70.630
+  iter   366/2800  reward= -80.480
+  iter   367/2800  reward= -87.306
+  iter   368/2800  reward= -84.985
+  iter   369/2800  reward= -83.726
+  iter   370/2800  reward= -79.676
+
+  ── EVAL @ iter 370 ──
+     Accuracy    : 0.9420  (94.20%)  [upstream metric; tracked-only 93.85%]
+     Reward      : -46.837 ± 39.407
+     Ep length   : 176.5 steps
+     Sensors/step: 6.95
+
+  iter   371/2800  reward= -74.452
+  iter   372/2800  reward= -73.126
+  iter   373/2800  reward= -71.312
+  iter   374/2800  reward= -68.899
+  iter   375/2800  reward= -69.855
+  iter   376/2800  reward= -73.074
+  iter   377/2800  reward= -65.692
+  iter   378/2800  reward= -66.131
+  iter   379/2800  reward= -67.810
+  iter   380/2800  reward= -67.253
+
+  ── EVAL @ iter 380 ──
+     Accuracy    : 0.9544  (95.44%)  [upstream metric; tracked-only 95.03%]
+     Reward      : -32.497 ± 22.249
+     Ep length   : 184.8 steps
+     Sensors/step: 6.40
+
+  iter   381/2800  reward= -72.048
+  iter   382/2800  reward= -66.394
+  iter   383/2800  reward= -64.076
+  iter   384/2800  reward= -64.077
+  iter   385/2800  reward= -62.774
+  iter   386/2800  reward= -62.641
+  iter   387/2800  reward= -61.396
+  iter   388/2800  reward= -61.541
+  iter   389/2800  reward= -62.667
+  iter   390/2800  reward= -57.131
+
+  ── EVAL @ iter 390 ──
+     Accuracy    : 0.9609  (96.09%)  [upstream metric; tracked-only 96.07%]
+     Reward      : -28.337 ± 29.387
+     Ep length   : 192.8 steps
+     Sensors/step: 6.43
+
+  iter   391/2800  reward= -61.580
+  iter   392/2800  reward= -58.373
+  iter   393/2800  reward= -52.698
+  iter   394/2800  reward= -54.398
+  iter   395/2800  reward= -55.058
+  iter   396/2800  reward= -54.853
+  iter   397/2800  reward= -57.400
+  iter   398/2800  reward= -57.256
+  iter   399/2800  reward= -58.996
+  iter   400/2800  reward= -64.186
+
+  ── EVAL @ iter 400 ──
+     Accuracy    : 0.9709  (97.09%)  [upstream metric; tracked-only 96.32%]
+     Reward      : -26.673 ± 21.960
+     Ep length   : 191.7 steps
+     Sensors/step: 6.30
+
+  ★ New best: 0.9709 (saved to ./agent_run1572_ppo/best)
+  iter   401/2800  reward= -63.223
+  iter   402/2800  reward= -62.237
+  iter   403/2800  reward= -57.412
+  iter   404/2800  reward= -61.656
+  iter   405/2800  reward= -56.789
+  iter   406/2800  reward= -49.856
+  iter   407/2800  reward= -54.557
+  iter   408/2800  reward= -50.280
+  iter   409/2800  reward= -51.804
+  iter   410/2800  reward= -53.548
+
+  ── EVAL @ iter 410 ──
+     Accuracy    : 0.9719  (97.19%)  [upstream metric; tracked-only 96.60%]
+     Reward      : -23.696 ± 19.066
+     Ep length   : 184.6 steps
+     Sensors/step: 6.39
+
+  ★ New best: 0.9719 (saved to ./agent_run1572_ppo/best)
+  iter   411/2800  reward= -57.214
+  iter   412/2800  reward= -53.746
+  iter   413/2800  reward= -51.147
+  iter   414/2800  reward= -52.314
+  iter   415/2800  reward= -50.367
+  iter   416/2800  reward= -51.162
+  iter   417/2800  reward= -53.487
+  iter   418/2800  reward= -54.634
+  iter   419/2800  reward= -56.912
+  iter   420/2800  reward= -50.615
+
+  ── EVAL @ iter 420 ──
+     Accuracy    : 0.9583  (95.83%)  [upstream metric; tracked-only 96.23%]
+     Reward      : -24.137 ± 18.711
+     Ep length   : 188.1 steps
+     Sensors/step: 6.36
+
+  iter   421/2800  reward= -53.690
+  iter   422/2800  reward= -50.447
+  iter   423/2800  reward= -55.028
+  iter   424/2800  reward= -52.133
+  iter   425/2800  reward= -52.300
+  iter   426/2800  reward= -53.842
+  iter   427/2800  reward= -48.542
+  iter   428/2800  reward= -47.955
+  iter   429/2800  reward= -47.271
+  iter   430/2800  reward= -49.052
+
+  ── EVAL @ iter 430 ──
+     Accuracy    : 0.9665  (96.65%)  [upstream metric; tracked-only 96.28%]
+     Reward      : -27.500 ± 23.621
+     Ep length   : 195.6 steps
+     Sensors/step: 6.42
+
+  iter   431/2800  reward= -46.446
+  iter   432/2800  reward= -46.826
+  iter   433/2800  reward= -46.200
+  iter   434/2800  reward= -47.844
+  iter   435/2800  reward= -46.775
+  iter   436/2800  reward= -47.706
+  iter   437/2800  reward= -53.397
+  iter   438/2800  reward= -52.430
+  iter   439/2800  reward= -49.380
+  iter   440/2800  reward= -51.804
+
+  ── EVAL @ iter 440 ──
+     Accuracy    : 0.9717  (97.17%)  [upstream metric; tracked-only 97.11%]
+     Reward      : -19.734 ± 16.244
+     Ep length   : 205.6 steps
+     Sensors/step: 6.19
+
+  iter   441/2800  reward= -48.678
+  iter   442/2800  reward= -44.939
+  iter   443/2800  reward= -47.181
+  iter   444/2800  reward= -50.407
+  iter   445/2800  reward= -48.589
+  iter   446/2800  reward= -49.949
+  iter   447/2800  reward= -52.299
+  iter   448/2800  reward= -47.993
+  iter   449/2800  reward= -47.308
+  iter   450/2800  reward= -44.738
+
+  ── EVAL @ iter 450 ──
+     Accuracy    : 0.9669  (96.69%)  [upstream metric; tracked-only 96.01%]
+     Reward      : -23.448 ± 17.739
+     Ep length   : 214.9 steps
+     Sensors/step: 6.18
+
+  iter   451/2800  reward= -45.150
+  iter   452/2800  reward= -46.071
+  iter   453/2800  reward= -46.173
+  iter   454/2800  reward= -51.263
+  iter   455/2800  reward= -51.254
+  iter   456/2800  reward= -50.620
+  iter   457/2800  reward= -49.086
+  iter   458/2800  reward= -47.079
+  iter   459/2800  reward= -40.234
+  iter   460/2800  reward= -41.499
+
+  ── EVAL @ iter 460 ──
+     Accuracy    : 0.9629  (96.29%)  [upstream metric; tracked-only 96.23%]
+     Reward      : -22.070 ± 27.576
+     Ep length   : 230.5 steps
+     Sensors/step: 6.17
+
+  iter   461/2800  reward= -40.590
+  iter   462/2800  reward= -44.896
+  iter   463/2800  reward= -47.235
+  iter   464/2800  reward= -48.245
+  iter   465/2800  reward= -51.945
+  iter   466/2800  reward= -49.417
+  iter   467/2800  reward= -50.035
+  iter   468/2800  reward= -47.046
+  iter   469/2800  reward= -47.267
+  iter   470/2800  reward= -43.338
+
+  ── EVAL @ iter 470 ──
+     Accuracy    : 0.9685  (96.85%)  [upstream metric; tracked-only 96.40%]
+     Reward      : -15.119 ± 20.383
+     Ep length   : 183.5 steps
+     Sensors/step: 6.02
+
+  iter   471/2800  reward= -43.945
+  iter   472/2800  reward= -46.481
+  iter   473/2800  reward= -47.009
+  iter   474/2800  reward= -49.609
+  iter   475/2800  reward= -46.242
+  iter   476/2800  reward= -50.864
+  iter   477/2800  reward= -51.644
+  iter   478/2800  reward= -44.252
+  iter   479/2800  reward= -42.784
+  iter   480/2800  reward= -42.623
+
+  ── EVAL @ iter 480 ──
+     Accuracy    : 0.9652  (96.52%)  [upstream metric; tracked-only 96.40%]
+     Reward      : -14.015 ± 20.008
+     Ep length   : 194.3 steps
+     Sensors/step: 6.07
+
+  iter   481/2800  reward= -41.354
+  iter   482/2800  reward= -43.951
+  iter   483/2800  reward= -47.507
+  iter   484/2800  reward= -51.067
+  iter   485/2800  reward= -49.552
+  iter   486/2800  reward= -45.743
+  iter   487/2800  reward= -45.824
+  iter   488/2800  reward= -35.930
+  iter   489/2800  reward= -34.032
+  iter   490/2800  reward= -33.909
+
+  ── EVAL @ iter 490 ──
+     Accuracy    : 0.9667  (96.67%)  [upstream metric; tracked-only 96.84%]
+     Reward      : -7.139 ± 15.957
+     Ep length   : 197.9 steps
+     Sensors/step: 5.80
+
+  iter   491/2800  reward= -38.006
+  iter   492/2800  reward= -37.759
+  iter   493/2800  reward= -40.941
+  iter   494/2800  reward= -41.454
+  iter   495/2800  reward= -42.729
+  iter   496/2800  reward= -40.103
+  iter   497/2800  reward= -36.643
+  iter   498/2800  reward= -40.476
+  iter   499/2800  reward= -41.972
+  iter   500/2800  reward= -41.001
+
+  ── EVAL @ iter 500 ──
+     Accuracy    : 0.9688  (96.88%)  [upstream metric; tracked-only 96.82%]
+     Reward      : -10.786 ± 20.685
+     Ep length   : 198.2 steps
+     Sensors/step: 5.95
+
+  iter   501/2800  reward= -38.123
+  iter   502/2800  reward= -40.966
+  iter   503/2800  reward= -40.715
+  iter   504/2800  reward= -40.278
+  iter   505/2800  reward= -39.284
+  iter   506/2800  reward= -38.855
+  iter   507/2800  reward= -35.110
+  iter   508/2800  reward= -30.093
+  iter   509/2800  reward= -28.616
+  iter   510/2800  reward= -29.461
+
+  ── EVAL @ iter 510 ──
+     Accuracy    : 0.9689  (96.89%)  [upstream metric; tracked-only 96.46%]
+     Reward      : -12.138 ± 17.455
+     Ep length   : 159.6 steps
+     Sensors/step: 5.96
+
+  iter   511/2800  reward= -29.518
+  iter   512/2800  reward= -29.854
+  iter   513/2800  reward= -30.894
+  iter   514/2800  reward= -32.080
+  iter   515/2800  reward= -34.042
+  iter   516/2800  reward= -32.995
+  iter   517/2800  reward= -32.836
+  iter   518/2800  reward= -31.395
+  iter   519/2800  reward= -30.982
+  iter   520/2800  reward= -29.438
+
+  ── EVAL @ iter 520 ──
+     Accuracy    : 0.9707  (97.07%)  [upstream metric; tracked-only 96.69%]
+     Reward      : -11.253 ± 28.358
+     Ep length   : 240.6 steps
+     Sensors/step: 5.95
+
+  iter   521/2800  reward= -33.736
+  iter   522/2800  reward= -33.968
+  iter   523/2800  reward= -32.302
+  iter   524/2800  reward= -31.114
+  iter   525/2800  reward= -32.504
+  iter   526/2800  reward= -33.650
+  iter   527/2800  reward= -28.846
+  iter   528/2800  reward= -29.651
+  iter   529/2800  reward= -28.474
+  iter   530/2800  reward= -30.146
+
+  ── EVAL @ iter 530 ──
+     Accuracy    : 0.9704  (97.04%)  [upstream metric; tracked-only 96.98%]
+     Reward      : -10.617 ± 17.632
+     Ep length   : 146.5 steps
+     Sensors/step: 6.03
+
+  iter   531/2800  reward= -28.029
+  iter   532/2800  reward= -27.839
+  iter   533/2800  reward= -28.423
+  iter   534/2800  reward= -29.631
+  iter   535/2800  reward= -28.737
+  iter   536/2800  reward= -28.788
+  iter   537/2800  reward= -29.318
+  iter   538/2800  reward= -28.082
+  iter   539/2800  reward= -28.029
+  iter   540/2800  reward= -25.074
+
+  ── EVAL @ iter 540 ──
+     Accuracy    : 0.9764  (97.64%)  [upstream metric; tracked-only 96.95%]
+     Reward      : -2.126 ± 20.034
+     Ep length   : 204.0 steps
+     Sensors/step: 5.69
+
+  ★ New best: 0.9764 (saved to ./agent_run1572_ppo/best)
+  iter   541/2800  reward= -22.954
+  iter   542/2800  reward= -24.541
+  iter   543/2800  reward= -27.546
+  iter   544/2800  reward= -29.262
+  iter   545/2800  reward= -30.697
+  iter   546/2800  reward= -29.667
+  iter   547/2800  reward= -29.410
+  iter   548/2800  reward= -24.104
+  iter   549/2800  reward= -24.129
+  iter   550/2800  reward= -25.801
+
+  ── EVAL @ iter 550 ──
+     Accuracy    : 0.9668  (96.68%)  [upstream metric; tracked-only 97.04%]
+     Reward      : -1.992 ± 22.164
+     Ep length   : 194.7 steps
+     Sensors/step: 5.87
+
+  iter   551/2800  reward= -27.638
+  iter   552/2800  reward= -27.722
+  iter   553/2800  reward= -29.478
+  iter   554/2800  reward= -27.971
+  iter   555/2800  reward= -26.062
+  iter   556/2800  reward= -27.006
+  iter   557/2800  reward= -26.664
+  iter   558/2800  reward= -23.817
+  iter   559/2800  reward= -23.667
+  iter   560/2800  reward= -22.040
+
+  ── EVAL @ iter 560 ──
+     Accuracy    : 0.9875  (98.75%)  [upstream metric; tracked-only 98.27%]
+     Reward      : +2.537 ± 20.644
+     Ep length   : 232.9 steps
+     Sensors/step: 5.77
+
+  ★ New best: 0.9875 (saved to ./agent_run1572_ppo/best)
+  iter   561/2800  reward= -19.436
+  iter   562/2800  reward= -19.799
+  iter   563/2800  reward= -20.216
+  iter   564/2800  reward= -19.724
+  iter   565/2800  reward= -18.778
+  iter   566/2800  reward= -23.602
+  iter   567/2800  reward= -22.830
+  iter   568/2800  reward= -24.049
+  iter   569/2800  reward= -23.564
+  iter   570/2800  reward= -21.644
+
+  ── EVAL @ iter 570 ──
+     Accuracy    : 0.9860  (98.60%)  [upstream metric; tracked-only 98.36%]
+     Reward      : +4.774 ± 21.141
+     Ep length   : 235.3 steps
+     Sensors/step: 5.74
+
+  iter   571/2800  reward= -23.617
+  iter   572/2800  reward= -25.222
+  iter   573/2800  reward= -23.400
+  iter   574/2800  reward= -26.802
+  iter   575/2800  reward= -26.022
+  iter   576/2800  reward= -26.061
+  iter   577/2800  reward= -22.759
+  iter   578/2800  reward= -21.996
+  iter   579/2800  reward= -19.839
+  iter   580/2800  reward= -20.382
+
+  ── EVAL @ iter 580 ──
+     Accuracy    : 0.9850  (98.50%)  [upstream metric; tracked-only 97.89%]
+     Reward      : -1.098 ± 20.176
+     Ep length   : 169.9 steps
+     Sensors/step: 5.69
+
+  iter   581/2800  reward= -20.368
+  iter   582/2800  reward= -20.761
+  iter   583/2800  reward= -21.873
+  iter   584/2800  reward= -22.034
+  iter   585/2800  reward= -19.042
+  iter   586/2800  reward= -18.794
+  iter   587/2800  reward= -18.733
+  iter   588/2800  reward= -18.274
+  iter   589/2800  reward= -17.868
+  iter   590/2800  reward= -18.206
+
+  ── EVAL @ iter 590 ──
+     Accuracy    : 0.9825  (98.25%)  [upstream metric; tracked-only 98.05%]
+     Reward      : +4.785 ± 19.729
+     Ep length   : 190.7 steps
+     Sensors/step: 5.62
+
+  iter   591/2800  reward= -19.078
+  iter   592/2800  reward= -19.193
+  iter   593/2800  reward= -20.216
+  iter   594/2800  reward= -20.637
+  iter   595/2800  reward= -20.910
+  iter   596/2800  reward= -22.540
+  iter   597/2800  reward= -22.044
+  iter   598/2800  reward= -18.399
+  iter   599/2800  reward= -20.305
+  iter   600/2800  reward= -17.037
+
+  ── EVAL @ iter 600 ──
+     Accuracy    : 0.9844  (98.44%)  [upstream metric; tracked-only 98.13%]
+     Reward      : +1.756 ± 19.241
+     Ep length   : 179.7 steps
+     Sensors/step: 5.61
+
+  iter   601/2800  reward= -15.289
+  iter   602/2800  reward= -17.197
+  iter   603/2800  reward= -18.328
+  iter   604/2800  reward= -17.806
+  iter   605/2800  reward= -20.638
+  iter   606/2800  reward= -21.268
+  iter   607/2800  reward= -20.772
+  iter   608/2800  reward= -19.628
+  iter   609/2800  reward= -18.511
+  iter   610/2800  reward= -16.430
+
+  ── EVAL @ iter 610 ──
+     Accuracy    : 0.9845  (98.45%)  [upstream metric; tracked-only 98.12%]
+     Reward      : +4.487 ± 24.737
+     Ep length   : 199.8 steps
+     Sensors/step: 5.64
+
+  iter   611/2800  reward= -14.031
+  iter   612/2800  reward= -15.048
+  iter   613/2800  reward= -15.327
+  iter   614/2800  reward= -14.490
+  iter   615/2800  reward= -12.736
+  iter   616/2800  reward= -13.592
+  iter   617/2800  reward= -12.494
+  iter   618/2800  reward=  -9.496
+  iter   619/2800  reward=  -8.741
+  iter   620/2800  reward= -10.644
+
+  ── EVAL @ iter 620 ──
+     Accuracy    : 0.9917  (99.17%)  [upstream metric; tracked-only 98.58%]
+     Reward      : +1.335 ± 19.977
+     Ep length   : 163.7 steps
+     Sensors/step: 5.71
+
+  ★ New best: 0.9917 (saved to ./agent_run1572_ppo/best)
+  iter   621/2800  reward=  -9.686
+  iter   622/2800  reward=  -8.496
+  iter   623/2800  reward= -11.187
+  iter   624/2800  reward= -13.217
+  iter   625/2800  reward= -12.733
+  iter   626/2800  reward= -14.936
+  iter   627/2800  reward= -15.310
+  iter   628/2800  reward= -13.392
+  iter   629/2800  reward= -10.826
+  iter   630/2800  reward= -11.495
+
+  ── EVAL @ iter 630 ──
+     Accuracy    : 0.9867  (98.67%)  [upstream metric; tracked-only 98.29%]
+     Reward      : +6.050 ± 26.733
+     Ep length   : 206.8 steps
+     Sensors/step: 5.66
+
+  iter   631/2800  reward= -10.596
+  iter   632/2800  reward= -11.866
+  iter   633/2800  reward= -11.125
+  iter   634/2800  reward= -10.360
+  iter   635/2800  reward= -11.435
+  iter   636/2800  reward=  -9.624
+  iter   637/2800  reward=  -9.019
+  iter   638/2800  reward=  -8.630
+  iter   639/2800  reward=  -7.754
+  iter   640/2800  reward=  -7.119
+
+  ── EVAL @ iter 640 ──
+     Accuracy    : 0.9869  (98.69%)  [upstream metric; tracked-only 98.55%]
+     Reward      : +5.867 ± 28.994
+     Ep length   : 198.0 steps
+     Sensors/step: 5.61
+
+  iter   641/2800  reward=  -8.202
+  iter   642/2800  reward=  -9.092
+  iter   643/2800  reward=  -9.956
+  iter   644/2800  reward= -10.096
+  iter   645/2800  reward= -11.981
+  iter   646/2800  reward=  -9.324
+  iter   647/2800  reward=  -8.706
+  iter   648/2800  reward=  -7.993
+  iter   649/2800  reward=  -7.550
+  iter   650/2800  reward=  -7.998
+
+  ── EVAL @ iter 650 ──
+     Accuracy    : 0.9861  (98.61%)  [upstream metric; tracked-only 98.22%]
+     Reward      : +6.944 ± 27.124
+     Ep length   : 192.7 steps
+     Sensors/step: 5.54
+
+  iter   651/2800  reward=  -7.558
+  iter   652/2800  reward=  -8.074
+  iter   653/2800  reward= -11.697
+  iter   654/2800  reward= -10.591
+  iter   655/2800  reward=  -9.360
+  iter   656/2800  reward= -10.646
+  iter   657/2800  reward=  -8.498
+  iter   658/2800  reward=  -8.872
+  iter   659/2800  reward=  -8.250
+  iter   660/2800  reward= -10.059
+
+  ── EVAL @ iter 660 ──
+     Accuracy    : 0.9931  (99.31%)  [upstream metric; tracked-only 98.82%]
+     Reward      : +11.951 ± 32.720
+     Ep length   : 204.8 steps
+     Sensors/step: 5.54
+
+  ★ New best: 0.9931 (saved to ./agent_run1572_ppo/best)
+  iter   661/2800  reward=  -8.388
+  iter   662/2800  reward=  -5.667
+  iter   663/2800  reward=  -5.998
+  iter   664/2800  reward=  -4.626
+  iter   665/2800  reward=  -4.870
+  iter   666/2800  reward=  -4.572
+  iter   667/2800  reward=  -5.402
+  iter   668/2800  reward=  -3.060
+  iter   669/2800  reward=  -4.972
+  iter   670/2800  reward=  -3.456
+
+  ── EVAL @ iter 670 ──
+     Accuracy    : 0.9911  (99.11%)  [upstream metric; tracked-only 98.51%]
+     Reward      : +8.295 ± 27.515
+     Ep length   : 171.0 steps
+     Sensors/step: 5.38
+
+  iter   671/2800  reward=  -2.538
+  iter   672/2800  reward=  -2.699
+  iter   673/2800  reward=  -3.389
+  iter   674/2800  reward=  -2.683
+  iter   675/2800  reward=  -1.626
+  iter   676/2800  reward=  +0.678
+  iter   677/2800  reward=  +1.418
+  iter   678/2800  reward=  +1.830
+  iter   679/2800  reward=  +1.914
+  iter   680/2800  reward=  +2.565
+
+  ── EVAL @ iter 680 ──
+     Accuracy    : 0.9927  (99.27%)  [upstream metric; tracked-only 98.71%]
+     Reward      : +15.084 ± 29.290
+     Ep length   : 198.4 steps
+     Sensors/step: 5.29
+
+  iter   681/2800  reward=  -3.872
+  iter   682/2800  reward=  -3.943
+  iter   683/2800  reward=  -5.092
+  iter   684/2800  reward=  -5.838
+  iter   685/2800  reward=  -4.795
+  iter   686/2800  reward=  -2.325
+  iter   687/2800  reward=  -5.009
+  iter   688/2800  reward=  -5.047
+  iter   689/2800  reward=  -4.171
+  iter   690/2800  reward=  -2.524
+
+  ── EVAL @ iter 690 ──
+     Accuracy    : 0.9892  (98.92%)  [upstream metric; tracked-only 98.73%]
+     Reward      : +17.984 ± 40.107
+     Ep length   : 218.1 steps
+     Sensors/step: 5.37
+
+  iter   691/2800  reward=  -1.030
+  iter   692/2800  reward=  -0.786
+  iter   693/2800  reward=  +0.480
+  iter   694/2800  reward=  +1.778
+  iter   695/2800  reward=  -2.682
+  iter   696/2800  reward=  -3.338
+  iter   697/2800  reward=  -2.671
+  iter   698/2800  reward=  -3.159
+  iter   699/2800  reward=  -2.512
+  iter   700/2800  reward=  -1.034
+
+  ── EVAL @ iter 700 ──
+     Accuracy    : 0.9909  (99.09%)  [upstream metric; tracked-only 98.81%]
+     Reward      : +25.145 ± 43.494
+     Ep length   : 209.5 steps
+     Sensors/step: 5.12
+
+
+  >>> movement model O1 (model 1) active in 5 worker envs + eval env
+
+
+  ── EVAL @ iter 700 (right after switch to O1) ──
+     Accuracy    : 0.8146  (81.46%)  [upstream metric; tracked-only 76.93%]
+     Reward      : -170.790 ± 251.432
+     Ep length   : 194.3 steps
+     Sensors/step: 7.95
+
+  iter   701/2800  reward= -36.762
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm.py:527: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+`UnifiedLogger` will be removed in Ray 2.7.
+  return UnifiedLogger(config, logdir, loggers=None)
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `JsonLogger interface is deprecated in favor of the `ray.tune.json.JsonLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `CSVLogger interface is deprecated in favor of the `ray.tune.csv.CSVLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `TBXLogger interface is deprecated in favor of the `ray.tune.tensorboardx.TBXLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+2026-11-19 02:20:29,727	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+
+  >>> movement model O1 (model 1) active in 5 worker envs + eval env
+
+  !!! ALARM at iteration 701 (model O1) -> warm restart #1 (full: new algorithm; optimizer state entries 0, KL coeff 0.2)
+  iter   702/2800  reward=-403.333
+  iter   703/2800  reward=-414.788
+  iter   704/2800  reward=-453.746
+  iter   705/2800  reward=-468.087
+  iter   706/2800  reward=-481.812
+  iter   707/2800  reward=-496.481
+  iter   708/2800  reward=-522.525
+  iter   709/2800  reward=-535.416
+  iter   710/2800  reward=-477.384
+
+  ── EVAL @ iter 710 ──
+     Accuracy    : 0.7576  (75.76%)  [upstream metric; tracked-only 72.54%]
+     Reward      : -285.956 ± 340.679
+     Ep length   : 254.6 steps
+     Sensors/step: 8.85
+
+  iter   711/2800  reward=-452.088
+  iter   712/2800  reward=-411.522
+  iter   713/2800  reward=-410.512
+  iter   714/2800  reward=-408.537
+  iter   715/2800  reward=-403.932
+  iter   716/2800  reward=-409.962
+  iter   717/2800  reward=-386.459
+  iter   718/2800  reward=-370.854
+  iter   719/2800  reward=-349.552
+  iter   720/2800  reward=-356.240
+
+  ── EVAL @ iter 720 ──
+     Accuracy    : 0.8299  (82.99%)  [upstream metric; tracked-only 81.84%]
+     Reward      : -135.236 ± 234.239
+     Ep length   : 204.2 steps
+     Sensors/step: 7.61
+
+  iter   721/2800  reward=-340.120
+  iter   722/2800  reward=-365.530
+  iter   723/2800  reward=-371.390
+  iter   724/2800  reward=-325.541
+  iter   725/2800  reward=-305.811
+  iter   726/2800  reward=-339.867
+  iter   727/2800  reward=-322.901
+  iter   728/2800  reward=-314.708
+  iter   729/2800  reward=-310.588
+  iter   730/2800  reward=-297.756
+
+  ── EVAL @ iter 730 ──
+     Accuracy    : 0.8256  (82.56%)  [upstream metric; tracked-only 79.66%]
+     Reward      : -127.933 ± 170.321
+     Ep length   : 160.5 steps
+     Sensors/step: 7.86
+
+  iter   731/2800  reward=-295.854
+  iter   732/2800  reward=-289.814
+  iter   733/2800  reward=-273.265
+  iter   734/2800  reward=-290.121
+  iter   735/2800  reward=-308.384
+  iter   736/2800  reward=-293.466
+  iter   737/2800  reward=-296.225
+  iter   738/2800  reward=-307.647
+  iter   739/2800  reward=-319.622
+  iter   740/2800  reward=-255.834
+
+  ── EVAL @ iter 740 ──
+     Accuracy    : 0.8304  (83.04%)  [upstream metric; tracked-only 82.00%]
+     Reward      : -125.230 ± 161.009
+     Ep length   : 217.7 steps
+     Sensors/step: 7.50
+
+  iter   741/2800  reward=-257.126
+  iter   742/2800  reward=-260.954
+  iter   743/2800  reward=-268.554
+  iter   744/2800  reward=-274.649
+  iter   745/2800  reward=-267.126
+  iter   746/2800  reward=-274.991
+  iter   747/2800  reward=-259.245
+  iter   748/2800  reward=-269.154
+  iter   749/2800  reward=-232.717
+  iter   750/2800  reward=-249.624
+
+  ── EVAL @ iter 750 ──
+     Accuracy    : 0.8496  (84.96%)  [upstream metric; tracked-only 84.06%]
+     Reward      : -79.024 ± 112.428
+     Ep length   : 164.6 steps
+     Sensors/step: 7.09
+
+  iter   751/2800  reward=-263.742
+  iter   752/2800  reward=-279.590
+  iter   753/2800  reward=-274.188
+  iter   754/2800  reward=-280.476
+  iter   755/2800  reward=-284.917
+  iter   756/2800  reward=-271.604
+  iter   757/2800  reward=-211.783
+  iter   758/2800  reward=-202.952
+  iter   759/2800  reward=-184.253
+  iter   760/2800  reward=-183.122
+
+  ── EVAL @ iter 760 ──
+     Accuracy    : 0.8645  (86.45%)  [upstream metric; tracked-only 84.93%]
+     Reward      : -83.641 ± 137.125
+     Ep length   : 188.5 steps
+     Sensors/step: 6.86
+
+  iter   761/2800  reward=-191.403
+  iter   762/2800  reward=-193.700
+  iter   763/2800  reward=-203.462
+  iter   764/2800  reward=-203.264
+  iter   765/2800  reward=-192.808
+  iter   766/2800  reward=-190.530
+  iter   767/2800  reward=-193.839
+  iter   768/2800  reward=-192.379
+  iter   769/2800  reward=-211.814
+  iter   770/2800  reward=-225.260
+
+  ── EVAL @ iter 770 ──
+     Accuracy    : 0.8118  (81.18%)  [upstream metric; tracked-only 83.83%]
+     Reward      : -96.584 ± 155.735
+     Ep length   : 225.0 steps
+     Sensors/step: 7.33
+
+  iter   771/2800  reward=-232.139
+  iter   772/2800  reward=-205.343
+  iter   773/2800  reward=-208.804
+  iter   774/2800  reward=-185.515
+  iter   775/2800  reward=-184.064
+  iter   776/2800  reward=-185.782
+  iter   777/2800  reward=-176.779
+  iter   778/2800  reward=-188.460
+  iter   779/2800  reward=-191.323
+  iter   780/2800  reward=-200.172
+
+  ── EVAL @ iter 780 ──
+     Accuracy    : 0.8183  (81.83%)  [upstream metric; tracked-only 79.99%]
+     Reward      : -88.118 ± 125.843
+     Ep length   : 219.4 steps
+     Sensors/step: 6.68
+
+  iter   781/2800  reward=-203.819
+  iter   782/2800  reward=-190.523
+  iter   783/2800  reward=-177.156
+  iter   784/2800  reward=-185.029
+  iter   785/2800  reward=-186.115
+  iter   786/2800  reward=-174.029
+  iter   787/2800  reward=-194.643
+  iter   788/2800  reward=-194.652
+  iter   789/2800  reward=-196.950
+  iter   790/2800  reward=-195.309
+
+  ── EVAL @ iter 790 ──
+     Accuracy    : 0.8394  (83.94%)  [upstream metric; tracked-only 84.21%]
+     Reward      : -89.262 ± 168.604
+     Ep length   : 230.3 steps
+     Sensors/step: 6.80
+
+  iter   791/2800  reward=-195.649
+  iter   792/2800  reward=-181.814
+  iter   793/2800  reward=-168.098
+  iter   794/2800  reward=-165.414
+  iter   795/2800  reward=-173.814
+  iter   796/2800  reward=-179.336
+  iter   797/2800  reward=-183.475
+  iter   798/2800  reward=-185.869
+  iter   799/2800  reward=-180.867
+  iter   800/2800  reward=-174.027
+
+  ── EVAL @ iter 800 ──
+     Accuracy    : 0.8659  (86.59%)  [upstream metric; tracked-only 85.75%]
+     Reward      : -57.816 ± 88.411
+     Ep length   : 189.3 steps
+     Sensors/step: 6.47
+
+  iter   801/2800  reward=-168.700
+  iter   802/2800  reward=-192.192
+  iter   803/2800  reward=-189.667
+  iter   804/2800  reward=-191.753
+  iter   805/2800  reward=-207.870
+  iter   806/2800  reward=-222.481
+  iter   807/2800  reward=-235.325
+  iter   808/2800  reward=-211.530
+  iter   809/2800  reward=-221.196
+  iter   810/2800  reward=-216.837
+
+  ── EVAL @ iter 810 ──
+     Accuracy    : 0.8606  (86.06%)  [upstream metric; tracked-only 88.16%]
+     Reward      : -47.539 ± 87.159
+     Ep length   : 204.8 steps
+     Sensors/step: 6.56
+
+  iter   811/2800  reward=-161.160
+  iter   812/2800  reward=-153.279
+  iter   813/2800  reward=-137.753
+  iter   814/2800  reward=-123.892
+  iter   815/2800  reward=-144.784
+  iter   816/2800  reward=-145.975
+  iter   817/2800  reward=-167.140
+  iter   818/2800  reward=-175.636
+  iter   819/2800  reward=-171.654
+  iter   820/2800  reward=-195.774
+
+  ── EVAL @ iter 820 ──
+     Accuracy    : 0.8583  (85.83%)  [upstream metric; tracked-only 86.09%]
+     Reward      : -59.520 ± 97.209
+     Ep length   : 183.8 steps
+     Sensors/step: 6.66
+
+  iter   821/2800  reward=-182.696
+  iter   822/2800  reward=-187.728
+  iter   823/2800  reward=-165.604
+  iter   824/2800  reward=-155.636
+  iter   825/2800  reward=-138.286
+  iter   826/2800  reward=-146.332
+  iter   827/2800  reward=-126.388
+  iter   828/2800  reward=-132.045
+  iter   829/2800  reward=-138.420
+  iter   830/2800  reward=-140.044
+
+  ── EVAL @ iter 830 ──
+     Accuracy    : 0.8881  (88.81%)  [upstream metric; tracked-only 89.58%]
+     Reward      : -41.075 ± 71.728
+     Ep length   : 189.9 steps
+     Sensors/step: 6.42
+
+  iter   831/2800  reward=-135.808
+  iter   832/2800  reward=-146.269
+  iter   833/2800  reward=-157.806
+  iter   834/2800  reward=-136.756
+  iter   835/2800  reward=-150.797
+  iter   836/2800  reward=-155.798
+  iter   837/2800  reward=-133.406
+  iter   838/2800  reward=-161.281
+  iter   839/2800  reward=-160.826
+  iter   840/2800  reward=-169.660
+
+  ── EVAL @ iter 840 ──
+     Accuracy    : 0.8960  (89.60%)  [upstream metric; tracked-only 90.14%]
+     Reward      : -38.448 ± 83.895
+     Ep length   : 209.1 steps
+     Sensors/step: 6.40
+
+  iter   841/2800  reward=-164.996
+  iter   842/2800  reward=-144.420
+  iter   843/2800  reward=-135.610
+  iter   844/2800  reward=-145.974
+  iter   845/2800  reward=-141.841
+  iter   846/2800  reward=-155.706
+  iter   847/2800  reward=-158.900
+  iter   848/2800  reward=-180.325
+  iter   849/2800  reward=-179.848
+  iter   850/2800  reward=-186.355
+
+  ── EVAL @ iter 850 ──
+     Accuracy    : 0.8487  (84.87%)  [upstream metric; tracked-only 84.73%]
+     Reward      : -70.738 ± 82.011
+     Ep length   : 202.2 steps
+     Sensors/step: 6.83
+
+  iter   851/2800  reward=-178.322
+  iter   852/2800  reward=-166.586
+  iter   853/2800  reward=-160.666
+  iter   854/2800  reward=-146.196
+  iter   855/2800  reward=-145.491
+  iter   856/2800  reward=-140.688
+  iter   857/2800  reward=-154.338
+  iter   858/2800  reward=-160.595
+  iter   859/2800  reward=-154.968
+  iter   860/2800  reward=-147.697
+
+  ── EVAL @ iter 860 ──
+     Accuracy    : 0.8795  (87.95%)  [upstream metric; tracked-only 87.87%]
+     Reward      : -41.395 ± 71.679
+     Ep length   : 236.1 steps
+     Sensors/step: 6.20
+
+  iter   861/2800  reward=-162.632
+  iter   862/2800  reward=-160.506
+  iter   863/2800  reward=-152.265
+  iter   864/2800  reward=-152.774
+  iter   865/2800  reward=-172.357
+  iter   866/2800  reward=-157.682
+  iter   867/2800  reward=-162.530
+  iter   868/2800  reward=-159.607
+  iter   869/2800  reward=-172.992
+  iter   870/2800  reward=-170.045
+
+  ── EVAL @ iter 870 ──
+     Accuracy    : 0.8658  (86.58%)  [upstream metric; tracked-only 87.12%]
+     Reward      : -40.486 ± 64.387
+     Ep length   : 181.5 steps
+     Sensors/step: 6.53
+
+  iter   871/2800  reward=-158.721
+  iter   872/2800  reward=-164.038
+  iter   873/2800  reward=-156.286
+  iter   874/2800  reward=-158.590
+  iter   875/2800  reward=-144.296
+  iter   876/2800  reward=-153.743
+  iter   877/2800  reward=-145.551
+  iter   878/2800  reward=-137.519
+  iter   879/2800  reward=-139.126
+  iter   880/2800  reward=-142.144
+
+  ── EVAL @ iter 880 ──
+     Accuracy    : 0.8819  (88.19%)  [upstream metric; tracked-only 88.72%]
+     Reward      : -29.837 ± 67.726
+     Ep length   : 179.2 steps
+     Sensors/step: 6.22
+
+  iter   881/2800  reward=-126.467
+  iter   882/2800  reward=-125.372
+  iter   883/2800  reward=-120.088
+  iter   884/2800  reward=-127.442
+  iter   885/2800  reward=-121.474
+  iter   886/2800  reward=-128.648
+  iter   887/2800  reward=-133.717
+  iter   888/2800  reward=-135.224
+  iter   889/2800  reward=-138.306
+  iter   890/2800  reward=-138.391
+
+  ── EVAL @ iter 890 ──
+     Accuracy    : 0.8673  (86.73%)  [upstream metric; tracked-only 88.42%]
+     Reward      : -27.884 ± 61.931
+     Ep length   : 171.3 steps
+     Sensors/step: 6.36
+
+  iter   891/2800  reward=-131.309
+  iter   892/2800  reward=-126.106
+  iter   893/2800  reward=-130.509
+  iter   894/2800  reward=-126.320
+  iter   895/2800  reward=-120.059
+  iter   896/2800  reward=-114.810
+  iter   897/2800  reward=-127.597
+  iter   898/2800  reward=-135.122
+  iter   899/2800  reward=-127.518
+  iter   900/2800  reward=-136.284
+
+  ── EVAL @ iter 900 ──
+     Accuracy    : 0.8732  (87.32%)  [upstream metric; tracked-only 87.91%]
+     Reward      : -34.942 ± 63.337
+     Ep length   : 190.4 steps
+     Sensors/step: 6.06
+
+  iter   901/2800  reward=-159.118
+  iter   902/2800  reward=-160.226
+  iter   903/2800  reward=-124.194
+  iter   904/2800  reward=-136.838
+  iter   905/2800  reward=-119.402
+  iter   906/2800  reward=-115.702
+  iter   907/2800  reward=-113.547
+  iter   908/2800  reward=-123.458
+  iter   909/2800  reward=-124.674
+  iter   910/2800  reward=-127.494
+
+  ── EVAL @ iter 910 ──
+     Accuracy    : 0.8767  (87.67%)  [upstream metric; tracked-only 88.26%]
+     Reward      : -38.434 ± 63.930
+     Ep length   : 196.7 steps
+     Sensors/step: 6.33
+
+  iter   911/2800  reward=-133.738
+  iter   912/2800  reward=-131.112
+  iter   913/2800  reward=-141.142
+  iter   914/2800  reward=-134.190
+  iter   915/2800  reward=-126.866
+  iter   916/2800  reward=-133.153
+  iter   917/2800  reward=-127.491
+  iter   918/2800  reward=-139.215
+  iter   919/2800  reward=-138.300
+  iter   920/2800  reward=-148.272
+
+  ── EVAL @ iter 920 ──
+     Accuracy    : 0.8496  (84.96%)  [upstream metric; tracked-only 86.30%]
+     Reward      : -58.489 ± 78.506
+     Ep length   : 183.7 steps
+     Sensors/step: 6.94
+
+  iter   921/2800  reward=-155.234
+  iter   922/2800  reward=-146.170
+  iter   923/2800  reward=-146.422
+  iter   924/2800  reward=-121.136
+  iter   925/2800  reward=-130.201
+  iter   926/2800  reward=-130.700
+  iter   927/2800  reward=-124.474
+  iter   928/2800  reward=-122.691
+  iter   929/2800  reward=-132.320
+  iter   930/2800  reward=-120.401
+
+  ── EVAL @ iter 930 ──
+     Accuracy    : 0.8699  (86.99%)  [upstream metric; tracked-only 88.22%]
+     Reward      : -47.581 ± 81.858
+     Ep length   : 192.0 steps
+     Sensors/step: 6.72
+
+  iter   931/2800  reward=-108.852
+  iter   932/2800  reward=-117.800
+  iter   933/2800  reward=-131.733
+  iter   934/2800  reward=-136.871
+  iter   935/2800  reward=-146.787
+  iter   936/2800  reward=-137.182
+  iter   937/2800  reward=-119.592
+  iter   938/2800  reward=-119.523
+  iter   939/2800  reward=-128.848
+  iter   940/2800  reward=-109.504
+
+  ── EVAL @ iter 940 ──
+     Accuracy    : 0.8643  (86.43%)  [upstream metric; tracked-only 86.85%]
+     Reward      : -48.872 ± 75.185
+     Ep length   : 199.8 steps
+     Sensors/step: 6.41
+
+  iter   941/2800  reward=-104.921
+  iter   942/2800  reward= -95.399
+  iter   943/2800  reward= -95.562
+  iter   944/2800  reward= -79.758
+  iter   945/2800  reward= -92.446
+  iter   946/2800  reward= -96.318
+  iter   947/2800  reward=-111.775
+  iter   948/2800  reward=-117.344
+  iter   949/2800  reward=-121.904
+  iter   950/2800  reward=-125.102
+
+  ── EVAL @ iter 950 ──
+     Accuracy    : 0.8813  (88.13%)  [upstream metric; tracked-only 88.71%]
+     Reward      : -30.245 ± 51.726
+     Ep length   : 214.7 steps
+     Sensors/step: 6.32
+
+  iter   951/2800  reward=-117.862
+  iter   952/2800  reward=-123.780
+  iter   953/2800  reward=-128.678
+  iter   954/2800  reward=-116.636
+  iter   955/2800  reward=-117.968
+  iter   956/2800  reward=-112.696
+  iter   957/2800  reward=-102.886
+  iter   958/2800  reward=-107.805
+  iter   959/2800  reward=-105.604
+  iter   960/2800  reward=-117.519
+
+  ── EVAL @ iter 960 ──
+     Accuracy    : 0.8904  (89.04%)  [upstream metric; tracked-only 89.40%]
+     Reward      : -44.013 ± 51.825
+     Ep length   : 187.9 steps
+     Sensors/step: 6.51
+
+  iter   961/2800  reward=-118.291
+  iter   962/2800  reward= -90.849
+  iter   963/2800  reward= -80.817
+  iter   964/2800  reward= -80.049
+  iter   965/2800  reward= -88.848
+  iter   966/2800  reward=-100.930
+  iter   967/2800  reward=-109.474
+  iter   968/2800  reward=-113.098
+  iter   969/2800  reward= -98.180
+  iter   970/2800  reward= -91.573
+
+  ── EVAL @ iter 970 ──
+     Accuracy    : 0.8965  (89.65%)  [upstream metric; tracked-only 88.93%]
+     Reward      : -34.898 ± 47.843
+     Ep length   : 199.7 steps
+     Sensors/step: 6.35
+
+  iter   971/2800  reward= -89.609
+  iter   972/2800  reward= -78.602
+  iter   973/2800  reward= -83.462
+  iter   974/2800  reward= -89.425
+  iter   975/2800  reward= -83.742
+  iter   976/2800  reward= -83.010
+  iter   977/2800  reward= -82.370
+  iter   978/2800  reward= -93.468
+  iter   979/2800  reward= -91.819
+  iter   980/2800  reward= -93.552
+
+  ── EVAL @ iter 980 ──
+     Accuracy    : 0.8884  (88.84%)  [upstream metric; tracked-only 88.75%]
+     Reward      : -26.292 ± 39.178
+     Ep length   : 184.8 steps
+     Sensors/step: 6.16
+
+  iter   981/2800  reward=-108.060
+  iter   982/2800  reward=-109.280
+  iter   983/2800  reward=-110.773
+  iter   984/2800  reward=-105.840
+  iter   985/2800  reward=-107.565
+  iter   986/2800  reward= -98.059
+  iter   987/2800  reward=-105.080
+  iter   988/2800  reward=-100.170
+  iter   989/2800  reward=-114.664
+  iter   990/2800  reward=-105.658
+
+  ── EVAL @ iter 990 ──
+     Accuracy    : 0.8966  (89.66%)  [upstream metric; tracked-only 89.98%]
+     Reward      : -33.812 ± 51.722
+     Ep length   : 191.4 steps
+     Sensors/step: 6.30
+
+  iter   991/2800  reward= -98.845
+  iter   992/2800  reward=-102.640
+  iter   993/2800  reward=-101.890
+  iter   994/2800  reward= -86.579
+  iter   995/2800  reward= -81.021
+  iter   996/2800  reward= -83.075
+  iter   997/2800  reward= -78.606
+  iter   998/2800  reward= -86.729
+  iter   999/2800  reward= -93.140
+  iter  1000/2800  reward= -91.646
+
+  ── EVAL @ iter 1000 ──
+     Accuracy    : 0.8834  (88.34%)  [upstream metric; tracked-only 88.46%]
+     Reward      : -40.357 ± 84.094
+     Ep length   : 205.3 steps
+     Sensors/step: 6.51
+
+  iter  1001/2800  reward= -87.034
+  iter  1002/2800  reward= -79.261
+  iter  1003/2800  reward= -77.885
+  iter  1004/2800  reward= -79.743
+  iter  1005/2800  reward= -85.791
+  iter  1006/2800  reward= -91.197
+  iter  1007/2800  reward= -93.174
+  iter  1008/2800  reward= -90.620
+  iter  1009/2800  reward= -87.995
+  iter  1010/2800  reward= -81.660
+
+  ── EVAL @ iter 1010 ──
+     Accuracy    : 0.8846  (88.46%)  [upstream metric; tracked-only 88.47%]
+     Reward      : -32.727 ± 66.820
+     Ep length   : 198.2 steps
+     Sensors/step: 6.40
+
+  iter  1011/2800  reward= -76.146
+  iter  1012/2800  reward= -71.538
+  iter  1013/2800  reward= -55.028
+  iter  1014/2800  reward= -66.832
+  iter  1015/2800  reward= -69.005
+  iter  1016/2800  reward= -62.503
+  iter  1017/2800  reward= -74.289
+  iter  1018/2800  reward= -66.506
+  iter  1019/2800  reward= -70.588
+  iter  1020/2800  reward= -76.925
+
+  ── EVAL @ iter 1020 ──
+     Accuracy    : 0.8910  (89.10%)  [upstream metric; tracked-only 89.39%]
+     Reward      : -15.424 ± 56.222
+     Ep length   : 176.7 steps
+     Sensors/step: 5.96
+
+  iter  1021/2800  reward= -76.316
+  iter  1022/2800  reward= -65.547
+  iter  1023/2800  reward= -61.256
+  iter  1024/2800  reward= -55.443
+  iter  1025/2800  reward= -52.563
+  iter  1026/2800  reward= -53.348
+  iter  1027/2800  reward= -48.874
+  iter  1028/2800  reward= -53.856
+  iter  1029/2800  reward= -61.046
+  iter  1030/2800  reward= -68.660
+
+  ── EVAL @ iter 1030 ──
+     Accuracy    : 0.8954  (89.54%)  [upstream metric; tracked-only 89.96%]
+     Reward      : -6.732 ± 50.741
+     Ep length   : 190.1 steps
+     Sensors/step: 5.81
+
+  iter  1031/2800  reward= -69.573
+  iter  1032/2800  reward= -69.670
+  iter  1033/2800  reward= -62.951
+  iter  1034/2800  reward= -62.174
+  iter  1035/2800  reward= -61.017
+  iter  1036/2800  reward= -52.830
+  iter  1037/2800  reward= -65.337
+  iter  1038/2800  reward= -58.428
+  iter  1039/2800  reward= -51.647
+  iter  1040/2800  reward= -48.850
+
+  ── EVAL @ iter 1040 ──
+     Accuracy    : 0.9126  (91.26%)  [upstream metric; tracked-only 91.03%]
+     Reward      : -21.109 ± 52.617
+     Ep length   : 184.2 steps
+     Sensors/step: 5.84
+
+  iter  1041/2800  reward= -44.321
+  iter  1042/2800  reward= -29.243
+  iter  1043/2800  reward= -34.478
+  iter  1044/2800  reward= -38.109
+  iter  1045/2800  reward= -40.244
+  iter  1046/2800  reward= -41.917
+  iter  1047/2800  reward= -45.683
+  iter  1048/2800  reward= -51.657
+  iter  1049/2800  reward= -49.165
+  iter  1050/2800  reward= -54.622
+
+  ── EVAL @ iter 1050 ──
+     Accuracy    : 0.8925  (89.25%)  [upstream metric; tracked-only 89.09%]
+     Reward      : -17.299 ± 62.229
+     Ep length   : 174.0 steps
+     Sensors/step: 5.82
+
+  iter  1051/2800  reward= -58.430
+  iter  1052/2800  reward= -49.470
+  iter  1053/2800  reward= -41.999
+  iter  1054/2800  reward= -48.299
+  iter  1055/2800  reward= -44.007
+  iter  1056/2800  reward= -45.839
+  iter  1057/2800  reward= -51.212
+  iter  1058/2800  reward= -59.356
+  iter  1059/2800  reward= -48.178
+  iter  1060/2800  reward= -50.984
+
+  ── EVAL @ iter 1060 ──
+     Accuracy    : 0.9035  (90.35%)  [upstream metric; tracked-only 90.71%]
+     Reward      : -12.651 ± 63.800
+     Ep length   : 173.2 steps
+     Sensors/step: 5.71
+
+  iter  1061/2800  reward= -43.141
+  iter  1062/2800  reward= -46.311
+  iter  1063/2800  reward= -45.616
+  iter  1064/2800  reward= -47.478
+  iter  1065/2800  reward= -55.380
+  iter  1066/2800  reward= -54.201
+  iter  1067/2800  reward= -52.930
+  iter  1068/2800  reward= -50.258
+  iter  1069/2800  reward= -37.288
+  iter  1070/2800  reward= -36.262
+
+  ── EVAL @ iter 1070 ──
+     Accuracy    : 0.9197  (91.97%)  [upstream metric; tracked-only 91.32%]
+     Reward      : -2.407 ± 50.979
+     Ep length   : 186.7 steps
+     Sensors/step: 5.51
+
+  iter  1071/2800  reward= -34.535
+  iter  1072/2800  reward= -25.708
+  iter  1073/2800  reward= -29.648
+  iter  1074/2800  reward= -31.509
+  iter  1075/2800  reward= -35.108
+  iter  1076/2800  reward= -38.857
+  iter  1077/2800  reward= -42.252
+  iter  1078/2800  reward= -48.811
+  iter  1079/2800  reward= -37.100
+  iter  1080/2800  reward= -36.126
+
+  ── EVAL @ iter 1080 ──
+     Accuracy    : 0.9024  (90.24%)  [upstream metric; tracked-only 91.12%]
+     Reward      : -3.686 ± 81.845
+     Ep length   : 229.0 steps
+     Sensors/step: 5.89
+
+  iter  1081/2800  reward= -28.574
+  iter  1082/2800  reward= -15.785
+  iter  1083/2800  reward= -21.766
+  iter  1084/2800  reward= -24.349
+  iter  1085/2800  reward= -24.794
+  iter  1086/2800  reward= -27.662
+  iter  1087/2800  reward= -32.914
+  iter  1088/2800  reward= -27.326
+  iter  1089/2800  reward= -23.594
+  iter  1090/2800  reward= -20.688
+
+  ── EVAL @ iter 1090 ──
+     Accuracy    : 0.8944  (89.44%)  [upstream metric; tracked-only 90.36%]
+     Reward      : -15.265 ± 78.217
+     Ep length   : 192.8 steps
+     Sensors/step: 6.12
+
+  iter  1091/2800  reward= -31.003
+  iter  1092/2800  reward= -39.817
+  iter  1093/2800  reward= -37.795
+  iter  1094/2800  reward= -30.873
+  iter  1095/2800  reward= -39.568
+  iter  1096/2800  reward= -32.428
+  iter  1097/2800  reward= -28.134
+  iter  1098/2800  reward= -17.329
+  iter  1099/2800  reward= -17.982
+  iter  1100/2800  reward= -18.523
+
+  ── EVAL @ iter 1100 ──
+     Accuracy    : 0.8953  (89.53%)  [upstream metric; tracked-only 88.78%]
+     Reward      : -30.166 ± 108.071
+     Ep length   : 206.7 steps
+     Sensors/step: 6.13
+
+  iter  1101/2800  reward= -10.132
+  iter  1102/2800  reward= -14.989
+  iter  1103/2800  reward= -15.737
+  iter  1104/2800  reward= -18.597
+  iter  1105/2800  reward= -27.454
+  iter  1106/2800  reward= -36.414
+  iter  1107/2800  reward= -33.169
+  iter  1108/2800  reward= -34.571
+  iter  1109/2800  reward= -44.296
+  iter  1110/2800  reward= -35.530
+
+  ── EVAL @ iter 1110 ──
+     Accuracy    : 0.9110  (91.10%)  [upstream metric; tracked-only 91.44%]
+     Reward      : -19.353 ± 59.862
+     Ep length   : 182.0 steps
+     Sensors/step: 5.95
+
+  iter  1111/2800  reward= -34.066
+  iter  1112/2800  reward= -33.964
+  iter  1113/2800  reward= -31.436
+  iter  1114/2800  reward= -27.834
+  iter  1115/2800  reward= -51.643
+  iter  1116/2800  reward= -54.603
+  iter  1117/2800  reward= -55.626
+  iter  1118/2800  reward= -63.270
+  iter  1119/2800  reward= -46.908
+  iter  1120/2800  reward= -43.115
+
+  ── EVAL @ iter 1120 ──
+     Accuracy    : 0.9170  (91.70%)  [upstream metric; tracked-only 90.67%]
+     Reward      : +1.715 ± 57.519
+     Ep length   : 180.5 steps
+     Sensors/step: 5.57
+
+  iter  1121/2800  reward= -29.512
+  iter  1122/2800  reward= -25.136
+  iter  1123/2800  reward= -30.674
+  iter  1124/2800  reward= -31.879
+  iter  1125/2800  reward= -36.716
+  iter  1126/2800  reward= -35.843
+  iter  1127/2800  reward= -30.500
+  iter  1128/2800  reward= -23.424
+  iter  1129/2800  reward= -27.916
+  iter  1130/2800  reward= -20.565
+
+  ── EVAL @ iter 1130 ──
+     Accuracy    : 0.9205  (92.05%)  [upstream metric; tracked-only 92.14%]
+     Reward      : -1.445 ± 54.510
+     Ep length   : 202.2 steps
+     Sensors/step: 5.77
+
+  iter  1131/2800  reward= -15.742
+  iter  1132/2800  reward= -10.293
+  iter  1133/2800  reward= -17.404
+  iter  1134/2800  reward= -13.906
+  iter  1135/2800  reward=  -9.974
+  iter  1136/2800  reward=  -9.908
+  iter  1137/2800  reward= -16.680
+  iter  1138/2800  reward= -12.498
+  iter  1139/2800  reward= -17.728
+  iter  1140/2800  reward= -23.626
+
+  ── EVAL @ iter 1140 ──
+     Accuracy    : 0.9145  (91.45%)  [upstream metric; tracked-only 91.90%]
+     Reward      : -3.089 ± 62.794
+     Ep length   : 199.3 steps
+     Sensors/step: 5.71
+
+  iter  1141/2800  reward= -19.034
+  iter  1142/2800  reward=  -8.831
+  iter  1143/2800  reward=  -9.539
+  iter  1144/2800  reward=  -6.615
+  iter  1145/2800  reward= -10.100
+  iter  1146/2800  reward= -11.867
+  iter  1147/2800  reward= -20.532
+  iter  1148/2800  reward= -23.679
+  iter  1149/2800  reward= -18.334
+  iter  1150/2800  reward= -22.495
+
+  ── EVAL @ iter 1150 ──
+     Accuracy    : 0.9182  (91.82%)  [upstream metric; tracked-only 91.69%]
+     Reward      : +14.701 ± 58.793
+     Ep length   : 206.7 steps
+     Sensors/step: 5.37
+
+  iter  1151/2800  reward= -28.927
+  iter  1152/2800  reward= -28.407
+  iter  1153/2800  reward= -31.240
+  iter  1154/2800  reward= -28.772
+  iter  1155/2800  reward= -27.550
+  iter  1156/2800  reward= -27.403
+  iter  1157/2800  reward= -25.540
+  iter  1158/2800  reward= -23.423
+  iter  1159/2800  reward= -14.853
+  iter  1160/2800  reward=  -7.708
+
+  ── EVAL @ iter 1160 ──
+     Accuracy    : 0.9332  (93.32%)  [upstream metric; tracked-only 95.25%]
+     Reward      : +0.672 ± 78.072
+     Ep length   : 178.5 steps
+     Sensors/step: 5.83
+
+  iter  1161/2800  reward= -11.912
+  iter  1162/2800  reward=  -3.704
+  iter  1163/2800  reward= -11.656
+  iter  1164/2800  reward=  -7.608
+  iter  1165/2800  reward=  -6.983
+  iter  1166/2800  reward=  -0.030
+  iter  1167/2800  reward=  -4.643
+  iter  1168/2800  reward=  +3.714
+  iter  1169/2800  reward=  -1.887
+  iter  1170/2800  reward=  -1.771
+
+  ── EVAL @ iter 1170 ──
+     Accuracy    : 0.9367  (93.67%)  [upstream metric; tracked-only 94.11%]
+     Reward      : -10.075 ± 90.493
+     Ep length   : 199.0 steps
+     Sensors/step: 5.68
+
+  iter  1171/2800  reward=  -7.307
+  iter  1172/2800  reward= -12.474
+  iter  1173/2800  reward= -11.376
+  iter  1174/2800  reward=  -9.420
+  iter  1175/2800  reward= -19.634
+  iter  1176/2800  reward= -12.254
+  iter  1177/2800  reward=  -8.327
+  iter  1178/2800  reward= -12.821
+  iter  1179/2800  reward= -12.964
+  iter  1180/2800  reward=  -4.178
+
+  ── EVAL @ iter 1180 ──
+     Accuracy    : 0.9377  (93.77%)  [upstream metric; tracked-only 94.93%]
+     Reward      : +3.737 ± 102.227
+     Ep length   : 212.9 steps
+     Sensors/step: 5.52
+
+  iter  1181/2800  reward=  +4.327
+  iter  1182/2800  reward=  -5.081
+  iter  1183/2800  reward= -13.105
+  iter  1184/2800  reward= -13.457
+  iter  1185/2800  reward=  -7.408
+  iter  1186/2800  reward= -12.918
+  iter  1187/2800  reward=  -7.590
+  iter  1188/2800  reward=  -3.470
+  iter  1189/2800  reward=  -8.301
+  iter  1190/2800  reward= -20.562
+
+  ── EVAL @ iter 1190 ──
+     Accuracy    : 0.8861  (88.61%)  [upstream metric; tracked-only 88.45%]
+     Reward      : -13.034 ± 59.611
+     Ep length   : 151.9 steps
+     Sensors/step: 5.75
+
+  iter  1191/2800  reward= -21.045
+  iter  1192/2800  reward= -16.154
+  iter  1193/2800  reward= -12.864
+  iter  1194/2800  reward= -16.131
+  iter  1195/2800  reward=  -9.990
+  iter  1196/2800  reward= -12.945
+  iter  1197/2800  reward= -17.932
+  iter  1198/2800  reward= -19.624
+  iter  1199/2800  reward= -15.020
+  iter  1200/2800  reward= -13.798
+
+  ── EVAL @ iter 1200 ──
+     Accuracy    : 0.9480  (94.80%)  [upstream metric; tracked-only 95.86%]
+     Reward      : +22.406 ± 61.048
+     Ep length   : 207.4 steps
+     Sensors/step: 5.10
+
+  iter  1201/2800  reward= -15.470
+  iter  1202/2800  reward=  -8.399
+  iter  1203/2800  reward= -10.017
+  iter  1204/2800  reward=  -9.401
+  iter  1205/2800  reward=  -8.896
+  iter  1206/2800  reward=  -5.104
+  iter  1207/2800  reward= -13.427
+  iter  1208/2800  reward=  -8.235
+  iter  1209/2800  reward= -11.725
+  iter  1210/2800  reward= -11.174
+
+  ── EVAL @ iter 1210 ──
+     Accuracy    : 0.9418  (94.18%)  [upstream metric; tracked-only 96.73%]
+     Reward      : +21.808 ± 72.952
+     Ep length   : 200.5 steps
+     Sensors/step: 5.33
+
+  iter  1211/2800  reward=  -2.168
+  iter  1212/2800  reward=  +4.682
+  iter  1213/2800  reward=  +6.112
+  iter  1214/2800  reward=  +9.043
+  iter  1215/2800  reward=  +5.204
+  iter  1216/2800  reward=  -1.917
+  iter  1217/2800  reward=  +0.112
+  iter  1218/2800  reward=  -2.805
+  iter  1219/2800  reward=  -7.274
+  iter  1220/2800  reward=  -5.151
+
+  ── EVAL @ iter 1220 ──
+     Accuracy    : 0.9261  (92.61%)  [upstream metric; tracked-only 94.07%]
+     Reward      : +6.570 ± 93.326
+     Ep length   : 207.7 steps
+     Sensors/step: 5.44
+
+  iter  1221/2800  reward=  -0.359
+  iter  1222/2800  reward=  -3.404
+  iter  1223/2800  reward=  -8.048
+  iter  1224/2800  reward=  -7.839
+  iter  1225/2800  reward=  -4.665
+  iter  1226/2800  reward=  -2.472
+  iter  1227/2800  reward=  -2.069
+  iter  1228/2800  reward=  +9.678
+  iter  1229/2800  reward=  +8.966
+  iter  1230/2800  reward= +14.017
+
+  ── EVAL @ iter 1230 ──
+     Accuracy    : 0.9497  (94.97%)  [upstream metric; tracked-only 94.78%]
+     Reward      : +6.558 ± 81.853
+     Ep length   : 188.4 steps
+     Sensors/step: 5.18
+
+  iter  1231/2800  reward=  +9.370
+  iter  1232/2800  reward=  +5.952
+  iter  1233/2800  reward= +11.946
+  iter  1234/2800  reward=  +2.276
+  iter  1235/2800  reward=  +7.540
+  iter  1236/2800  reward=  +0.119
+  iter  1237/2800  reward=  +0.988
+  iter  1238/2800  reward=  +2.707
+  iter  1239/2800  reward=  -0.901
+  iter  1240/2800  reward=  -4.919
+
+  ── EVAL @ iter 1240 ──
+     Accuracy    : 0.9481  (94.81%)  [upstream metric; tracked-only 95.43%]
+     Reward      : +16.374 ± 83.408
+     Ep length   : 191.2 steps
+     Sensors/step: 5.13
+
+  iter  1241/2800  reward=  -4.372
+  iter  1242/2800  reward=  -5.524
+  iter  1243/2800  reward=  -9.998
+  iter  1244/2800  reward=  -5.520
+  iter  1245/2800  reward=  -9.386
+  iter  1246/2800  reward= -15.326
+  iter  1247/2800  reward= -14.822
+  iter  1248/2800  reward= -18.152
+  iter  1249/2800  reward= -15.298
+  iter  1250/2800  reward= -10.304
+
+  ── EVAL @ iter 1250 ──
+     Accuracy    : 0.9343  (93.43%)  [upstream metric; tracked-only 95.41%]
+     Reward      : +20.966 ± 88.132
+     Ep length   : 170.0 steps
+     Sensors/step: 4.97
+
+  iter  1251/2800  reward=  -1.768
+  iter  1252/2800  reward=  -1.736
+  iter  1253/2800  reward=  -7.415
+  iter  1254/2800  reward=  +1.164
+  iter  1255/2800  reward=  -5.536
+  iter  1256/2800  reward=  -7.825
+  iter  1257/2800  reward=  -0.593
+  iter  1258/2800  reward=  -5.884
+  iter  1259/2800  reward=  +2.030
+  iter  1260/2800  reward=  +1.438
+
+  ── EVAL @ iter 1260 ──
+     Accuracy    : 0.9350  (93.50%)  [upstream metric; tracked-only 93.95%]
+     Reward      : +10.759 ± 83.319
+     Ep length   : 184.4 steps
+     Sensors/step: 5.03
+
+  iter  1261/2800  reward=  +8.720
+  iter  1262/2800  reward=  +7.650
+  iter  1263/2800  reward= +15.310
+  iter  1264/2800  reward=  +0.489
+  iter  1265/2800  reward=  +2.132
+  iter  1266/2800  reward=  +1.101
+  iter  1267/2800  reward=  +6.811
+  iter  1268/2800  reward= +11.234
+  iter  1269/2800  reward= +20.355
+  iter  1270/2800  reward= +21.624
+
+  ── EVAL @ iter 1270 ──
+     Accuracy    : 0.9115  (91.15%)  [upstream metric; tracked-only 93.49%]
+     Reward      : +13.710 ± 79.211
+     Ep length   : 188.0 steps
+     Sensors/step: 5.20
+
+  iter  1271/2800  reward= +12.273
+  iter  1272/2800  reward= -10.371
+  iter  1273/2800  reward= -19.273
+  iter  1274/2800  reward= -21.082
+  iter  1275/2800  reward= -17.909
+  iter  1276/2800  reward=  -8.158
+  iter  1277/2800  reward=  -1.328
+  iter  1278/2800  reward=  -8.194
+  iter  1279/2800  reward=  -6.240
+  iter  1280/2800  reward=  -6.418
+
+  ── EVAL @ iter 1280 ──
+     Accuracy    : 0.9426  (94.26%)  [upstream metric; tracked-only 95.08%]
+     Reward      : +20.558 ± 85.254
+     Ep length   : 193.2 steps
+     Sensors/step: 5.14
+
+  iter  1281/2800  reward= -10.047
+  iter  1282/2800  reward= -14.927
+  iter  1283/2800  reward=  -8.318
+  iter  1284/2800  reward=  -4.280
+  iter  1285/2800  reward=  -7.778
+  iter  1286/2800  reward=  -6.912
+  iter  1287/2800  reward=  +1.428
+  iter  1288/2800  reward=  +1.780
+  iter  1289/2800  reward=  -1.590
+  iter  1290/2800  reward=  +4.874
+
+  ── EVAL @ iter 1290 ──
+     Accuracy    : 0.9253  (92.53%)  [upstream metric; tracked-only 93.55%]
+     Reward      : +9.473 ± 84.858
+     Ep length   : 176.4 steps
+     Sensors/step: 5.35
+
+  iter  1291/2800  reward=  +7.678
+  iter  1292/2800  reward=  +4.354
+  iter  1293/2800  reward=  +6.778
+  iter  1294/2800  reward=  +9.091
+  iter  1295/2800  reward= +10.216
+  iter  1296/2800  reward= +17.217
+  iter  1297/2800  reward= +16.094
+  iter  1298/2800  reward= +14.506
+  iter  1299/2800  reward=  +5.513
+  iter  1300/2800  reward=  -2.295
+
+  ── EVAL @ iter 1300 ──
+     Accuracy    : 0.9386  (93.86%)  [upstream metric; tracked-only 95.21%]
+     Reward      : +31.800 ± 96.313
+     Ep length   : 212.7 steps
+     Sensors/step: 4.96
+
+  iter  1301/2800  reward=  -4.211
+  iter  1302/2800  reward=  -8.357
+  iter  1303/2800  reward=  -1.118
+  iter  1304/2800  reward=  +2.394
+  iter  1305/2800  reward=  +0.266
+  iter  1306/2800  reward=  +1.378
+  iter  1307/2800  reward=  +6.034
+  iter  1308/2800  reward= +15.935
+  iter  1309/2800  reward= +24.861
+  iter  1310/2800  reward= +22.858
+
+  ── EVAL @ iter 1310 ──
+     Accuracy    : 0.9423  (94.23%)  [upstream metric; tracked-only 96.10%]
+     Reward      : +38.408 ± 109.927
+     Ep length   : 222.1 steps
+     Sensors/step: 4.88
+
+  iter  1311/2800  reward= +23.295
+  iter  1312/2800  reward= +14.847
+  iter  1313/2800  reward=  +6.985
+  iter  1314/2800  reward= +13.724
+  iter  1315/2800  reward= +12.985
+  iter  1316/2800  reward= +11.574
+  iter  1317/2800  reward=  +9.016
+  iter  1318/2800  reward= +12.573
+  iter  1319/2800  reward= +10.316
+  iter  1320/2800  reward=  +5.060
+
+  ── EVAL @ iter 1320 ──
+     Accuracy    : 0.9535  (95.35%)  [upstream metric; tracked-only 95.79%]
+     Reward      : +32.890 ± 104.208
+     Ep length   : 225.9 steps
+     Sensors/step: 4.74
+
+  iter  1321/2800  reward= +10.413
+  iter  1322/2800  reward= +10.619
+  iter  1323/2800  reward= +11.918
+  iter  1324/2800  reward=  +9.959
+  iter  1325/2800  reward= +16.590
+  iter  1326/2800  reward= +25.472
+  iter  1327/2800  reward= +21.618
+  iter  1328/2800  reward= +17.288
+  iter  1329/2800  reward= +22.226
+  iter  1330/2800  reward= +23.162
+
+  ── EVAL @ iter 1330 ──
+     Accuracy    : 0.9426  (94.26%)  [upstream metric; tracked-only 96.06%]
+     Reward      : +36.915 ± 91.577
+     Ep length   : 201.8 steps
+     Sensors/step: 4.90
+
+  iter  1331/2800  reward= +23.626
+  iter  1332/2800  reward= +15.620
+  iter  1333/2800  reward= +23.892
+  iter  1334/2800  reward= +17.422
+  iter  1335/2800  reward= +17.234
+  iter  1336/2800  reward= +15.984
+  iter  1337/2800  reward= +16.832
+  iter  1338/2800  reward= +17.007
+  iter  1339/2800  reward= +15.590
+  iter  1340/2800  reward= +11.174
+
+  ── EVAL @ iter 1340 ──
+     Accuracy    : 0.9411  (94.11%)  [upstream metric; tracked-only 96.27%]
+     Reward      : +40.308 ± 100.212
+     Ep length   : 213.5 steps
+     Sensors/step: 4.99
+
+  iter  1341/2800  reward= +10.838
+  iter  1342/2800  reward=  +2.842
+  iter  1343/2800  reward=  +1.263
+  iter  1344/2800  reward=  +5.168
+  iter  1345/2800  reward=  +2.749
+  iter  1346/2800  reward=  +3.367
+  iter  1347/2800  reward=  +5.703
+  iter  1348/2800  reward=  -3.360
+  iter  1349/2800  reward=  +5.583
+  iter  1350/2800  reward=  +0.280
+
+  ── EVAL @ iter 1350 ──
+     Accuracy    : 0.9342  (93.42%)  [upstream metric; tracked-only 95.44%]
+     Reward      : +25.737 ± 85.911
+     Ep length   : 193.4 steps
+     Sensors/step: 5.14
+
+  iter  1351/2800  reward=  +2.308
+  iter  1352/2800  reward=  -5.227
+  iter  1353/2800  reward=  -0.812
+  iter  1354/2800  reward= -11.509
+  iter  1355/2800  reward=  -2.984
+  iter  1356/2800  reward=  -2.883
+  iter  1357/2800  reward=  -1.322
+  iter  1358/2800  reward=  +3.067
+  iter  1359/2800  reward= +13.009
+  iter  1360/2800  reward= +10.099
+
+  ── EVAL @ iter 1360 ──
+     Accuracy    : 0.9411  (94.11%)  [upstream metric; tracked-only 95.79%]
+     Reward      : +36.670 ± 89.323
+     Ep length   : 211.3 steps
+     Sensors/step: 4.77
+
+  iter  1361/2800  reward=  +4.331
+  iter  1362/2800  reward=  +6.174
+  iter  1363/2800  reward=  +7.582
+  iter  1364/2800  reward= -13.193
+  iter  1365/2800  reward= -20.408
+  iter  1366/2800  reward= -15.647
+  iter  1367/2800  reward= -23.132
+  iter  1368/2800  reward= -24.958
+  iter  1369/2800  reward=  -0.948
+  iter  1370/2800  reward=  +4.102
+
+  ── EVAL @ iter 1370 ──
+     Accuracy    : 0.9498  (94.98%)  [upstream metric; tracked-only 95.91%]
+     Reward      : +39.044 ± 92.569
+     Ep length   : 219.0 steps
+     Sensors/step: 4.84
+
+  iter  1371/2800  reward=  +6.220
+  iter  1372/2800  reward= +12.138
+  iter  1373/2800  reward= +17.530
+  iter  1374/2800  reward= +10.638
+  iter  1375/2800  reward=  +8.896
+  iter  1376/2800  reward=  +5.828
+  iter  1377/2800  reward=  +3.814
+  iter  1378/2800  reward=  +0.362
+  iter  1379/2800  reward=  +5.488
+  iter  1380/2800  reward=  +5.978
+
+  ── EVAL @ iter 1380 ──
+     Accuracy    : 0.9418  (94.18%)  [upstream metric; tracked-only 95.60%]
+     Reward      : +22.630 ± 83.812
+     Ep length   : 182.1 steps
+     Sensors/step: 5.01
+
+  iter  1381/2800  reward= +15.840
+  iter  1382/2800  reward= +16.083
+  iter  1383/2800  reward= +23.824
+  iter  1384/2800  reward= +33.929
+  iter  1385/2800  reward= +30.971
+  iter  1386/2800  reward= +23.447
+  iter  1387/2800  reward= +19.006
+  iter  1388/2800  reward= +21.713
+  iter  1389/2800  reward= +17.399
+  iter  1390/2800  reward= +11.428
+
+  ── EVAL @ iter 1390 ──
+     Accuracy    : 0.9474  (94.74%)  [upstream metric; tracked-only 95.53%]
+     Reward      : +26.745 ± 80.686
+     Ep length   : 210.3 steps
+     Sensors/step: 5.01
+
+  iter  1391/2800  reward= +10.438
+  iter  1392/2800  reward=  +8.696
+  iter  1393/2800  reward=  +6.366
+  iter  1394/2800  reward= +16.788
+  iter  1395/2800  reward=  +5.743
+  iter  1396/2800  reward=  +9.187
+  iter  1397/2800  reward=  +6.772
+  iter  1398/2800  reward=  +9.195
+  iter  1399/2800  reward=  +9.828
+  iter  1400/2800  reward= +21.706
+
+  ── EVAL @ iter 1400 ──
+     Accuracy    : 0.9545  (95.45%)  [upstream metric; tracked-only 96.01%]
+     Reward      : +25.824 ± 83.294
+     Ep length   : 178.3 steps
+     Sensors/step: 4.83
+
+
+  >>> movement model O2 (model 2) active in 5 worker envs + eval env
+
+
+  ── EVAL @ iter 1400 (right after switch to O2) ──
+     Accuracy    : 0.6902  (69.02%)  [upstream metric; tracked-only 64.92%]
+     Reward      : -216.884 ± 172.611
+     Ep length   : 190.2 steps
+     Sensors/step: 9.06
+
+  iter  1401/2800  reward= -52.949
+2026-11-19 05:55:19,027	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+
+  >>> movement model O2 (model 2) active in 5 worker envs + eval env
+
+  !!! ALARM at iteration 1401 (model O2) -> warm restart #2 (full: new algorithm; optimizer state entries 0, KL coeff 0.2)
+  iter  1402/2800  reward=-362.524
+  iter  1403/2800  reward=-366.131
+  iter  1404/2800  reward=-421.946
+  iter  1405/2800  reward=-442.579
+  iter  1406/2800  reward=-441.407
+  iter  1407/2800  reward=-440.837
+  iter  1408/2800  reward=-460.822
+  iter  1409/2800  reward=-403.728
+  iter  1410/2800  reward=-385.046
+
+  ── EVAL @ iter 1410 ──
+     Accuracy    : 0.7646  (76.46%)  [upstream metric; tracked-only 69.72%]
+     Reward      : -236.926 ± 249.113
+     Ep length   : 185.0 steps
+     Sensors/step: 8.76
+
+  iter  1411/2800  reward=-369.397
+  iter  1412/2800  reward=-333.313
+  iter  1413/2800  reward=-335.632
+  iter  1414/2800  reward=-297.601
+  iter  1415/2800  reward=-312.566
+  iter  1416/2800  reward=-354.282
+  iter  1417/2800  reward=-402.250
+  iter  1418/2800  reward=-412.969
+  iter  1419/2800  reward=-415.600
+  iter  1420/2800  reward=-417.486
+
+  ── EVAL @ iter 1420 ──
+     Accuracy    : 0.7915  (79.15%)  [upstream metric; tracked-only 73.93%]
+     Reward      : -182.286 ± 203.990
+     Ep length   : 178.9 steps
+     Sensors/step: 8.19
+
+  iter  1421/2800  reward=-406.928
+  iter  1422/2800  reward=-354.640
+  iter  1423/2800  reward=-357.868
+  iter  1424/2800  reward=-376.650
+  iter  1425/2800  reward=-387.767
+  iter  1426/2800  reward=-374.330
+  iter  1427/2800  reward=-366.682
+  iter  1428/2800  reward=-395.696
+  iter  1429/2800  reward=-373.572
+  iter  1430/2800  reward=-387.954
+
+  ── EVAL @ iter 1430 ──
+     Accuracy    : 0.7889  (78.89%)  [upstream metric; tracked-only 75.51%]
+     Reward      : -204.940 ± 160.853
+     Ep length   : 211.2 steps
+     Sensors/step: 8.46
+
+  iter  1431/2800  reward=-366.537
+  iter  1432/2800  reward=-373.959
+  iter  1433/2800  reward=-354.484
+  iter  1434/2800  reward=-348.463
+  iter  1435/2800  reward=-296.238
+  iter  1436/2800  reward=-337.283
+  iter  1437/2800  reward=-328.308
+  iter  1438/2800  reward=-339.678
+  iter  1439/2800  reward=-363.432
+  iter  1440/2800  reward=-358.698
+
+  ── EVAL @ iter 1440 ──
+     Accuracy    : 0.7874  (78.74%)  [upstream metric; tracked-only 72.54%]
+     Reward      : -209.835 ± 186.011
+     Ep length   : 176.5 steps
+     Sensors/step: 8.64
+
+  iter  1441/2800  reward=-373.222
+  iter  1442/2800  reward=-359.006
+  iter  1443/2800  reward=-387.400
+  iter  1444/2800  reward=-364.676
+  iter  1445/2800  reward=-355.060
+  iter  1446/2800  reward=-353.511
+  iter  1447/2800  reward=-375.173
+  iter  1448/2800  reward=-324.674
+  iter  1449/2800  reward=-309.601
+  iter  1450/2800  reward=-302.656
+
+  ── EVAL @ iter 1450 ──
+     Accuracy    : 0.7978  (79.78%)  [upstream metric; tracked-only 74.84%]
+     Reward      : -187.491 ± 202.118
+     Ep length   : 184.8 steps
+     Sensors/step: 8.16
+
+  iter  1451/2800  reward=-309.546
+  iter  1452/2800  reward=-268.656
+  iter  1453/2800  reward=-268.139
+  iter  1454/2800  reward=-266.200
+  iter  1455/2800  reward=-241.458
+  iter  1456/2800  reward=-233.189
+  iter  1457/2800  reward=-258.380
+  iter  1458/2800  reward=-296.194
+  iter  1459/2800  reward=-290.502
+  iter  1460/2800  reward=-289.925
+
+  ── EVAL @ iter 1460 ──
+     Accuracy    : 0.8339  (83.39%)  [upstream metric; tracked-only 79.54%]
+     Reward      : -164.812 ± 172.031
+     Ep length   : 211.3 steps
+     Sensors/step: 7.71
+
+  iter  1461/2800  reward=-295.326
+  iter  1462/2800  reward=-284.748
+  iter  1463/2800  reward=-240.178
+  iter  1464/2800  reward=-274.178
+  iter  1465/2800  reward=-283.083
+  iter  1466/2800  reward=-302.383
+  iter  1467/2800  reward=-299.806
+  iter  1468/2800  reward=-287.285
+  iter  1469/2800  reward=-269.943
+  iter  1470/2800  reward=-250.131
+
+  ── EVAL @ iter 1470 ──
+     Accuracy    : 0.8050  (80.50%)  [upstream metric; tracked-only 78.46%]
+     Reward      : -170.002 ± 184.676
+     Ep length   : 192.6 steps
+     Sensors/step: 8.20
+
+  iter  1471/2800  reward=-240.924
+  iter  1472/2800  reward=-263.951
+  iter  1473/2800  reward=-250.478
+  iter  1474/2800  reward=-241.206
+  iter  1475/2800  reward=-232.718
+  iter  1476/2800  reward=-200.173
+  iter  1477/2800  reward=-187.063
+  iter  1478/2800  reward=-182.746
+  iter  1479/2800  reward=-183.091
+  iter  1480/2800  reward=-185.256
+
+  ── EVAL @ iter 1480 ──
+     Accuracy    : 0.8363  (83.63%)  [upstream metric; tracked-only 79.63%]
+     Reward      : -127.213 ± 135.137
+     Ep length   : 160.4 steps
+     Sensors/step: 7.62
+
+  iter  1481/2800  reward=-205.243
+  iter  1482/2800  reward=-214.832
+  iter  1483/2800  reward=-235.684
+  iter  1484/2800  reward=-231.541
+  iter  1485/2800  reward=-246.003
+  iter  1486/2800  reward=-263.757
+  iter  1487/2800  reward=-263.898
+  iter  1488/2800  reward=-232.346
+  iter  1489/2800  reward=-252.610
+  iter  1490/2800  reward=-264.694
+
+  ── EVAL @ iter 1490 ──
+     Accuracy    : 0.8372  (83.72%)  [upstream metric; tracked-only 80.75%]
+     Reward      : -135.712 ± 144.633
+     Ep length   : 190.1 steps
+     Sensors/step: 7.63
+
+  iter  1491/2800  reward=-263.812
+  iter  1492/2800  reward=-224.942
+  iter  1493/2800  reward=-210.626
+  iter  1494/2800  reward=-186.313
+  iter  1495/2800  reward=-170.212
+  iter  1496/2800  reward=-179.996
+  iter  1497/2800  reward=-191.154
+  iter  1498/2800  reward=-202.994
+  iter  1499/2800  reward=-211.233
+  iter  1500/2800  reward=-204.536
+
+  ── EVAL @ iter 1500 ──
+     Accuracy    : 0.8299  (82.99%)  [upstream metric; tracked-only 81.71%]
+     Reward      : -119.250 ± 107.396
+     Ep length   : 186.7 steps
+     Sensors/step: 7.61
+
+  iter  1501/2800  reward=-214.054
+  iter  1502/2800  reward=-224.092
+  iter  1503/2800  reward=-221.850
+  iter  1504/2800  reward=-210.588
+  iter  1505/2800  reward=-215.439
+  iter  1506/2800  reward=-219.139
+  iter  1507/2800  reward=-205.571
+  iter  1508/2800  reward=-203.474
+  iter  1509/2800  reward=-195.841
+  iter  1510/2800  reward=-194.241
+
+  ── EVAL @ iter 1510 ──
+     Accuracy    : 0.8375  (83.75%)  [upstream metric; tracked-only 81.72%]
+     Reward      : -133.094 ± 122.783
+     Ep length   : 198.2 steps
+     Sensors/step: 7.49
+
+  iter  1511/2800  reward=-181.592
+  iter  1512/2800  reward=-193.912
+  iter  1513/2800  reward=-188.861
+  iter  1514/2800  reward=-181.589
+  iter  1515/2800  reward=-195.433
+  iter  1516/2800  reward=-192.479
+  iter  1517/2800  reward=-186.562
+  iter  1518/2800  reward=-164.069
+  iter  1519/2800  reward=-173.364
+  iter  1520/2800  reward=-157.046
+
+  ── EVAL @ iter 1520 ──
+     Accuracy    : 0.8556  (85.56%)  [upstream metric; tracked-only 83.89%]
+     Reward      : -121.770 ± 128.105
+     Ep length   : 191.5 steps
+     Sensors/step: 7.62
+
+  iter  1521/2800  reward=-159.586
+  iter  1522/2800  reward=-168.393
+  iter  1523/2800  reward=-179.078
+  iter  1524/2800  reward=-165.915
+  iter  1525/2800  reward=-165.053
+  iter  1526/2800  reward=-180.166
+  iter  1527/2800  reward=-174.961
+  iter  1528/2800  reward=-166.861
+  iter  1529/2800  reward=-177.209
+  iter  1530/2800  reward=-181.792
+
+  ── EVAL @ iter 1530 ──
+     Accuracy    : 0.8363  (83.63%)  [upstream metric; tracked-only 82.60%]
+     Reward      : -131.252 ± 120.944
+     Ep length   : 213.1 steps
+     Sensors/step: 7.53
+
+  iter  1531/2800  reward=-183.767
+  iter  1532/2800  reward=-171.437
+  iter  1533/2800  reward=-183.790
+  iter  1534/2800  reward=-191.069
+  iter  1535/2800  reward=-180.334
+  iter  1536/2800  reward=-182.934
+  iter  1537/2800  reward=-179.733
+  iter  1538/2800  reward=-174.074
+  iter  1539/2800  reward=-185.815
+  iter  1540/2800  reward=-193.869
+
+  ── EVAL @ iter 1540 ──
+     Accuracy    : 0.8632  (86.32%)  [upstream metric; tracked-only 84.06%]
+     Reward      : -135.294 ± 132.320
+     Ep length   : 228.7 steps
+     Sensors/step: 7.46
+
+  iter  1541/2800  reward=-189.823
+  iter  1542/2800  reward=-192.778
+  iter  1543/2800  reward=-178.362
+  iter  1544/2800  reward=-178.970
+  iter  1545/2800  reward=-171.428
+  iter  1546/2800  reward=-172.706
+  iter  1547/2800  reward=-163.697
+  iter  1548/2800  reward=-173.641
+  iter  1549/2800  reward=-166.763
+  iter  1550/2800  reward=-158.756
+
+  ── EVAL @ iter 1550 ──
+     Accuracy    : 0.8703  (87.03%)  [upstream metric; tracked-only 84.84%]
+     Reward      : -108.926 ± 121.029
+     Ep length   : 183.8 steps
+     Sensors/step: 7.54
+
+  iter  1551/2800  reward=-153.393
+  iter  1552/2800  reward=-156.016
+  iter  1553/2800  reward=-144.696
+  iter  1554/2800  reward=-132.738
+  iter  1555/2800  reward=-150.232
+  iter  1556/2800  reward=-146.277
+  iter  1557/2800  reward=-152.770
+  iter  1558/2800  reward=-154.122
+  iter  1559/2800  reward=-157.730
+  iter  1560/2800  reward=-152.812
+
+  ── EVAL @ iter 1560 ──
+     Accuracy    : 0.8673  (86.73%)  [upstream metric; tracked-only 86.58%]
+     Reward      : -92.475 ± 93.569
+     Ep length   : 195.3 steps
+     Sensors/step: 7.18
+
+  iter  1561/2800  reward=-135.242
+  iter  1562/2800  reward=-145.647
+  iter  1563/2800  reward=-157.859
+  iter  1564/2800  reward=-150.586
+  iter  1565/2800  reward=-161.068
+  iter  1566/2800  reward=-174.216
+  iter  1567/2800  reward=-177.520
+  iter  1568/2800  reward=-165.933
+  iter  1569/2800  reward=-183.902
+  iter  1570/2800  reward=-172.338
+
+  ── EVAL @ iter 1570 ──
+     Accuracy    : 0.9058  (90.58%)  [upstream metric; tracked-only 88.15%]
+     Reward      : -84.821 ± 84.338
+     Ep length   : 224.0 steps
+     Sensors/step: 6.72
+
+  iter  1571/2800  reward=-159.855
+  iter  1572/2800  reward=-153.197
+  iter  1573/2800  reward=-170.250
+  iter  1574/2800  reward=-154.501
+  iter  1575/2800  reward=-135.437
+  iter  1576/2800  reward=-146.466
+  iter  1577/2800  reward=-143.870
+  iter  1578/2800  reward=-144.012
+  iter  1579/2800  reward=-154.671
+  iter  1580/2800  reward=-152.752
+
+  ── EVAL @ iter 1580 ──
+     Accuracy    : 0.8541  (85.41%)  [upstream metric; tracked-only 84.97%]
+     Reward      : -104.560 ± 101.982
+     Ep length   : 180.7 steps
+     Sensors/step: 7.57
+
+  iter  1581/2800  reward=-158.969
+  iter  1582/2800  reward=-145.454
+  iter  1583/2800  reward=-144.160
+  iter  1584/2800  reward=-157.297
+  iter  1585/2800  reward=-174.822
+  iter  1586/2800  reward=-164.390
+  iter  1587/2800  reward=-167.651
+  iter  1588/2800  reward=-164.564
+  iter  1589/2800  reward=-149.998
+  iter  1590/2800  reward=-150.411
+
+  ── EVAL @ iter 1590 ──
+     Accuracy    : 0.8700  (87.00%)  [upstream metric; tracked-only 85.16%]
+     Reward      : -105.851 ± 88.198
+     Ep length   : 202.0 steps
+     Sensors/step: 7.31
+
+  iter  1591/2800  reward=-144.652
+  iter  1592/2800  reward=-147.285
+  iter  1593/2800  reward=-156.794
+  iter  1594/2800  reward=-158.201
+  iter  1595/2800  reward=-161.582
+  iter  1596/2800  reward=-165.664
+  iter  1597/2800  reward=-171.001
+  iter  1598/2800  reward=-178.219
+  iter  1599/2800  reward=-161.628
+  iter  1600/2800  reward=-163.286
+
+  ── EVAL @ iter 1600 ──
+     Accuracy    : 0.8660  (86.60%)  [upstream metric; tracked-only 84.92%]
+     Reward      : -105.375 ± 110.443
+     Ep length   : 194.5 steps
+     Sensors/step: 7.13
+
+  iter  1601/2800  reward=-151.462
+  iter  1602/2800  reward=-158.576
+  iter  1603/2800  reward=-141.805
+  iter  1604/2800  reward=-150.696
+  iter  1605/2800  reward=-156.483
+  iter  1606/2800  reward=-144.947
+  iter  1607/2800  reward=-155.430
+  iter  1608/2800  reward=-162.418
+  iter  1609/2800  reward=-154.266
+  iter  1610/2800  reward=-169.749
+
+  ── EVAL @ iter 1610 ──
+     Accuracy    : 0.8616  (86.16%)  [upstream metric; tracked-only 84.12%]
+     Reward      : -113.490 ± 104.566
+     Ep length   : 187.4 steps
+     Sensors/step: 7.40
+
+  iter  1611/2800  reward=-179.706
+  iter  1612/2800  reward=-173.965
+  iter  1613/2800  reward=-174.099
+  iter  1614/2800  reward=-175.758
+  iter  1615/2800  reward=-157.506
+  iter  1616/2800  reward=-152.303
+  iter  1617/2800  reward=-144.896
+  iter  1618/2800  reward=-136.805
+  iter  1619/2800  reward=-142.850
+  iter  1620/2800  reward=-149.618
+
+  ── EVAL @ iter 1620 ──
+     Accuracy    : 0.8691  (86.91%)  [upstream metric; tracked-only 85.84%]
+     Reward      : -109.682 ± 107.655
+     Ep length   : 228.6 steps
+     Sensors/step: 7.12
+
+  iter  1621/2800  reward=-151.924
+  iter  1622/2800  reward=-152.298
+  iter  1623/2800  reward=-162.436
+  iter  1624/2800  reward=-158.449
+  iter  1625/2800  reward=-159.183
+  iter  1626/2800  reward=-155.106
+  iter  1627/2800  reward=-159.491
+  iter  1628/2800  reward=-156.998
+  iter  1629/2800  reward=-147.726
+  iter  1630/2800  reward=-147.410
+
+  ── EVAL @ iter 1630 ──
+     Accuracy    : 0.8809  (88.09%)  [upstream metric; tracked-only 85.24%]
+     Reward      : -99.544 ± 100.135
+     Ep length   : 183.1 steps
+     Sensors/step: 7.02
+
+  iter  1631/2800  reward=-148.060
+  iter  1632/2800  reward=-148.257
+  iter  1633/2800  reward=-145.434
+  iter  1634/2800  reward=-155.192
+  iter  1635/2800  reward=-156.613
+  iter  1636/2800  reward=-155.955
+  iter  1637/2800  reward=-164.761
+  iter  1638/2800  reward=-146.929
+  iter  1639/2800  reward=-140.766
+  iter  1640/2800  reward=-134.303
+
+  ── EVAL @ iter 1640 ──
+     Accuracy    : 0.8826  (88.26%)  [upstream metric; tracked-only 87.84%]
+     Reward      : -85.402 ± 93.397
+     Ep length   : 212.5 steps
+     Sensors/step: 6.85
+
+  iter  1641/2800  reward=-139.841
+  iter  1642/2800  reward=-136.397
+  iter  1643/2800  reward=-149.680
+  iter  1644/2800  reward=-161.107
+  iter  1645/2800  reward=-153.749
+  iter  1646/2800  reward=-155.670
+  iter  1647/2800  reward=-158.306
+  iter  1648/2800  reward=-148.109
+  iter  1649/2800  reward=-137.526
+  iter  1650/2800  reward=-140.093
+
+  ── EVAL @ iter 1650 ──
+     Accuracy    : 0.8743  (87.43%)  [upstream metric; tracked-only 86.10%]
+     Reward      : -91.801 ± 85.181
+     Ep length   : 214.1 steps
+     Sensors/step: 6.75
+
+  iter  1651/2800  reward=-142.129
+  iter  1652/2800  reward=-144.181
+  iter  1653/2800  reward=-150.820
+  iter  1654/2800  reward=-143.618
+  iter  1655/2800  reward=-146.121
+  iter  1656/2800  reward=-143.470
+  iter  1657/2800  reward=-144.256
+  iter  1658/2800  reward=-143.292
+  iter  1659/2800  reward=-145.875
+  iter  1660/2800  reward=-155.948
+
+  ── EVAL @ iter 1660 ──
+     Accuracy    : 0.8993  (89.93%)  [upstream metric; tracked-only 88.52%]
+     Reward      : -69.992 ± 74.822
+     Ep length   : 217.7 steps
+     Sensors/step: 6.46
+
+  iter  1661/2800  reward=-163.212
+  iter  1662/2800  reward=-161.673
+  iter  1663/2800  reward=-159.527
+  iter  1664/2800  reward=-161.326
+  iter  1665/2800  reward=-159.605
+  iter  1666/2800  reward=-136.986
+  iter  1667/2800  reward=-140.453
+  iter  1668/2800  reward=-135.327
+  iter  1669/2800  reward=-134.630
+  iter  1670/2800  reward=-139.135
+
+  ── EVAL @ iter 1670 ──
+     Accuracy    : 0.9123  (91.23%)  [upstream metric; tracked-only 89.48%]
+     Reward      : -55.875 ± 71.639
+     Ep length   : 187.8 steps
+     Sensors/step: 6.39
+
+  iter  1671/2800  reward=-142.042
+  iter  1672/2800  reward=-137.393
+  iter  1673/2800  reward=-133.941
+  iter  1674/2800  reward=-132.551
+  iter  1675/2800  reward=-122.382
+  iter  1676/2800  reward=-128.204
+  iter  1677/2800  reward=-140.425
+  iter  1678/2800  reward=-139.820
+  iter  1679/2800  reward=-148.257
+  iter  1680/2800  reward=-138.638
+
+  ── EVAL @ iter 1680 ──
+     Accuracy    : 0.8898  (88.98%)  [upstream metric; tracked-only 88.10%]
+     Reward      : -61.135 ± 62.117
+     Ep length   : 178.4 steps
+     Sensors/step: 6.68
+
+  iter  1681/2800  reward=-148.466
+  iter  1682/2800  reward=-139.520
+  iter  1683/2800  reward=-138.866
+  iter  1684/2800  reward=-140.008
+  iter  1685/2800  reward=-134.947
+  iter  1686/2800  reward=-131.697
+  iter  1687/2800  reward=-135.469
+  iter  1688/2800  reward=-131.937
+  iter  1689/2800  reward=-136.866
+  iter  1690/2800  reward=-135.348
+
+  ── EVAL @ iter 1690 ──
+     Accuracy    : 0.9156  (91.56%)  [upstream metric; tracked-only 90.17%]
+     Reward      : -64.724 ± 73.029
+     Ep length   : 213.4 steps
+     Sensors/step: 6.38
+
+  iter  1691/2800  reward=-140.948
+  iter  1692/2800  reward=-142.368
+  iter  1693/2800  reward=-141.650
+  iter  1694/2800  reward=-144.642
+  iter  1695/2800  reward=-144.393
+  iter  1696/2800  reward=-140.626
+  iter  1697/2800  reward=-122.808
+  iter  1698/2800  reward=-117.180
+  iter  1699/2800  reward=-110.506
+  iter  1700/2800  reward=-113.563
+
+  ── EVAL @ iter 1700 ──
+     Accuracy    : 0.9037  (90.37%)  [upstream metric; tracked-only 89.40%]
+     Reward      : -63.839 ± 59.826
+     Ep length   : 200.9 steps
+     Sensors/step: 6.52
+
+  iter  1701/2800  reward=-107.430
+  iter  1702/2800  reward=-120.174
+  iter  1703/2800  reward=-118.958
+  iter  1704/2800  reward=-113.332
+  iter  1705/2800  reward=-109.614
+  iter  1706/2800  reward=-108.205
+  iter  1707/2800  reward=-106.758
+  iter  1708/2800  reward=-107.049
+  iter  1709/2800  reward=-111.698
+  iter  1710/2800  reward=-127.348
+
+  ── EVAL @ iter 1710 ──
+     Accuracy    : 0.9214  (92.14%)  [upstream metric; tracked-only 90.78%]
+     Reward      : -46.683 ± 59.017
+     Ep length   : 193.4 steps
+     Sensors/step: 6.15
+
+  iter  1711/2800  reward=-128.055
+  iter  1712/2800  reward=-131.566
+  iter  1713/2800  reward=-123.302
+  iter  1714/2800  reward=-124.499
+  iter  1715/2800  reward=-117.159
+  iter  1716/2800  reward=-113.538
+  iter  1717/2800  reward=-113.197
+  iter  1718/2800  reward=-119.377
+  iter  1719/2800  reward=-123.946
+  iter  1720/2800  reward=-109.438
+
+  ── EVAL @ iter 1720 ──
+     Accuracy    : 0.9228  (92.28%)  [upstream metric; tracked-only 91.52%]
+     Reward      : -46.394 ± 53.595
+     Ep length   : 212.9 steps
+     Sensors/step: 6.29
+
+  iter  1721/2800  reward=-110.252
+  iter  1722/2800  reward=-113.233
+  iter  1723/2800  reward=-109.983
+  iter  1724/2800  reward=-106.858
+  iter  1725/2800  reward=-112.879
+  iter  1726/2800  reward=-109.228
+  iter  1727/2800  reward= -92.566
+  iter  1728/2800  reward=-104.140
+  iter  1729/2800  reward=-102.189
+  iter  1730/2800  reward= -99.590
+
+  ── EVAL @ iter 1730 ──
+     Accuracy    : 0.9133  (91.33%)  [upstream metric; tracked-only 90.48%]
+     Reward      : -53.495 ± 60.388
+     Ep length   : 198.6 steps
+     Sensors/step: 6.34
+
+  iter  1731/2800  reward= -98.669
+  iter  1732/2800  reward= -97.778
+  iter  1733/2800  reward= -93.499
+  iter  1734/2800  reward= -95.128
+  iter  1735/2800  reward=-100.629
+  iter  1736/2800  reward=-106.347
+  iter  1737/2800  reward=-116.220
+  iter  1738/2800  reward=-115.418
+  iter  1739/2800  reward=-115.161
+  iter  1740/2800  reward=-109.312
+
+  ── EVAL @ iter 1740 ──
+     Accuracy    : 0.9327  (93.27%)  [upstream metric; tracked-only 92.56%]
+     Reward      : -38.499 ± 49.835
+     Ep length   : 217.4 steps
+     Sensors/step: 6.20
+
+  iter  1741/2800  reward=-120.654
+  iter  1742/2800  reward=-118.073
+  iter  1743/2800  reward=-115.507
+  iter  1744/2800  reward=-116.129
+  iter  1745/2800  reward=-122.986
+  iter  1746/2800  reward=-123.270
+  iter  1747/2800  reward=-120.075
+  iter  1748/2800  reward=-113.990
+  iter  1749/2800  reward= -99.724
+  iter  1750/2800  reward= -93.938
+
+  ── EVAL @ iter 1750 ──
+     Accuracy    : 0.9431  (94.31%)  [upstream metric; tracked-only 93.31%]
+     Reward      : -34.302 ± 47.324
+     Ep length   : 213.6 steps
+     Sensors/step: 6.09
+
+  iter  1751/2800  reward= -85.155
+  iter  1752/2800  reward= -94.669
+  iter  1753/2800  reward= -87.314
+  iter  1754/2800  reward= -82.314
+  iter  1755/2800  reward= -78.030
+  iter  1756/2800  reward= -88.226
+  iter  1757/2800  reward= -77.769
+  iter  1758/2800  reward= -79.442
+  iter  1759/2800  reward= -79.461
+  iter  1760/2800  reward= -78.772
+
+  ── EVAL @ iter 1760 ──
+     Accuracy    : 0.9510  (95.10%)  [upstream metric; tracked-only 94.01%]
+     Reward      : -26.616 ± 35.406
+     Ep length   : 203.2 steps
+     Sensors/step: 6.10
+
+  iter  1761/2800  reward= -73.554
+  iter  1762/2800  reward= -80.857
+  iter  1763/2800  reward= -80.460
+  iter  1764/2800  reward= -91.750
+  iter  1765/2800  reward= -84.735
+  iter  1766/2800  reward= -86.215
+  iter  1767/2800  reward= -85.899
+  iter  1768/2800  reward= -87.214
+  iter  1769/2800  reward= -79.461
+  iter  1770/2800  reward= -81.483
+
+  ── EVAL @ iter 1770 ──
+     Accuracy    : 0.9432  (94.32%)  [upstream metric; tracked-only 94.29%]
+     Reward      : -18.288 ± 33.375
+     Ep length   : 189.3 steps
+     Sensors/step: 5.91
+
+  iter  1771/2800  reward= -81.117
+  iter  1772/2800  reward= -93.288
+  iter  1773/2800  reward= -92.056
+  iter  1774/2800  reward= -97.655
+  iter  1775/2800  reward= -98.593
+  iter  1776/2800  reward=-100.999
+  iter  1777/2800  reward= -98.581
+  iter  1778/2800  reward= -86.374
+  iter  1779/2800  reward= -72.016
+  iter  1780/2800  reward= -64.911
+
+  ── EVAL @ iter 1780 ──
+     Accuracy    : 0.9375  (93.75%)  [upstream metric; tracked-only 92.80%]
+     Reward      : -37.584 ± 51.942
+     Ep length   : 217.5 steps
+     Sensors/step: 6.16
+
+  iter  1781/2800  reward= -59.890
+  iter  1782/2800  reward= -59.963
+  iter  1783/2800  reward= -66.133
+  iter  1784/2800  reward= -67.694
+  iter  1785/2800  reward= -70.711
+  iter  1786/2800  reward= -75.939
+  iter  1787/2800  reward= -78.970
+  iter  1788/2800  reward= -77.307
+  iter  1789/2800  reward= -78.237
+  iter  1790/2800  reward= -82.291
+
+  ── EVAL @ iter 1790 ──
+     Accuracy    : 0.9469  (94.69%)  [upstream metric; tracked-only 94.43%]
+     Reward      : -25.408 ± 39.365
+     Ep length   : 213.3 steps
+     Sensors/step: 6.09
+
+  iter  1791/2800  reward= -80.925
+  iter  1792/2800  reward= -80.048
+  iter  1793/2800  reward= -77.238
+  iter  1794/2800  reward= -75.870
+  iter  1795/2800  reward= -70.251
+  iter  1796/2800  reward= -69.924
+  iter  1797/2800  reward= -66.118
+  iter  1798/2800  reward= -70.440
+  iter  1799/2800  reward= -67.835
+  iter  1800/2800  reward= -67.982
+
+  ── EVAL @ iter 1800 ──
+     Accuracy    : 0.9502  (95.02%)  [upstream metric; tracked-only 94.78%]
+     Reward      : -17.085 ± 30.670
+     Ep length   : 202.7 steps
+     Sensors/step: 6.03
+
+  iter  1801/2800  reward= -61.399
+  iter  1802/2800  reward= -60.160
+  iter  1803/2800  reward= -60.283
+  iter  1804/2800  reward= -68.816
+  iter  1805/2800  reward= -71.276
+  iter  1806/2800  reward= -70.954
+  iter  1807/2800  reward= -76.228
+  iter  1808/2800  reward= -70.244
+  iter  1809/2800  reward= -70.676
+  iter  1810/2800  reward= -72.764
+
+  ── EVAL @ iter 1810 ──
+     Accuracy    : 0.9521  (95.21%)  [upstream metric; tracked-only 94.78%]
+     Reward      : -21.392 ± 30.864
+     Ep length   : 194.4 steps
+     Sensors/step: 6.16
+
+  iter  1811/2800  reward= -65.805
+  iter  1812/2800  reward= -71.305
+  iter  1813/2800  reward= -65.180
+  iter  1814/2800  reward= -57.506
+  iter  1815/2800  reward= -59.640
+  iter  1816/2800  reward= -59.110
+  iter  1817/2800  reward= -59.802
+  iter  1818/2800  reward= -62.367
+  iter  1819/2800  reward= -68.013
+  iter  1820/2800  reward= -64.451
+
+  ── EVAL @ iter 1820 ──
+     Accuracy    : 0.9555  (95.55%)  [upstream metric; tracked-only 95.37%]
+     Reward      : -12.081 ± 30.816
+     Ep length   : 200.5 steps
+     Sensors/step: 5.94
+
+  iter  1821/2800  reward= -64.240
+  iter  1822/2800  reward= -65.489
+  iter  1823/2800  reward= -65.987
+  iter  1824/2800  reward= -65.790
+  iter  1825/2800  reward= -58.974
+  iter  1826/2800  reward= -58.948
+  iter  1827/2800  reward= -65.360
+  iter  1828/2800  reward= -68.368
+  iter  1829/2800  reward= -75.762
+  iter  1830/2800  reward= -77.385
+
+  ── EVAL @ iter 1830 ──
+     Accuracy    : 0.9475  (94.75%)  [upstream metric; tracked-only 94.10%]
+     Reward      : -22.380 ± 38.237
+     Ep length   : 211.2 steps
+     Sensors/step: 5.90
+
+  iter  1831/2800  reward= -88.157
+  iter  1832/2800  reward= -91.135
+  iter  1833/2800  reward= -70.182
+  iter  1834/2800  reward= -58.790
+  iter  1835/2800  reward= -52.833
+  iter  1836/2800  reward= -45.138
+  iter  1837/2800  reward= -53.636
+  iter  1838/2800  reward= -52.980
+  iter  1839/2800  reward= -58.290
+  iter  1840/2800  reward= -57.326
+
+  ── EVAL @ iter 1840 ──
+     Accuracy    : 0.9388  (93.88%)  [upstream metric; tracked-only 93.78%]
+     Reward      : -25.351 ± 36.373
+     Ep length   : 172.8 steps
+     Sensors/step: 6.20
+
+  iter  1841/2800  reward= -57.274
+  iter  1842/2800  reward= -57.190
+  iter  1843/2800  reward= -57.619
+  iter  1844/2800  reward= -56.268
+  iter  1845/2800  reward= -60.962
+  iter  1846/2800  reward= -68.106
+  iter  1847/2800  reward= -67.842
+  iter  1848/2800  reward= -67.278
+  iter  1849/2800  reward= -65.083
+  iter  1850/2800  reward= -67.935
+
+  ── EVAL @ iter 1850 ──
+     Accuracy    : 0.9643  (96.43%)  [upstream metric; tracked-only 95.40%]
+     Reward      : -11.706 ± 31.111
+     Ep length   : 170.3 steps
+     Sensors/step: 5.76
+
+  iter  1851/2800  reward= -58.661
+  iter  1852/2800  reward= -52.520
+  iter  1853/2800  reward= -54.735
+  iter  1854/2800  reward= -54.742
+  iter  1855/2800  reward= -56.136
+  iter  1856/2800  reward= -61.633
+  iter  1857/2800  reward= -64.739
+  iter  1858/2800  reward= -64.495
+  iter  1859/2800  reward= -64.485
+  iter  1860/2800  reward= -66.525
+
+  ── EVAL @ iter 1860 ──
+     Accuracy    : 0.9558  (95.58%)  [upstream metric; tracked-only 95.12%]
+     Reward      : -8.718 ± 29.138
+     Ep length   : 193.1 steps
+     Sensors/step: 5.77
+
+  iter  1861/2800  reward= -56.167
+  iter  1862/2800  reward= -54.946
+  iter  1863/2800  reward= -50.566
+  iter  1864/2800  reward= -54.272
+  iter  1865/2800  reward= -53.642
+  iter  1866/2800  reward= -57.194
+  iter  1867/2800  reward= -59.823
+  iter  1868/2800  reward= -57.874
+  iter  1869/2800  reward= -53.230
+  iter  1870/2800  reward= -51.912
+
+  ── EVAL @ iter 1870 ──
+     Accuracy    : 0.9531  (95.31%)  [upstream metric; tracked-only 94.66%]
+     Reward      : -14.731 ± 43.316
+     Ep length   : 228.4 steps
+     Sensors/step: 5.81
+
+  iter  1871/2800  reward= -50.920
+  iter  1872/2800  reward= -50.035
+  iter  1873/2800  reward= -55.256
+  iter  1874/2800  reward= -50.857
+  iter  1875/2800  reward= -52.541
+  iter  1876/2800  reward= -48.744
+  iter  1877/2800  reward= -48.198
+  iter  1878/2800  reward= -50.568
+  iter  1879/2800  reward= -51.984
+  iter  1880/2800  reward= -49.960
+
+  ── EVAL @ iter 1880 ──
+     Accuracy    : 0.9404  (94.04%)  [upstream metric; tracked-only 93.86%]
+     Reward      : -18.406 ± 34.459
+     Ep length   : 174.7 steps
+     Sensors/step: 6.00
+
+  iter  1881/2800  reward= -56.906
+  iter  1882/2800  reward= -57.936
+  iter  1883/2800  reward= -58.465
+  iter  1884/2800  reward= -48.003
+  iter  1885/2800  reward= -51.582
+  iter  1886/2800  reward= -54.679
+  iter  1887/2800  reward= -48.328
+  iter  1888/2800  reward= -47.920
+  iter  1889/2800  reward= -56.066
+  iter  1890/2800  reward= -70.691
+
+  ── EVAL @ iter 1890 ──
+     Accuracy    : 0.9424  (94.24%)  [upstream metric; tracked-only 94.51%]
+     Reward      : -9.872 ± 34.029
+     Ep length   : 174.2 steps
+     Sensors/step: 5.85
+
+  iter  1891/2800  reward= -68.713
+  iter  1892/2800  reward= -73.809
+  iter  1893/2800  reward= -72.635
+  iter  1894/2800  reward= -71.934
+  iter  1895/2800  reward= -58.874
+  iter  1896/2800  reward= -61.109
+  iter  1897/2800  reward= -56.865
+  iter  1898/2800  reward= -53.547
+  iter  1899/2800  reward= -50.218
+  iter  1900/2800  reward= -45.979
+
+  ── EVAL @ iter 1900 ──
+     Accuracy    : 0.9395  (93.95%)  [upstream metric; tracked-only 92.76%]
+     Reward      : -28.020 ± 42.968
+     Ep length   : 187.6 steps
+     Sensors/step: 5.98
+
+  iter  1901/2800  reward= -50.482
+  iter  1902/2800  reward= -51.554
+  iter  1903/2800  reward= -60.696
+  iter  1904/2800  reward= -68.355
+  iter  1905/2800  reward= -67.324
+  iter  1906/2800  reward= -62.384
+  iter  1907/2800  reward= -61.342
+  iter  1908/2800  reward= -53.001
+  iter  1909/2800  reward= -48.087
+  iter  1910/2800  reward= -49.632
+
+  ── EVAL @ iter 1910 ──
+     Accuracy    : 0.9238  (92.38%)  [upstream metric; tracked-only 93.29%]
+     Reward      : -26.941 ± 42.336
+     Ep length   : 201.3 steps
+     Sensors/step: 6.33
+
+  iter  1911/2800  reward= -48.610
+  iter  1912/2800  reward= -44.564
+  iter  1913/2800  reward= -50.885
+  iter  1914/2800  reward= -54.620
+  iter  1915/2800  reward= -60.135
+  iter  1916/2800  reward= -61.789
+  iter  1917/2800  reward= -72.084
+  iter  1918/2800  reward= -67.702
+  iter  1919/2800  reward= -70.934
+  iter  1920/2800  reward= -62.564
+
+  ── EVAL @ iter 1920 ──
+     Accuracy    : 0.9438  (94.38%)  [upstream metric; tracked-only 93.87%]
+     Reward      : -17.671 ± 32.572
+     Ep length   : 196.2 steps
+     Sensors/step: 5.95
+
+  iter  1921/2800  reward= -58.130
+  iter  1922/2800  reward= -59.376
+  iter  1923/2800  reward= -54.209
+  iter  1924/2800  reward= -40.289
+  iter  1925/2800  reward= -46.775
+  iter  1926/2800  reward= -47.146
+  iter  1927/2800  reward= -48.547
+  iter  1928/2800  reward= -50.602
+  iter  1929/2800  reward= -56.514
+  iter  1930/2800  reward= -55.530
+
+  ── EVAL @ iter 1930 ──
+     Accuracy    : 0.9472  (94.72%)  [upstream metric; tracked-only 94.30%]
+     Reward      : -11.872 ± 35.136
+     Ep length   : 183.0 steps
+     Sensors/step: 5.82
+
+  iter  1931/2800  reward= -55.682
+  iter  1932/2800  reward= -57.361
+  iter  1933/2800  reward= -59.498
+  iter  1934/2800  reward= -53.773
+  iter  1935/2800  reward= -55.706
+  iter  1936/2800  reward= -54.549
+  iter  1937/2800  reward= -51.421
+  iter  1938/2800  reward= -51.243
+  iter  1939/2800  reward= -55.046
+  iter  1940/2800  reward= -56.442
+
+  ── EVAL @ iter 1940 ──
+     Accuracy    : 0.9461  (94.61%)  [upstream metric; tracked-only 95.43%]
+     Reward      : -4.798 ± 36.615
+     Ep length   : 202.1 steps
+     Sensors/step: 5.76
+
+  iter  1941/2800  reward= -55.750
+  iter  1942/2800  reward= -56.605
+  iter  1943/2800  reward= -53.008
+  iter  1944/2800  reward= -61.638
+  iter  1945/2800  reward= -58.489
+  iter  1946/2800  reward= -58.309
+  iter  1947/2800  reward= -60.196
+  iter  1948/2800  reward= -62.557
+  iter  1949/2800  reward= -62.453
+  iter  1950/2800  reward= -65.247
+
+  ── EVAL @ iter 1950 ──
+     Accuracy    : 0.9420  (94.20%)  [upstream metric; tracked-only 94.28%]
+     Reward      : -15.636 ± 43.991
+     Ep length   : 184.7 steps
+     Sensors/step: 5.84
+
+  iter  1951/2800  reward= -62.797
+  iter  1952/2800  reward= -64.379
+  iter  1953/2800  reward= -60.976
+  iter  1954/2800  reward= -46.946
+  iter  1955/2800  reward= -49.036
+  iter  1956/2800  reward= -47.814
+  iter  1957/2800  reward= -44.676
+  iter  1958/2800  reward= -45.208
+  iter  1959/2800  reward= -43.872
+  iter  1960/2800  reward= -43.605
+
+  ── EVAL @ iter 1960 ──
+     Accuracy    : 0.9538  (95.38%)  [upstream metric; tracked-only 94.55%]
+     Reward      : -13.190 ± 40.774
+     Ep length   : 200.1 steps
+     Sensors/step: 5.66
+
+  iter  1961/2800  reward= -42.647
+  iter  1962/2800  reward= -47.068
+  iter  1963/2800  reward= -54.409
+  iter  1964/2800  reward= -53.344
+  iter  1965/2800  reward= -61.222
+  iter  1966/2800  reward= -66.144
+  iter  1967/2800  reward= -62.239
+  iter  1968/2800  reward= -61.008
+  iter  1969/2800  reward= -57.291
+  iter  1970/2800  reward= -50.894
+
+  ── EVAL @ iter 1970 ──
+     Accuracy    : 0.9532  (95.32%)  [upstream metric; tracked-only 95.39%]
+     Reward      : -6.037 ± 30.332
+     Ep length   : 187.6 steps
+     Sensors/step: 5.83
+
+  iter  1971/2800  reward= -48.824
+  iter  1972/2800  reward= -50.102
+  iter  1973/2800  reward= -49.005
+  iter  1974/2800  reward= -53.794
+  iter  1975/2800  reward= -56.993
+  iter  1976/2800  reward= -58.132
+  iter  1977/2800  reward= -54.115
+  iter  1978/2800  reward= -53.404
+  iter  1979/2800  reward= -53.611
+  iter  1980/2800  reward= -54.971
+
+  ── EVAL @ iter 1980 ──
+     Accuracy    : 0.9601  (96.01%)  [upstream metric; tracked-only 95.54%]
+     Reward      : -4.615 ± 32.202
+     Ep length   : 213.6 steps
+     Sensors/step: 5.70
+
+  iter  1981/2800  reward= -57.765
+  iter  1982/2800  reward= -66.244
+  iter  1983/2800  reward= -59.985
+  iter  1984/2800  reward= -48.778
+  iter  1985/2800  reward= -50.906
+  iter  1986/2800  reward= -44.040
+  iter  1987/2800  reward= -47.935
+  iter  1988/2800  reward= -56.357
+  iter  1989/2800  reward= -54.695
+  iter  1990/2800  reward= -54.569
+
+  ── EVAL @ iter 1990 ──
+     Accuracy    : 0.9600  (96.00%)  [upstream metric; tracked-only 95.13%]
+     Reward      : -7.949 ± 28.904
+     Ep length   : 172.1 steps
+     Sensors/step: 5.78
+
+  iter  1991/2800  reward= -52.458
+  iter  1992/2800  reward= -55.474
+  iter  1993/2800  reward= -49.558
+  iter  1994/2800  reward= -52.024
+  iter  1995/2800  reward= -53.042
+  iter  1996/2800  reward= -56.540
+  iter  1997/2800  reward= -47.843
+  iter  1998/2800  reward= -48.404
+  iter  1999/2800  reward= -43.980
+  iter  2000/2800  reward= -39.412
+
+  ── EVAL @ iter 2000 ──
+     Accuracy    : 0.9613  (96.13%)  [upstream metric; tracked-only 94.97%]
+     Reward      : -11.471 ± 40.647
+     Ep length   : 193.9 steps
+     Sensors/step: 5.78
+
+  iter  2001/2800  reward= -43.949
+  iter  2002/2800  reward= -44.298
+  iter  2003/2800  reward= -45.886
+  iter  2004/2800  reward= -46.447
+  iter  2005/2800  reward= -48.937
+  iter  2006/2800  reward= -48.396
+  iter  2007/2800  reward= -49.948
+  iter  2008/2800  reward= -50.961
+  iter  2009/2800  reward= -57.504
+  iter  2010/2800  reward= -58.611
+
+  ── EVAL @ iter 2010 ──
+     Accuracy    : 0.9554  (95.54%)  [upstream metric; tracked-only 95.13%]
+     Reward      : -6.721 ± 33.117
+     Ep length   : 218.5 steps
+     Sensors/step: 5.65
+
+  iter  2011/2800  reward= -58.122
+  iter  2012/2800  reward= -54.614
+  iter  2013/2800  reward= -51.494
+  iter  2014/2800  reward= -41.908
+  iter  2015/2800  reward= -42.350
+  iter  2016/2800  reward= -44.408
+  iter  2017/2800  reward= -51.303
+  iter  2018/2800  reward= -55.554
+  iter  2019/2800  reward= -53.917
+  iter  2020/2800  reward= -50.534
+
+  ── EVAL @ iter 2020 ──
+     Accuracy    : 0.9496  (94.96%)  [upstream metric; tracked-only 94.94%]
+     Reward      : -8.070 ± 40.300
+     Ep length   : 224.4 steps
+     Sensors/step: 5.69
+
+  iter  2021/2800  reward= -52.312
+  iter  2022/2800  reward= -51.638
+  iter  2023/2800  reward= -45.123
+  iter  2024/2800  reward= -56.682
+  iter  2025/2800  reward= -61.207
+  iter  2026/2800  reward= -62.167
+  iter  2027/2800  reward= -62.709
+  iter  2028/2800  reward= -56.559
+  iter  2029/2800  reward= -50.597
+  iter  2030/2800  reward= -56.300
+
+  ── EVAL @ iter 2030 ──
+     Accuracy    : 0.9566  (95.66%)  [upstream metric; tracked-only 94.93%]
+     Reward      : -10.898 ± 32.878
+     Ep length   : 195.7 steps
+     Sensors/step: 5.74
+
+  iter  2031/2800  reward= -57.301
+  iter  2032/2800  reward= -54.490
+  iter  2033/2800  reward= -62.352
+  iter  2034/2800  reward= -58.198
+  iter  2035/2800  reward= -50.188
+  iter  2036/2800  reward= -48.100
+  iter  2037/2800  reward= -43.936
+  iter  2038/2800  reward= -48.313
+  iter  2039/2800  reward= -49.368
+  iter  2040/2800  reward= -48.128
+
+  ── EVAL @ iter 2040 ──
+     Accuracy    : 0.9394  (93.94%)  [upstream metric; tracked-only 95.00%]
+     Reward      : -1.864 ± 35.090
+     Ep length   : 218.9 steps
+     Sensors/step: 5.64
+
+  iter  2041/2800  reward= -43.999
+  iter  2042/2800  reward= -49.376
+  iter  2043/2800  reward= -46.821
+  iter  2044/2800  reward= -44.084
+  iter  2045/2800  reward= -44.203
+  iter  2046/2800  reward= -50.659
+  iter  2047/2800  reward= -52.664
+  iter  2048/2800  reward= -54.735
+  iter  2049/2800  reward= -61.293
+  iter  2050/2800  reward= -63.920
+
+  ── EVAL @ iter 2050 ──
+     Accuracy    : 0.9451  (94.51%)  [upstream metric; tracked-only 93.71%]
+     Reward      : -17.479 ± 53.413
+     Ep length   : 235.3 steps
+     Sensors/step: 5.67
+
+  iter  2051/2800  reward= -65.020
+  iter  2052/2800  reward= -58.292
+  iter  2053/2800  reward= -61.118
+  iter  2054/2800  reward= -58.544
+  iter  2055/2800  reward= -62.168
+  iter  2056/2800  reward= -59.444
+  iter  2057/2800  reward= -63.194
+  iter  2058/2800  reward= -60.030
+  iter  2059/2800  reward= -45.116
+  iter  2060/2800  reward= -41.366
+
+  ── EVAL @ iter 2060 ──
+     Accuracy    : 0.9428  (94.28%)  [upstream metric; tracked-only 93.98%]
+     Reward      : -14.647 ± 47.240
+     Ep length   : 198.5 steps
+     Sensors/step: 5.76
+
+  iter  2061/2800  reward= -38.552
+  iter  2062/2800  reward= -35.811
+  iter  2063/2800  reward= -36.838
+  iter  2064/2800  reward= -44.307
+  iter  2065/2800  reward= -41.484
+  iter  2066/2800  reward= -45.982
+  iter  2067/2800  reward= -44.502
+  iter  2068/2800  reward= -47.990
+  iter  2069/2800  reward= -47.999
+  iter  2070/2800  reward= -49.739
+
+  ── EVAL @ iter 2070 ──
+     Accuracy    : 0.9471  (94.71%)  [upstream metric; tracked-only 93.95%]
+     Reward      : -11.867 ± 41.463
+     Ep length   : 214.6 steps
+     Sensors/step: 5.66
+
+  iter  2071/2800  reward= -48.546
+  iter  2072/2800  reward= -50.958
+  iter  2073/2800  reward= -46.300
+  iter  2074/2800  reward= -42.537
+  iter  2075/2800  reward= -43.172
+  iter  2076/2800  reward= -54.806
+  iter  2077/2800  reward= -54.286
+  iter  2078/2800  reward= -55.384
+  iter  2079/2800  reward= -55.335
+  iter  2080/2800  reward= -70.604
+
+  ── EVAL @ iter 2080 ──
+     Accuracy    : 0.9448  (94.48%)  [upstream metric; tracked-only 94.27%]
+     Reward      : -7.857 ± 36.846
+     Ep length   : 182.8 steps
+     Sensors/step: 5.63
+
+  iter  2081/2800  reward= -69.950
+  iter  2082/2800  reward= -70.634
+  iter  2083/2800  reward= -57.970
+  iter  2084/2800  reward= -52.476
+  iter  2085/2800  reward= -50.274
+  iter  2086/2800  reward= -34.209
+  iter  2087/2800  reward= -32.749
+  iter  2088/2800  reward= -34.309
+  iter  2089/2800  reward= -35.191
+  iter  2090/2800  reward= -35.490
+
+  ── EVAL @ iter 2090 ──
+     Accuracy    : 0.9486  (94.86%)  [upstream metric; tracked-only 94.82%]
+     Reward      : -3.445 ± 36.633
+     Ep length   : 194.1 steps
+     Sensors/step: 5.56
+
+  iter  2091/2800  reward= -38.898
+  iter  2092/2800  reward= -37.933
+  iter  2093/2800  reward= -38.451
+  iter  2094/2800  reward= -39.648
+  iter  2095/2800  reward= -37.975
+  iter  2096/2800  reward= -38.409
+  iter  2097/2800  reward= -42.192
+  iter  2098/2800  reward= -36.359
+  iter  2099/2800  reward= -40.498
+  iter  2100/2800  reward= -39.337
+
+  ── EVAL @ iter 2100 ──
+     Accuracy    : 0.9501  (95.01%)  [upstream metric; tracked-only 94.29%]
+     Reward      : -6.078 ± 33.604
+     Ep length   : 201.8 steps
+     Sensors/step: 5.50
+
+
+  >>> movement model O3 (model 3) active in 5 worker envs + eval env
+
+
+  ── EVAL @ iter 2100 (right after switch to O3) ──
+     Accuracy    : 0.7046  (70.46%)  [upstream metric; tracked-only 64.00%]
+     Reward      : -302.710 ± 243.759
+     Ep length   : 215.6 steps
+     Sensors/step: 9.11
+
+  iter  2101/2800  reward= -75.430
+2026-11-19 09:30:54,137	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+
+  >>> movement model O3 (model 3) active in 5 worker envs + eval env
+
+  !!! ALARM at iteration 2101 (model O3) -> warm restart #3 (full: new algorithm; optimizer state entries 0, KL coeff 0.2)
+  iter  2102/2800  reward=-402.619
+  iter  2103/2800  reward=-517.720
+  iter  2104/2800  reward=-424.329
+  iter  2105/2800  reward=-379.174
+  iter  2106/2800  reward=-426.553
+  iter  2107/2800  reward=-425.061
+  iter  2108/2800  reward=-390.017
+  iter  2109/2800  reward=-390.278
+  iter  2110/2800  reward=-401.066
+
+  ── EVAL @ iter 2110 ──
+     Accuracy    : 0.7163  (71.63%)  [upstream metric; tracked-only 64.81%]
+     Reward      : -316.875 ± 267.444
+     Ep length   : 205.9 steps
+     Sensors/step: 9.60
+
+  iter  2111/2800  reward=-357.108
+  iter  2112/2800  reward=-367.944
+  iter  2113/2800  reward=-379.769
+  iter  2114/2800  reward=-387.132
+  iter  2115/2800  reward=-421.383
+  iter  2116/2800  reward=-432.374
+  iter  2117/2800  reward=-391.677
+  iter  2118/2800  reward=-384.880
+  iter  2119/2800  reward=-356.545
+  iter  2120/2800  reward=-335.944
+
+  ── EVAL @ iter 2120 ──
+     Accuracy    : 0.7461  (74.61%)  [upstream metric; tracked-only 67.08%]
+     Reward      : -300.809 ± 256.427
+     Ep length   : 211.3 steps
+     Sensors/step: 9.27
+
+  iter  2121/2800  reward=-303.007
+  iter  2122/2800  reward=-355.682
+  iter  2123/2800  reward=-340.994
+  iter  2124/2800  reward=-338.619
+  iter  2125/2800  reward=-377.354
+  iter  2126/2800  reward=-396.501
+  iter  2127/2800  reward=-342.889
+  iter  2128/2800  reward=-356.164
+  iter  2129/2800  reward=-393.498
+  iter  2130/2800  reward=-400.810
+
+  ── EVAL @ iter 2130 ──
+     Accuracy    : 0.7412  (74.12%)  [upstream metric; tracked-only 69.29%]
+     Reward      : -223.410 ± 192.926
+     Ep length   : 185.6 steps
+     Sensors/step: 8.99
+
+  iter  2131/2800  reward=-386.863
+  iter  2132/2800  reward=-384.781
+  iter  2133/2800  reward=-365.781
+  iter  2134/2800  reward=-298.492
+  iter  2135/2800  reward=-312.514
+  iter  2136/2800  reward=-302.493
+  iter  2137/2800  reward=-305.718
+  iter  2138/2800  reward=-299.082
+  iter  2139/2800  reward=-280.168
+  iter  2140/2800  reward=-307.719
+
+  ── EVAL @ iter 2140 ──
+     Accuracy    : 0.7585  (75.85%)  [upstream metric; tracked-only 70.36%]
+     Reward      : -221.156 ± 185.858
+     Ep length   : 184.8 steps
+     Sensors/step: 8.75
+
+  iter  2141/2800  reward=-315.065
+  iter  2142/2800  reward=-317.097
+  iter  2143/2800  reward=-333.976
+  iter  2144/2800  reward=-319.889
+  iter  2145/2800  reward=-299.432
+  iter  2146/2800  reward=-247.716
+  iter  2147/2800  reward=-249.898
+  iter  2148/2800  reward=-262.978
+  iter  2149/2800  reward=-289.132
+  iter  2150/2800  reward=-299.699
+
+  ── EVAL @ iter 2150 ──
+     Accuracy    : 0.7730  (77.30%)  [upstream metric; tracked-only 72.07%]
+     Reward      : -223.565 ± 236.044
+     Ep length   : 202.1 steps
+     Sensors/step: 8.39
+
+  iter  2151/2800  reward=-323.042
+  iter  2152/2800  reward=-335.957
+  iter  2153/2800  reward=-314.348
+  iter  2154/2800  reward=-293.636
+  iter  2155/2800  reward=-262.742
+  iter  2156/2800  reward=-257.038
+  iter  2157/2800  reward=-255.985
+  iter  2158/2800  reward=-236.501
+  iter  2159/2800  reward=-261.434
+  iter  2160/2800  reward=-299.000
+
+  ── EVAL @ iter 2160 ──
+     Accuracy    : 0.8050  (80.50%)  [upstream metric; tracked-only 74.88%]
+     Reward      : -221.320 ± 215.988
+     Ep length   : 211.7 steps
+     Sensors/step: 8.48
+
+  iter  2161/2800  reward=-304.045
+  iter  2162/2800  reward=-301.870
+  iter  2163/2800  reward=-322.176
+  iter  2164/2800  reward=-335.845
+  iter  2165/2800  reward=-335.472
+  iter  2166/2800  reward=-324.103
+  iter  2167/2800  reward=-304.334
+  iter  2168/2800  reward=-277.679
+  iter  2169/2800  reward=-257.345
+  iter  2170/2800  reward=-250.101
+
+  ── EVAL @ iter 2170 ──
+     Accuracy    : 0.8076  (80.76%)  [upstream metric; tracked-only 75.98%]
+     Reward      : -168.702 ± 163.858
+     Ep length   : 183.6 steps
+     Sensors/step: 8.16
+
+  iter  2171/2800  reward=-246.368
+  iter  2172/2800  reward=-269.928
+  iter  2173/2800  reward=-264.368
+  iter  2174/2800  reward=-263.776
+  iter  2175/2800  reward=-252.818
+  iter  2176/2800  reward=-252.832
+  iter  2177/2800  reward=-260.170
+  iter  2178/2800  reward=-274.602
+  iter  2179/2800  reward=-295.399
+  iter  2180/2800  reward=-275.621
+
+  ── EVAL @ iter 2180 ──
+     Accuracy    : 0.8310  (83.10%)  [upstream metric; tracked-only 78.78%]
+     Reward      : -153.511 ± 128.681
+     Ep length   : 197.3 steps
+     Sensors/step: 7.76
+
+  iter  2181/2800  reward=-271.240
+  iter  2182/2800  reward=-267.115
+  iter  2183/2800  reward=-273.421
+  iter  2184/2800  reward=-247.143
+  iter  2185/2800  reward=-251.663
+  iter  2186/2800  reward=-259.370
+  iter  2187/2800  reward=-273.600
+  iter  2188/2800  reward=-267.818
+  iter  2189/2800  reward=-276.217
+  iter  2190/2800  reward=-289.017
+
+  ── EVAL @ iter 2190 ──
+     Accuracy    : 0.8083  (80.83%)  [upstream metric; tracked-only 79.11%]
+     Reward      : -142.844 ± 125.673
+     Ep length   : 203.2 steps
+     Sensors/step: 7.81
+
+  iter  2191/2800  reward=-237.917
+  iter  2192/2800  reward=-225.561
+  iter  2193/2800  reward=-216.653
+  iter  2194/2800  reward=-215.792
+  iter  2195/2800  reward=-216.880
+  iter  2196/2800  reward=-219.630
+  iter  2197/2800  reward=-213.017
+  iter  2198/2800  reward=-243.570
+  iter  2199/2800  reward=-227.585
+  iter  2200/2800  reward=-227.998
+
+  ── EVAL @ iter 2200 ──
+     Accuracy    : 0.8341  (83.41%)  [upstream metric; tracked-only 80.76%]
+     Reward      : -140.723 ± 111.715
+     Ep length   : 227.9 steps
+     Sensors/step: 7.43
+
+  iter  2201/2800  reward=-240.328
+  iter  2202/2800  reward=-239.389
+  iter  2203/2800  reward=-209.178
+  iter  2204/2800  reward=-234.019
+  iter  2205/2800  reward=-218.709
+  iter  2206/2800  reward=-218.104
+  iter  2207/2800  reward=-203.301
+  iter  2208/2800  reward=-233.158
+  iter  2209/2800  reward=-227.062
+  iter  2210/2800  reward=-238.504
+
+  ── EVAL @ iter 2210 ──
+     Accuracy    : 0.8402  (84.02%)  [upstream metric; tracked-only 80.55%]
+     Reward      : -144.486 ± 135.110
+     Ep length   : 215.4 steps
+     Sensors/step: 7.45
+
+  iter  2211/2800  reward=-266.209
+  iter  2212/2800  reward=-272.244
+  iter  2213/2800  reward=-295.110
+  iter  2214/2800  reward=-261.574
+  iter  2215/2800  reward=-266.391
+  iter  2216/2800  reward=-286.041
+  iter  2217/2800  reward=-234.129
+  iter  2218/2800  reward=-216.385
+  iter  2219/2800  reward=-216.817
+  iter  2220/2800  reward=-209.936
+
+  ── EVAL @ iter 2220 ──
+     Accuracy    : 0.8376  (83.76%)  [upstream metric; tracked-only 81.42%]
+     Reward      : -106.114 ± 85.728
+     Ep length   : 171.3 steps
+     Sensors/step: 7.47
+
+  iter  2221/2800  reward=-182.274
+  iter  2222/2800  reward=-191.604
+  iter  2223/2800  reward=-207.691
+  iter  2224/2800  reward=-209.056
+  iter  2225/2800  reward=-211.703
+  iter  2226/2800  reward=-210.882
+  iter  2227/2800  reward=-212.741
+  iter  2228/2800  reward=-211.900
+  iter  2229/2800  reward=-211.838
+  iter  2230/2800  reward=-211.520
+
+  ── EVAL @ iter 2230 ──
+     Accuracy    : 0.8404  (84.04%)  [upstream metric; tracked-only 80.84%]
+     Reward      : -110.030 ± 100.590
+     Ep length   : 180.2 steps
+     Sensors/step: 7.20
+
+  iter  2231/2800  reward=-213.931
+  iter  2232/2800  reward=-223.124
+  iter  2233/2800  reward=-208.972
+  iter  2234/2800  reward=-201.132
+  iter  2235/2800  reward=-214.766
+  iter  2236/2800  reward=-211.515
+  iter  2237/2800  reward=-200.240
+  iter  2238/2800  reward=-197.282
+  iter  2239/2800  reward=-170.952
+  iter  2240/2800  reward=-164.534
+
+  ── EVAL @ iter 2240 ──
+     Accuracy    : 0.8547  (85.47%)  [upstream metric; tracked-only 82.29%]
+     Reward      : -117.628 ± 111.552
+     Ep length   : 200.2 steps
+     Sensors/step: 7.27
+
+  iter  2241/2800  reward=-161.515
+  iter  2242/2800  reward=-173.542
+  iter  2243/2800  reward=-168.254
+  iter  2244/2800  reward=-186.949
+  iter  2245/2800  reward=-187.807
+  iter  2246/2800  reward=-192.042
+  iter  2247/2800  reward=-217.086
+  iter  2248/2800  reward=-205.474
+  iter  2249/2800  reward=-194.616
+  iter  2250/2800  reward=-200.070
+
+  ── EVAL @ iter 2250 ──
+     Accuracy    : 0.8392  (83.92%)  [upstream metric; tracked-only 82.56%]
+     Reward      : -124.370 ± 126.334
+     Ep length   : 216.5 steps
+     Sensors/step: 7.33
+
+  iter  2251/2800  reward=-182.096
+  iter  2252/2800  reward=-171.132
+  iter  2253/2800  reward=-157.316
+  iter  2254/2800  reward=-145.881
+  iter  2255/2800  reward=-141.100
+  iter  2256/2800  reward=-143.886
+  iter  2257/2800  reward=-162.488
+  iter  2258/2800  reward=-164.923
+  iter  2259/2800  reward=-179.334
+  iter  2260/2800  reward=-173.277
+
+  ── EVAL @ iter 2260 ──
+     Accuracy    : 0.8644  (86.44%)  [upstream metric; tracked-only 83.63%]
+     Reward      : -100.066 ± 97.731
+     Ep length   : 177.6 steps
+     Sensors/step: 7.16
+
+  iter  2261/2800  reward=-175.552
+  iter  2262/2800  reward=-153.387
+  iter  2263/2800  reward=-158.532
+  iter  2264/2800  reward=-149.886
+  iter  2265/2800  reward=-165.080
+  iter  2266/2800  reward=-167.629
+  iter  2267/2800  reward=-170.520
+  iter  2268/2800  reward=-173.995
+  iter  2269/2800  reward=-167.211
+  iter  2270/2800  reward=-177.477
+
+  ── EVAL @ iter 2270 ──
+     Accuracy    : 0.8664  (86.64%)  [upstream metric; tracked-only 84.75%]
+     Reward      : -110.678 ± 98.411
+     Ep length   : 237.3 steps
+     Sensors/step: 6.94
+
+  iter  2271/2800  reward=-182.501
+  iter  2272/2800  reward=-168.677
+  iter  2273/2800  reward=-166.910
+  iter  2274/2800  reward=-165.395
+  iter  2275/2800  reward=-171.405
+  iter  2276/2800  reward=-143.368
+  iter  2277/2800  reward=-160.866
+  iter  2278/2800  reward=-157.053
+  iter  2279/2800  reward=-160.898
+  iter  2280/2800  reward=-157.730
+
+  ── EVAL @ iter 2280 ──
+     Accuracy    : 0.8708  (87.08%)  [upstream metric; tracked-only 84.64%]
+     Reward      : -86.686 ± 80.095
+     Ep length   : 182.6 steps
+     Sensors/step: 6.95
+
+  iter  2281/2800  reward=-153.975
+  iter  2282/2800  reward=-144.688
+  iter  2283/2800  reward=-148.484
+  iter  2284/2800  reward=-148.125
+  iter  2285/2800  reward=-148.862
+  iter  2286/2800  reward=-151.862
+  iter  2287/2800  reward=-158.526
+  iter  2288/2800  reward=-148.605
+  iter  2289/2800  reward=-127.507
+  iter  2290/2800  reward=-133.408
+
+  ── EVAL @ iter 2290 ──
+     Accuracy    : 0.8745  (87.45%)  [upstream metric; tracked-only 86.59%]
+     Reward      : -79.626 ± 65.316
+     Ep length   : 201.6 steps
+     Sensors/step: 6.98
+
+  iter  2291/2800  reward=-126.323
+  iter  2292/2800  reward=-117.041
+  iter  2293/2800  reward=-122.730
+  iter  2294/2800  reward=-124.538
+  iter  2295/2800  reward=-129.950
+  iter  2296/2800  reward=-123.533
+  iter  2297/2800  reward=-135.925
+  iter  2298/2800  reward=-134.115
+  iter  2299/2800  reward=-133.195
+  iter  2300/2800  reward=-120.534
+
+  ── EVAL @ iter 2300 ──
+     Accuracy    : 0.8838  (88.38%)  [upstream metric; tracked-only 87.59%]
+     Reward      : -74.238 ± 66.568
+     Ep length   : 201.2 steps
+     Sensors/step: 6.87
+
+  iter  2301/2800  reward=-122.749
+  iter  2302/2800  reward=-114.838
+  iter  2303/2800  reward=-111.050
+  iter  2304/2800  reward=-120.421
+  iter  2305/2800  reward=-131.029
+  iter  2306/2800  reward=-138.331
+  iter  2307/2800  reward=-126.822
+  iter  2308/2800  reward=-135.698
+  iter  2309/2800  reward=-115.826
+  iter  2310/2800  reward=-117.408
+
+  ── EVAL @ iter 2310 ──
+     Accuracy    : 0.8890  (88.90%)  [upstream metric; tracked-only 87.24%]
+     Reward      : -79.870 ± 80.699
+     Ep length   : 192.8 steps
+     Sensors/step: 6.87
+
+  iter  2311/2800  reward=-118.598
+  iter  2312/2800  reward=-124.970
+  iter  2313/2800  reward=-129.119
+  iter  2314/2800  reward=-120.739
+  iter  2315/2800  reward=-107.520
+  iter  2316/2800  reward=-111.035
+  iter  2317/2800  reward=-112.721
+  iter  2318/2800  reward=-106.510
+  iter  2319/2800  reward=-121.581
+  iter  2320/2800  reward=-128.144
+
+  ── EVAL @ iter 2320 ──
+     Accuracy    : 0.9066  (90.66%)  [upstream metric; tracked-only 89.71%]
+     Reward      : -54.364 ± 52.400
+     Ep length   : 186.1 steps
+     Sensors/step: 6.65
+
+  iter  2321/2800  reward=-126.113
+  iter  2322/2800  reward=-121.730
+  iter  2323/2800  reward=-124.006
+  iter  2324/2800  reward=-113.189
+  iter  2325/2800  reward=-117.978
+  iter  2326/2800  reward=-111.519
+  iter  2327/2800  reward=-111.059
+  iter  2328/2800  reward=-110.771
+  iter  2329/2800  reward=-105.151
+  iter  2330/2800  reward= -89.158
+
+  ── EVAL @ iter 2330 ──
+     Accuracy    : 0.9341  (93.41%)  [upstream metric; tracked-only 92.23%]
+     Reward      : -37.704 ± 28.361
+     Ep length   : 165.8 steps
+     Sensors/step: 6.53
+
+  iter  2331/2800  reward= -93.958
+  iter  2332/2800  reward= -87.885
+  iter  2333/2800  reward= -89.975
+  iter  2334/2800  reward= -82.356
+  iter  2335/2800  reward= -88.247
+  iter  2336/2800  reward= -78.574
+  iter  2337/2800  reward= -90.836
+  iter  2338/2800  reward= -90.869
+  iter  2339/2800  reward= -91.506
+  iter  2340/2800  reward= -95.752
+
+  ── EVAL @ iter 2340 ──
+     Accuracy    : 0.9439  (94.39%)  [upstream metric; tracked-only 92.98%]
+     Reward      : -45.331 ± 39.244
+     Ep length   : 247.3 steps
+     Sensors/step: 6.49
+
+  iter  2341/2800  reward= -95.916
+  iter  2342/2800  reward=-100.044
+  iter  2343/2800  reward= -94.016
+  iter  2344/2800  reward= -96.372
+  iter  2345/2800  reward= -96.200
+  iter  2346/2800  reward= -90.514
+  iter  2347/2800  reward= -83.424
+  iter  2348/2800  reward= -83.648
+  iter  2349/2800  reward= -72.767
+  iter  2350/2800  reward= -71.754
+
+  ── EVAL @ iter 2350 ──
+     Accuracy    : 0.9458  (94.58%)  [upstream metric; tracked-only 93.33%]
+     Reward      : -37.416 ± 30.213
+     Ep length   : 198.0 steps
+     Sensors/step: 6.41
+
+  iter  2351/2800  reward= -73.641
+  iter  2352/2800  reward= -75.822
+  iter  2353/2800  reward= -75.136
+  iter  2354/2800  reward= -72.096
+  iter  2355/2800  reward= -73.021
+  iter  2356/2800  reward= -76.567
+  iter  2357/2800  reward= -80.207
+  iter  2358/2800  reward= -83.891
+  iter  2359/2800  reward= -88.831
+  iter  2360/2800  reward= -91.959
+
+  ── EVAL @ iter 2360 ──
+     Accuracy    : 0.9421  (94.21%)  [upstream metric; tracked-only 93.05%]
+     Reward      : -29.893 ± 22.149
+     Ep length   : 204.0 steps
+     Sensors/step: 6.29
+
+  iter  2361/2800  reward= -91.480
+  iter  2362/2800  reward= -96.343
+  iter  2363/2800  reward= -84.550
+  iter  2364/2800  reward= -82.194
+  iter  2365/2800  reward= -74.646
+  iter  2366/2800  reward= -73.316
+  iter  2367/2800  reward= -70.267
+  iter  2368/2800  reward= -70.047
+  iter  2369/2800  reward= -75.035
+  iter  2370/2800  reward= -70.168
+
+  ── EVAL @ iter 2370 ──
+     Accuracy    : 0.9418  (94.18%)  [upstream metric; tracked-only 93.16%]
+     Reward      : -30.774 ± 24.990
+     Ep length   : 193.3 steps
+     Sensors/step: 6.26
+
+  iter  2371/2800  reward= -71.376
+  iter  2372/2800  reward= -71.490
+  iter  2373/2800  reward= -70.830
+  iter  2374/2800  reward= -69.418
+  iter  2375/2800  reward= -69.246
+  iter  2376/2800  reward= -67.420
+  iter  2377/2800  reward= -69.101
+  iter  2378/2800  reward= -71.905
+  iter  2379/2800  reward= -72.337
+  iter  2380/2800  reward= -77.987
+
+  ── EVAL @ iter 2380 ──
+     Accuracy    : 0.9430  (94.30%)  [upstream metric; tracked-only 93.55%]
+     Reward      : -25.421 ± 18.991
+     Ep length   : 172.9 steps
+     Sensors/step: 6.24
+
+  iter  2381/2800  reward= -81.611
+  iter  2382/2800  reward= -85.653
+  iter  2383/2800  reward= -88.478
+  iter  2384/2800  reward= -82.117
+  iter  2385/2800  reward= -83.194
+  iter  2386/2800  reward= -75.596
+  iter  2387/2800  reward= -71.572
+  iter  2388/2800  reward= -70.252
+  iter  2389/2800  reward= -67.752
+  iter  2390/2800  reward= -66.594
+
+  ── EVAL @ iter 2390 ──
+     Accuracy    : 0.9410  (94.10%)  [upstream metric; tracked-only 93.43%]
+     Reward      : -32.036 ± 25.035
+     Ep length   : 202.4 steps
+     Sensors/step: 6.28
+
+  iter  2391/2800  reward= -67.619
+  iter  2392/2800  reward= -70.921
+  iter  2393/2800  reward= -68.964
+  iter  2394/2800  reward= -64.754
+  iter  2395/2800  reward= -68.937
+  iter  2396/2800  reward= -68.006
+  iter  2397/2800  reward= -71.173
+  iter  2398/2800  reward= -71.020
+  iter  2399/2800  reward= -65.954
+  iter  2400/2800  reward= -62.512
+
+  ── EVAL @ iter 2400 ──
+     Accuracy    : 0.9455  (94.55%)  [upstream metric; tracked-only 93.78%]
+     Reward      : -27.107 ± 25.220
+     Ep length   : 220.3 steps
+     Sensors/step: 6.17
+
+  iter  2401/2800  reward= -60.188
+  iter  2402/2800  reward= -64.306
+  iter  2403/2800  reward= -62.613
+  iter  2404/2800  reward= -63.600
+  iter  2405/2800  reward= -67.803
+  iter  2406/2800  reward= -65.081
+  iter  2407/2800  reward= -61.564
+  iter  2408/2800  reward= -63.486
+  iter  2409/2800  reward= -63.943
+  iter  2410/2800  reward= -63.095
+
+  ── EVAL @ iter 2410 ──
+     Accuracy    : 0.9466  (94.66%)  [upstream metric; tracked-only 93.72%]
+     Reward      : -26.952 ± 25.828
+     Ep length   : 198.0 steps
+     Sensors/step: 6.16
+
+  iter  2411/2800  reward= -60.740
+  iter  2412/2800  reward= -63.041
+  iter  2413/2800  reward= -62.413
+  iter  2414/2800  reward= -65.607
+  iter  2415/2800  reward= -59.286
+  iter  2416/2800  reward= -57.142
+  iter  2417/2800  reward= -53.378
+  iter  2418/2800  reward= -49.909
+  iter  2419/2800  reward= -55.814
+  iter  2420/2800  reward= -58.188
+
+  ── EVAL @ iter 2420 ──
+     Accuracy    : 0.9441  (94.41%)  [upstream metric; tracked-only 93.59%]
+     Reward      : -24.988 ± 19.675
+     Ep length   : 213.8 steps
+     Sensors/step: 6.17
+
+  iter  2421/2800  reward= -62.491
+  iter  2422/2800  reward= -62.927
+  iter  2423/2800  reward= -65.939
+  iter  2424/2800  reward= -61.825
+  iter  2425/2800  reward= -63.880
+  iter  2426/2800  reward= -60.247
+  iter  2427/2800  reward= -57.368
+  iter  2428/2800  reward= -57.218
+  iter  2429/2800  reward= -52.812
+  iter  2430/2800  reward= -54.083
+
+  ── EVAL @ iter 2430 ──
+     Accuracy    : 0.9525  (95.25%)  [upstream metric; tracked-only 94.22%]
+     Reward      : -20.780 ± 16.307
+     Ep length   : 184.3 steps
+     Sensors/step: 6.13
+
+  iter  2431/2800  reward= -58.939
+  iter  2432/2800  reward= -57.582
+  iter  2433/2800  reward= -61.185
+  iter  2434/2800  reward= -61.371
+  iter  2435/2800  reward= -59.490
+  iter  2436/2800  reward= -53.269
+  iter  2437/2800  reward= -46.770
+  iter  2438/2800  reward= -49.315
+  iter  2439/2800  reward= -49.157
+  iter  2440/2800  reward= -47.539
+
+  ── EVAL @ iter 2440 ──
+     Accuracy    : 0.9454  (94.54%)  [upstream metric; tracked-only 94.44%]
+     Reward      : -16.236 ± 13.764
+     Ep length   : 170.7 steps
+     Sensors/step: 6.05
+
+  iter  2441/2800  reward= -47.504
+  iter  2442/2800  reward= -50.077
+  iter  2443/2800  reward= -43.795
+  iter  2444/2800  reward= -46.583
+  iter  2445/2800  reward= -52.084
+  iter  2446/2800  reward= -50.252
+  iter  2447/2800  reward= -52.562
+  iter  2448/2800  reward= -51.336
+  iter  2449/2800  reward= -50.504
+  iter  2450/2800  reward= -46.038
+
+  ── EVAL @ iter 2450 ──
+     Accuracy    : 0.9419  (94.19%)  [upstream metric; tracked-only 94.22%]
+     Reward      : -19.277 ± 15.389
+     Ep length   : 211.8 steps
+     Sensors/step: 6.20
+
+  iter  2451/2800  reward= -48.409
+  iter  2452/2800  reward= -58.200
+  iter  2453/2800  reward= -57.874
+  iter  2454/2800  reward= -60.369
+  iter  2455/2800  reward= -59.928
+  iter  2456/2800  reward= -60.493
+  iter  2457/2800  reward= -53.663
+  iter  2458/2800  reward= -53.646
+  iter  2459/2800  reward= -52.403
+  iter  2460/2800  reward= -52.489
+
+  ── EVAL @ iter 2460 ──
+     Accuracy    : 0.9490  (94.90%)  [upstream metric; tracked-only 94.29%]
+     Reward      : -20.401 ± 19.048
+     Ep length   : 216.0 steps
+     Sensors/step: 6.07
+
+  iter  2461/2800  reward= -54.511
+  iter  2462/2800  reward= -50.649
+  iter  2463/2800  reward= -48.861
+  iter  2464/2800  reward= -51.539
+  iter  2465/2800  reward= -50.719
+  iter  2466/2800  reward= -47.857
+  iter  2467/2800  reward= -51.864
+  iter  2468/2800  reward= -50.581
+  iter  2469/2800  reward= -50.124
+  iter  2470/2800  reward= -50.768
+
+  ── EVAL @ iter 2470 ──
+     Accuracy    : 0.9400  (94.00%)  [upstream metric; tracked-only 93.22%]
+     Reward      : -19.246 ± 12.181
+     Ep length   : 193.9 steps
+     Sensors/step: 6.02
+
+  iter  2471/2800  reward= -48.168
+  iter  2472/2800  reward= -47.429
+  iter  2473/2800  reward= -45.607
+  iter  2474/2800  reward= -43.121
+  iter  2475/2800  reward= -44.691
+  iter  2476/2800  reward= -42.702
+  iter  2477/2800  reward= -43.894
+  iter  2478/2800  reward= -43.809
+  iter  2479/2800  reward= -42.446
+  iter  2480/2800  reward= -44.030
+
+  ── EVAL @ iter 2480 ──
+     Accuracy    : 0.9506  (95.06%)  [upstream metric; tracked-only 94.54%]
+     Reward      : -13.481 ± 13.914
+     Ep length   : 193.3 steps
+     Sensors/step: 5.90
+
+  iter  2481/2800  reward= -40.650
+  iter  2482/2800  reward= -40.499
+  iter  2483/2800  reward= -41.953
+  iter  2484/2800  reward= -44.607
+  iter  2485/2800  reward= -43.031
+  iter  2486/2800  reward= -41.670
+  iter  2487/2800  reward= -44.724
+  iter  2488/2800  reward= -44.406
+  iter  2489/2800  reward= -43.600
+  iter  2490/2800  reward= -47.734
+
+  ── EVAL @ iter 2490 ──
+     Accuracy    : 0.9581  (95.81%)  [upstream metric; tracked-only 95.10%]
+     Reward      : -12.994 ± 15.700
+     Ep length   : 197.4 steps
+     Sensors/step: 5.96
+
+  iter  2491/2800  reward= -45.758
+  iter  2492/2800  reward= -45.410
+  iter  2493/2800  reward= -40.200
+  iter  2494/2800  reward= -43.069
+  iter  2495/2800  reward= -45.000
+  iter  2496/2800  reward= -47.904
+  iter  2497/2800  reward= -49.595
+  iter  2498/2800  reward= -50.414
+  iter  2499/2800  reward= -46.653
+  iter  2500/2800  reward= -45.276
+
+  ── EVAL @ iter 2500 ──
+     Accuracy    : 0.9633  (96.33%)  [upstream metric; tracked-only 95.61%]
+     Reward      : -6.320 ± 19.982
+     Ep length   : 192.9 steps
+     Sensors/step: 5.77
+
+  iter  2501/2800  reward= -43.695
+  iter  2502/2800  reward= -41.519
+  iter  2503/2800  reward= -43.362
+  iter  2504/2800  reward= -44.249
+  iter  2505/2800  reward= -45.121
+  iter  2506/2800  reward= -44.857
+  iter  2507/2800  reward= -43.274
+  iter  2508/2800  reward= -40.338
+  iter  2509/2800  reward= -36.613
+  iter  2510/2800  reward= -34.710
+
+  ── EVAL @ iter 2510 ──
+     Accuracy    : 0.9593  (95.93%)  [upstream metric; tracked-only 95.44%]
+     Reward      : -12.332 ± 15.270
+     Ep length   : 171.2 steps
+     Sensors/step: 5.98
+
+  iter  2511/2800  reward= -34.982
+  iter  2512/2800  reward= -36.272
+  iter  2513/2800  reward= -37.420
+  iter  2514/2800  reward= -38.304
+  iter  2515/2800  reward= -40.354
+  iter  2516/2800  reward= -40.787
+  iter  2517/2800  reward= -42.617
+  iter  2518/2800  reward= -41.986
+  iter  2519/2800  reward= -45.495
+  iter  2520/2800  reward= -46.536
+
+  ── EVAL @ iter 2520 ──
+     Accuracy    : 0.9595  (95.95%)  [upstream metric; tracked-only 95.63%]
+     Reward      : -10.408 ± 22.120
+     Ep length   : 205.8 steps
+     Sensors/step: 5.94
+
+  iter  2521/2800  reward= -51.295
+  iter  2522/2800  reward= -47.976
+  iter  2523/2800  reward= -45.346
+  iter  2524/2800  reward= -48.101
+  iter  2525/2800  reward= -44.599
+  iter  2526/2800  reward= -44.540
+  iter  2527/2800  reward= -45.908
+  iter  2528/2800  reward= -42.664
+  iter  2529/2800  reward= -37.159
+  iter  2530/2800  reward= -37.256
+
+  ── EVAL @ iter 2530 ──
+     Accuracy    : 0.9643  (96.43%)  [upstream metric; tracked-only 95.67%]
+     Reward      : -10.832 ± 13.929
+     Ep length   : 174.0 steps
+     Sensors/step: 5.89
+
+  iter  2531/2800  reward= -39.515
+  iter  2532/2800  reward= -34.243
+  iter  2533/2800  reward= -35.838
+  iter  2534/2800  reward= -36.784
+  iter  2535/2800  reward= -35.195
+  iter  2536/2800  reward= -33.497
+  iter  2537/2800  reward= -36.260
+  iter  2538/2800  reward= -32.769
+  iter  2539/2800  reward= -33.174
+  iter  2540/2800  reward= -33.458
+
+  ── EVAL @ iter 2540 ──
+     Accuracy    : 0.9659  (96.59%)  [upstream metric; tracked-only 95.63%]
+     Reward      : -8.424 ± 17.918
+     Ep length   : 206.5 steps
+     Sensors/step: 5.83
+
+  iter  2541/2800  reward= -33.953
+  iter  2542/2800  reward= -30.920
+  iter  2543/2800  reward= -29.145
+  iter  2544/2800  reward= -30.257
+  iter  2545/2800  reward= -30.610
+  iter  2546/2800  reward= -30.161
+  iter  2547/2800  reward= -30.360
+  iter  2548/2800  reward= -30.620
+  iter  2549/2800  reward= -28.733
+  iter  2550/2800  reward= -27.412
+
+  ── EVAL @ iter 2550 ──
+     Accuracy    : 0.9627  (96.27%)  [upstream metric; tracked-only 95.55%]
+     Reward      : -7.665 ± 22.045
+     Ep length   : 221.0 steps
+     Sensors/step: 5.87
+
+  iter  2551/2800  reward= -29.789
+  iter  2552/2800  reward= -30.969
+  iter  2553/2800  reward= -30.774
+  iter  2554/2800  reward= -28.695
+  iter  2555/2800  reward= -28.523
+  iter  2556/2800  reward= -28.464
+  iter  2557/2800  reward= -31.473
+  iter  2558/2800  reward= -32.830
+  iter  2559/2800  reward= -34.476
+  iter  2560/2800  reward= -33.095
+
+  ── EVAL @ iter 2560 ──
+     Accuracy    : 0.9601  (96.01%)  [upstream metric; tracked-only 95.12%]
+     Reward      : -11.782 ± 18.918
+     Ep length   : 180.0 steps
+     Sensors/step: 5.96
+
+  iter  2561/2800  reward= -32.194
+  iter  2562/2800  reward= -33.764
+  iter  2563/2800  reward= -32.841
+  iter  2564/2800  reward= -31.546
+  iter  2565/2800  reward= -29.747
+  iter  2566/2800  reward= -30.048
+  iter  2567/2800  reward= -24.274
+  iter  2568/2800  reward= -25.579
+  iter  2569/2800  reward= -25.742
+  iter  2570/2800  reward= -27.342
+
+  ── EVAL @ iter 2570 ──
+     Accuracy    : 0.9665  (96.65%)  [upstream metric; tracked-only 95.64%]
+     Reward      : -11.860 ± 12.237
+     Ep length   : 175.7 steps
+     Sensors/step: 6.05
+
+  iter  2571/2800  reward= -28.330
+  iter  2572/2800  reward= -29.968
+  iter  2573/2800  reward= -29.316
+  iter  2574/2800  reward= -29.147
+  iter  2575/2800  reward= -29.691
+  iter  2576/2800  reward= -28.945
+  iter  2577/2800  reward= -27.692
+  iter  2578/2800  reward= -27.653
+  iter  2579/2800  reward= -24.876
+  iter  2580/2800  reward= -24.978
+
+  ── EVAL @ iter 2580 ──
+     Accuracy    : 0.9627  (96.27%)  [upstream metric; tracked-only 95.66%]
+     Reward      : -11.295 ± 12.952
+     Ep length   : 223.4 steps
+     Sensors/step: 5.94
+
+  iter  2581/2800  reward= -24.003
+  iter  2582/2800  reward= -22.577
+  iter  2583/2800  reward= -21.409
+  iter  2584/2800  reward= -22.017
+  iter  2585/2800  reward= -20.924
+  iter  2586/2800  reward= -22.200
+  iter  2587/2800  reward= -22.440
+  iter  2588/2800  reward= -22.734
+  iter  2589/2800  reward= -21.467
+  iter  2590/2800  reward= -20.059
+
+  ── EVAL @ iter 2590 ──
+     Accuracy    : 0.9655  (96.55%)  [upstream metric; tracked-only 96.08%]
+     Reward      : -6.553 ± 17.310
+     Ep length   : 200.2 steps
+     Sensors/step: 5.88
+
+  iter  2591/2800  reward= -19.518
+  iter  2592/2800  reward= -21.917
+  iter  2593/2800  reward= -22.946
+  iter  2594/2800  reward= -25.212
+  iter  2595/2800  reward= -25.025
+  iter  2596/2800  reward= -23.939
+  iter  2597/2800  reward= -21.620
+  iter  2598/2800  reward= -20.334
+  iter  2599/2800  reward= -21.361
+  iter  2600/2800  reward= -22.145
+
+  ── EVAL @ iter 2600 ──
+     Accuracy    : 0.9748  (97.48%)  [upstream metric; tracked-only 96.83%]
+     Reward      : -2.184 ± 16.421
+     Ep length   : 233.1 steps
+     Sensors/step: 5.72
+
+  iter  2601/2800  reward= -21.521
+  iter  2602/2800  reward= -23.251
+  iter  2603/2800  reward= -23.724
+  iter  2604/2800  reward= -22.840
+  iter  2605/2800  reward= -22.406
+  iter  2606/2800  reward= -20.769
+  iter  2607/2800  reward= -20.239
+  iter  2608/2800  reward= -22.324
+  iter  2609/2800  reward= -21.760
+  iter  2610/2800  reward= -22.925
+
+  ── EVAL @ iter 2610 ──
+     Accuracy    : 0.9794  (97.94%)  [upstream metric; tracked-only 97.35%]
+     Reward      : +1.592 ± 20.497
+     Ep length   : 214.2 steps
+     Sensors/step: 5.64
+
+  iter  2611/2800  reward= -24.332
+  iter  2612/2800  reward= -20.402
+  iter  2613/2800  reward= -19.282
+  iter  2614/2800  reward= -17.425
+  iter  2615/2800  reward= -16.093
+  iter  2616/2800  reward= -14.804
+  iter  2617/2800  reward= -15.398
+  iter  2618/2800  reward= -15.598
+  iter  2619/2800  reward= -15.481
+  iter  2620/2800  reward= -15.654
+
+  ── EVAL @ iter 2620 ──
+     Accuracy    : 0.9763  (97.63%)  [upstream metric; tracked-only 97.13%]
+     Reward      : -4.866 ± 18.004
+     Ep length   : 201.3 steps
+     Sensors/step: 5.88
+
+  iter  2621/2800  reward= -15.953
+  iter  2622/2800  reward= -15.072
+  iter  2623/2800  reward= -15.016
+  iter  2624/2800  reward= -14.703
+  iter  2625/2800  reward= -13.852
+  iter  2626/2800  reward= -14.058
+  iter  2627/2800  reward= -14.372
+  iter  2628/2800  reward= -14.400
+  iter  2629/2800  reward= -15.615
+  iter  2630/2800  reward= -16.614
+
+  ── EVAL @ iter 2630 ──
+     Accuracy    : 0.9777  (97.77%)  [upstream metric; tracked-only 97.35%]
+     Reward      : -2.243 ± 19.179
+     Ep length   : 220.2 steps
+     Sensors/step: 5.79
+
+  iter  2631/2800  reward= -16.130
+  iter  2632/2800  reward= -15.828
+  iter  2633/2800  reward= -15.196
+  iter  2634/2800  reward= -15.289
+  iter  2635/2800  reward= -16.284
+  iter  2636/2800  reward= -17.871
+  iter  2637/2800  reward= -17.471
+  iter  2638/2800  reward= -17.945
+  iter  2639/2800  reward= -16.312
+  iter  2640/2800  reward= -15.168
+
+  ── EVAL @ iter 2640 ──
+     Accuracy    : 0.9803  (98.03%)  [upstream metric; tracked-only 97.43%]
+     Reward      : -3.200 ± 17.883
+     Ep length   : 195.9 steps
+     Sensors/step: 5.80
+
+  iter  2641/2800  reward= -15.346
+  iter  2642/2800  reward= -14.267
+  iter  2643/2800  reward= -12.840
+  iter  2644/2800  reward= -12.891
+  iter  2645/2800  reward= -15.901
+  iter  2646/2800  reward= -17.027
+  iter  2647/2800  reward= -19.042
+  iter  2648/2800  reward= -19.717
+  iter  2649/2800  reward= -20.793
+  iter  2650/2800  reward= -17.432
+
+  ── EVAL @ iter 2650 ──
+     Accuracy    : 0.9798  (97.98%)  [upstream metric; tracked-only 97.38%]
+     Reward      : +0.337 ± 22.602
+     Ep length   : 188.7 steps
+     Sensors/step: 5.66
+
+  iter  2651/2800  reward= -16.187
+  iter  2652/2800  reward= -16.561
+  iter  2653/2800  reward= -18.366
+  iter  2654/2800  reward= -17.946
+  iter  2655/2800  reward= -18.735
+  iter  2656/2800  reward= -18.394
+  iter  2657/2800  reward= -18.221
+  iter  2658/2800  reward= -16.352
+  iter  2659/2800  reward= -12.976
+  iter  2660/2800  reward= -14.347
+
+  ── EVAL @ iter 2660 ──
+     Accuracy    : 0.9759  (97.59%)  [upstream metric; tracked-only 97.22%]
+     Reward      : +2.970 ± 22.408
+     Ep length   : 207.3 steps
+     Sensors/step: 5.66
+
+  iter  2661/2800  reward= -12.033
+  iter  2662/2800  reward= -13.084
+  iter  2663/2800  reward= -13.009
+  iter  2664/2800  reward= -12.040
+  iter  2665/2800  reward= -11.787
+  iter  2666/2800  reward= -13.649
+  iter  2667/2800  reward= -13.286
+  iter  2668/2800  reward= -14.315
+  iter  2669/2800  reward= -14.516
+  iter  2670/2800  reward= -13.841
+
+  ── EVAL @ iter 2670 ──
+     Accuracy    : 0.9753  (97.53%)  [upstream metric; tracked-only 97.13%]
+     Reward      : +3.961 ± 22.655
+     Ep length   : 226.7 steps
+     Sensors/step: 5.64
+
+  iter  2671/2800  reward= -13.300
+  iter  2672/2800  reward= -11.539
+  iter  2673/2800  reward= -11.680
+  iter  2674/2800  reward= -10.765
+  iter  2675/2800  reward=  -8.119
+  iter  2676/2800  reward=  -9.386
+  iter  2677/2800  reward= -10.653
+  iter  2678/2800  reward=  -9.102
+  iter  2679/2800  reward=  -9.213
+  iter  2680/2800  reward= -10.340
+
+  ── EVAL @ iter 2680 ──
+     Accuracy    : 0.9792  (97.92%)  [upstream metric; tracked-only 97.31%]
+     Reward      : +0.845 ± 21.602
+     Ep length   : 174.5 steps
+     Sensors/step: 5.62
+
+  iter  2681/2800  reward= -12.222
+  iter  2682/2800  reward= -12.381
+  iter  2683/2800  reward= -13.138
+  iter  2684/2800  reward= -12.386
+  iter  2685/2800  reward= -10.785
+  iter  2686/2800  reward=  -9.883
+  iter  2687/2800  reward=  -9.927
+  iter  2688/2800  reward=  -9.676
+  iter  2689/2800  reward= -10.145
+  iter  2690/2800  reward= -10.450
+
+  ── EVAL @ iter 2690 ──
+     Accuracy    : 0.9777  (97.77%)  [upstream metric; tracked-only 97.42%]
+     Reward      : +5.216 ± 23.598
+     Ep length   : 194.4 steps
+     Sensors/step: 5.58
+
+  iter  2691/2800  reward= -10.930
+  iter  2692/2800  reward=  -8.030
+  iter  2693/2800  reward=  -9.765
+  iter  2694/2800  reward=  -9.331
+  iter  2695/2800  reward=  -8.495
+  iter  2696/2800  reward=  -9.097
+  iter  2697/2800  reward=  -8.444
+  iter  2698/2800  reward=  -8.275
+  iter  2699/2800  reward=  -8.576
+  iter  2700/2800  reward=  -8.018
+
+  ── EVAL @ iter 2700 ──
+     Accuracy    : 0.9800  (98.00%)  [upstream metric; tracked-only 97.49%]
+     Reward      : +4.868 ± 24.504
+     Ep length   : 192.4 steps
+     Sensors/step: 5.53
+
+  iter  2701/2800  reward=  -9.416
+  iter  2702/2800  reward=  -9.998
+  iter  2703/2800  reward=  -8.728
+  iter  2704/2800  reward=  -8.722
+  iter  2705/2800  reward=  -7.438
+  iter  2706/2800  reward=  -7.300
+  iter  2707/2800  reward=  -7.326
+  iter  2708/2800  reward=  -7.294
+  iter  2709/2800  reward=  -8.986
+  iter  2710/2800  reward=  -9.357
+
+  ── EVAL @ iter 2710 ──
+     Accuracy    : 0.9777  (97.77%)  [upstream metric; tracked-only 97.28%]
+     Reward      : +0.910 ± 25.040
+     Ep length   : 167.1 steps
+     Sensors/step: 5.65
+
+  iter  2711/2800  reward=  -8.296
+  iter  2712/2800  reward=  -7.550
+  iter  2713/2800  reward=  -7.266
+  iter  2714/2800  reward=  -7.642
+  iter  2715/2800  reward=  -6.567
+  iter  2716/2800  reward=  -6.336
+  iter  2717/2800  reward=  -6.677
+  iter  2718/2800  reward=  -6.474
+  iter  2719/2800  reward=  -4.473
+  iter  2720/2800  reward=  -4.969
+
+  ── EVAL @ iter 2720 ──
+     Accuracy    : 0.9760  (97.60%)  [upstream metric; tracked-only 97.37%]
+     Reward      : +2.032 ± 24.743
+     Ep length   : 175.9 steps
+     Sensors/step: 5.60
+
+  iter  2721/2800  reward=  -5.827
+  iter  2722/2800  reward=  -5.036
+  iter  2723/2800  reward=  -3.444
+  iter  2724/2800  reward=  -4.240
+  iter  2725/2800  reward=  -3.384
+  iter  2726/2800  reward=  -1.123
+  iter  2727/2800  reward=  -2.035
+  iter  2728/2800  reward=  -4.418
+  iter  2729/2800  reward=  -5.989
+  iter  2730/2800  reward=  -5.797
+
+  ── EVAL @ iter 2730 ──
+     Accuracy    : 0.9808  (98.08%)  [upstream metric; tracked-only 97.44%]
+     Reward      : +7.026 ± 25.100
+     Ep length   : 210.1 steps
+     Sensors/step: 5.52
+
+  iter  2731/2800  reward=  -7.062
+  iter  2732/2800  reward=  -6.737
+  iter  2733/2800  reward=  -6.053
+  iter  2734/2800  reward=  -5.186
+  iter  2735/2800  reward=  -3.638
+  iter  2736/2800  reward=  -4.133
+  iter  2737/2800  reward=  -5.948
+  iter  2738/2800  reward=  -4.791
+  iter  2739/2800  reward=  -6.627
+  iter  2740/2800  reward=  -4.953
+
+  ── EVAL @ iter 2740 ──
+     Accuracy    : 0.9832  (98.32%)  [upstream metric; tracked-only 97.41%]
+     Reward      : +8.360 ± 26.502
+     Ep length   : 197.8 steps
+     Sensors/step: 5.45
+
+  iter  2741/2800  reward=  -4.462
+  iter  2742/2800  reward=  -3.124
+  iter  2743/2800  reward=  -2.182
+  iter  2744/2800  reward=  -3.942
+  iter  2745/2800  reward=  -2.439
+  iter  2746/2800  reward=  -1.807
+  iter  2747/2800  reward=  -3.598
+  iter  2748/2800  reward=  -3.440
+  iter  2749/2800  reward=  -3.945
+  iter  2750/2800  reward=  -3.859
+
+  ── EVAL @ iter 2750 ──
+     Accuracy    : 0.9814  (98.14%)  [upstream metric; tracked-only 97.55%]
+     Reward      : +6.266 ± 23.093
+     Ep length   : 182.6 steps
+     Sensors/step: 5.42
+
+  iter  2751/2800  reward=  -3.751
+  iter  2752/2800  reward=  -1.476
+  iter  2753/2800  reward=  -2.201
+  iter  2754/2800  reward=  +1.148
+  iter  2755/2800  reward=  +1.868
+  iter  2756/2800  reward=  +1.578
+  iter  2757/2800  reward=  -0.346
+  iter  2758/2800  reward=  +1.124
+  iter  2759/2800  reward=  +2.186
+  iter  2760/2800  reward=  +1.669
+
+  ── EVAL @ iter 2760 ──
+     Accuracy    : 0.9795  (97.95%)  [upstream metric; tracked-only 97.39%]
+     Reward      : +9.959 ± 28.559
+     Ep length   : 193.5 steps
+     Sensors/step: 5.36
+
+  iter  2761/2800  reward=  +1.849
+  iter  2762/2800  reward=  +3.415
+  iter  2763/2800  reward=  +2.885
+  iter  2764/2800  reward=  +2.720
+  iter  2765/2800  reward=  +3.573
+  iter  2766/2800  reward=  +4.318
+  iter  2767/2800  reward=  +3.922
+  iter  2768/2800  reward=  +5.038
+  iter  2769/2800  reward=  +3.717
+  iter  2770/2800  reward=  +0.807
+
+  ── EVAL @ iter 2770 ──
+     Accuracy    : 0.9805  (98.05%)  [upstream metric; tracked-only 97.33%]
+     Reward      : +5.963 ± 24.641
+     Ep length   : 166.3 steps
+     Sensors/step: 5.36
+
+  iter  2771/2800  reward=  +0.659
+  iter  2772/2800  reward=  -1.154
+  iter  2773/2800  reward=  -0.739
+  iter  2774/2800  reward=  +0.020
+  iter  2775/2800  reward=  -0.956
+  iter  2776/2800  reward=  +2.191
+  iter  2777/2800  reward=  +2.459
+  iter  2778/2800  reward=  +1.879
+  iter  2779/2800  reward=  +3.615
+  iter  2780/2800  reward=  +3.422
+
+  ── EVAL @ iter 2780 ──
+     Accuracy    : 0.9779  (97.79%)  [upstream metric; tracked-only 97.12%]
+     Reward      : +3.403 ± 25.525
+     Ep length   : 178.1 steps
+     Sensors/step: 5.53
+
+  iter  2781/2800  reward=  +1.555
+  iter  2782/2800  reward=  +2.975
+  iter  2783/2800  reward=  +3.032
+  iter  2784/2800  reward=  +2.265
+  iter  2785/2800  reward=  +3.595
+  iter  2786/2800  reward=  +6.568
+  iter  2787/2800  reward=  +3.900
+  iter  2788/2800  reward=  +3.901
+  iter  2789/2800  reward=  +2.320
+  iter  2790/2800  reward=  -1.414
+
+  ── EVAL @ iter 2790 ──
+     Accuracy    : 0.9897  (98.97%)  [upstream metric; tracked-only 98.48%]
+     Reward      : +15.665 ± 30.552
+     Ep length   : 204.6 steps
+     Sensors/step: 5.27
+
+  iter  2791/2800  reward=  +0.960
+  iter  2792/2800  reward=  +0.440
+  iter  2793/2800  reward=  +3.440
+  iter  2794/2800  reward=  +3.045
+  iter  2795/2800  reward=  +6.263
+  iter  2796/2800  reward=  +6.583
+  iter  2797/2800  reward=  +8.942
+  iter  2798/2800  reward=  +7.307
+  iter  2799/2800  reward=  +6.925
+  iter  2800/2800  reward=  +7.348
+  Stop rule met at iteration 2800 (2800 iterations); finishing 4 open episode(s)
+
+  ── EVAL @ iter 2800 ──
+     Accuracy    : 0.9897  (98.97%)  [upstream metric; tracked-only 98.52%]
+     Reward      : +11.685 ± 28.476
+     Ep length   : 199.7 steps
+     Sensors/step: 5.51
+
+  iter  2801/2800  reward=  +5.850
+  All open episodes finished; stopping at iteration 2801
+
+  ── EVAL @ iter 2801 ──
+     Accuracy    : 0.9897  (98.97%)  [upstream metric; tracked-only 98.44%]
+     Reward      : +8.040 ± 26.453
+     Ep length   : 185.9 steps
+     Sensors/step: 5.38
+
+  Detector: 3 alarm(s), 3 restart(s); log in ./agent_run1572_ppo/detector
+
+  Best accuracy: 0.9931 (99.31%) at iteration 660  [tracked 98.82%, 5.54 sensors/step]
+  Best checkpoint   : ./agent_run1572_ppo/best
+  Current checkpoint: ./agent_run1572_ppo/current
+  Metric history    : ./agent_run1572_ppo/metrics_history.csv
