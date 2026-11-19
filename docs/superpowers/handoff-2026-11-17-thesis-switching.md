@@ -100,3 +100,12 @@ every model.
   1555 (5×5 cold). Superseded (weights-only): 1552, 1553, first 1572 attempt.
   Baselines: 1551 (5×5 no restart), 1570 (10×10 no restart, stopped at 2730 —
   user said no need to rerun; 1571 rerun was stopped).
+
+## Result 2026-11-19 01:45 — 5×5 full restarts
+
+Mean accuracy: no restart 1551 = 80.7%; **cold full 1555 = 89.5%** (end 3.36
+sensors/step, every later segment back to ~98–99%, 90% within 50–70 iterations);
+**warm full from prior 1554 = 89.0%** (3.90 sensors/step). Detector: 3/3 switches,
+1 iteration late, no false alarms, in both. Weights-only restarts had made cold look
+bad (1553 = 82.0%); with the optimizer/KL/workers reset, warm and cold tie on 5×5
+(within run-to-run noise). Running: 1572 (10×10 warm full, from prior 1580).
