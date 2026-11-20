@@ -1,0 +1,15 @@
+# Minimal environment for running the Track-MDP PPO experiments on macOS (Apple silicon).
+# Same core versions as track_mdp_env on the Linux machine (Python 3.10); no CUDA packages.
+ray[rllib]==2.54.0
+torch==2.10.0
+numpy==2.2.6
+gymnasium==1.2.2
+pandas==2.3.3
+scipy==1.15.3
+matplotlib==3.10.8
+dm-tree==0.1.9
+lz4==4.4.5
+pyarrow==23.0.1
+tensorboardX==2.6.4
+pytest==9.0.2
+pygame==2.6.1        # imported by src/__init__ (renderer), even headless

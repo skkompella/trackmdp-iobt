@@ -1,0 +1,481 @@
+============================================================
+  TRACK-MDP  —  RECTANGULAR GRID TRAINING
+============================================================
+  Run number  : 1591
+  Grid        : 10 rows × 10 cols (100 cells)
+  Iterations  : 700
+  Eval every  : 10
+  Mode        : train + eval (from scratch)
+
+  Grid       : 10 rows × 10 cols  (100 cells)
+  num_trans  : 4
+  movement   : moore   max_sensors (k): 9   seed: 1   train ep cap: none   sensor budget: none
+  missing_state = 201
+  cum_probs  : [0.2817, 0.5633, 0.845, 0.995]
+2026-11-19 16:04:14,083	INFO worker.py:2013 -- Started a local Ray instance.
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+2026-11-19 16:04:18,449	WARNING training_grid_rect.py:325 -- DeprecationWarning: `build` has been deprecated. Use `AlgorithmConfig.build_algo` instead. This will raise an error in the future!
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm.py:527: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+`UnifiedLogger` will be removed in Ray 2.7.
+  return UnifiedLogger(config, logdir, loggers=None)
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `JsonLogger interface is deprecated in favor of the `ray.tune.json.JsonLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `CSVLogger interface is deprecated in favor of the `ray.tune.csv.CSVLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/home/hari/Documents/Projects/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `TBXLogger interface is deprecated in favor of the `ray.tune.tensorboardx.TBXLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+[2026-11-19 16:04:18,532 E 3266418 3266418] core_worker.cc:2232: Actor with class name: 'RolloutWorker' and ID: '2e2308580b7af35d1ca7ca6501000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+2026-11-19 16:04:26,657	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+Starting from checkpoint: /home/hari/Documents/Projects/trackmdp-iobt/experiments/port_original/agent_run1500_ppo
+2026-11-19 16:04:26,687	INFO trainable.py:578 -- Restored on 192.168.4.116 from checkpoint: Checkpoint(filesystem=local, path=/home/hari/Documents/Projects/trackmdp-iobt/experiments/port_original/agent_run1500_ppo)
+
+Training for 700 iterations (eval every 10) ...
+
+
+  >>> movement model O4 (model 0) active in 5 worker envs + eval env
+
+2026-11-19 16:04:26,699	WARNING training_grid_rect.py:132 -- DeprecationWarning: `compute_single_action` has been deprecated. `Algorithm.compute_single_action` should no longer be used. Get the RLModule instance through `Algorithm.get_module([module ID])`, then compute actions through `RLModule.forward_inference({'obs': [obs batch]})`. This will raise an error in the future!
+
+  ── EVAL @ iter 0 (before training) ──
+     Accuracy    : 0.7089  (70.89%)  [upstream metric; tracked-only 64.13%]
+     Reward      : -278.547 ± 318.716
+     Ep length   : 190.8 steps
+     Sensors/step: 9.29
+
+2026-11-19 16:05:20,438	WARNING train_ops.py:114 -- DeprecationWarning: `ray.rllib.execution.train_ops.multi_gpu_train_one_step` has been deprecated. This will raise an error in the future!
+  iter     1/700  reward=-265.842
+  iter     2/700  reward=-331.347
+  iter     3/700  reward=-347.824
+  iter     4/700  reward=-366.439
+  iter     5/700  reward=-336.020
+  iter     6/700  reward=-333.454
+  iter     7/700  reward=-346.316
+  iter     8/700  reward=-315.575
+  iter     9/700  reward=-314.810
+  iter    10/700  reward=-299.157
+
+  ── EVAL @ iter 10 ──
+     Accuracy    : 0.7155  (71.55%)  [upstream metric; tracked-only 64.22%]
+     Reward      : -261.144 ± 232.987
+     Ep length   : 180.9 steps
+     Sensors/step: 9.21
+
+  ★ New best: 0.7155 (saved to ./agent_run1591_ppo/best)
+  iter    11/700  reward=-320.494
+  iter    12/700  reward=-281.218
+  iter    13/700  reward=-265.936
+  iter    14/700  reward=-271.329
+  iter    15/700  reward=-275.662
+  iter    16/700  reward=-250.391
+  iter    17/700  reward=-242.949
+  iter    18/700  reward=-236.320
+  iter    19/700  reward=-217.491
+  iter    20/700  reward=-244.448
+
+  ── EVAL @ iter 20 ──
+     Accuracy    : 0.7080  (70.80%)  [upstream metric; tracked-only 63.83%]
+     Reward      : -297.779 ± 304.862
+     Ep length   : 205.4 steps
+     Sensors/step: 9.33
+
+  iter    21/700  reward=-253.838
+  iter    22/700  reward=-263.080
+  iter    23/700  reward=-250.994
+  iter    24/700  reward=-249.213
+  iter    25/700  reward=-275.685
+  iter    26/700  reward=-264.574
+  iter    27/700  reward=-271.584
+  iter    28/700  reward=-302.502
+  iter    29/700  reward=-262.561
+  iter    30/700  reward=-259.602
+
+  ── EVAL @ iter 30 ──
+     Accuracy    : 0.7025  (70.25%)  [upstream metric; tracked-only 63.80%]
+     Reward      : -277.414 ± 244.033
+     Ep length   : 192.8 steps
+     Sensors/step: 9.12
+
+  iter    31/700  reward=-277.082
+  iter    32/700  reward=-255.427
+  iter    33/700  reward=-254.130
+  iter    34/700  reward=-270.642
+  iter    35/700  reward=-281.060
+  iter    36/700  reward=-276.985
+  iter    37/700  reward=-267.430
+  iter    38/700  reward=-248.684
+  iter    39/700  reward=-257.578
+  iter    40/700  reward=-223.316
+
+  ── EVAL @ iter 40 ──
+     Accuracy    : 0.7143  (71.43%)  [upstream metric; tracked-only 64.88%]
+     Reward      : -286.231 ± 290.656
+     Ep length   : 216.2 steps
+     Sensors/step: 9.09
+
+  iter    41/700  reward=-228.392
+  iter    42/700  reward=-245.654
+  iter    43/700  reward=-250.861
+  iter    44/700  reward=-252.015
+  iter    45/700  reward=-246.152
+  iter    46/700  reward=-247.283
+  iter    47/700  reward=-246.129
+  iter    48/700  reward=-255.006
+  iter    49/700  reward=-249.635
+  iter    50/700  reward=-276.294
+
+  ── EVAL @ iter 50 ──
+     Accuracy    : 0.7036  (70.36%)  [upstream metric; tracked-only 65.98%]
+     Reward      : -264.047 ± 253.883
+     Ep length   : 215.1 steps
+     Sensors/step: 8.95
+
+  iter    51/700  reward=-259.882
+  iter    52/700  reward=-271.594
+  iter    53/700  reward=-271.629
+  iter    54/700  reward=-291.845
+  iter    55/700  reward=-284.035
+  iter    56/700  reward=-292.003
+  iter    57/700  reward=-296.294
+  iter    58/700  reward=-287.728
+  iter    59/700  reward=-272.002
+  iter    60/700  reward=-282.908
+
+  ── EVAL @ iter 60 ──
+     Accuracy    : 0.7190  (71.90%)  [upstream metric; tracked-only 65.13%]
+     Reward      : -282.918 ± 281.854
+     Ep length   : 215.4 steps
+     Sensors/step: 9.10
+
+  ★ New best: 0.7190 (saved to ./agent_run1591_ppo/best)
+  iter    61/700  reward=-281.544
+  iter    62/700  reward=-239.912
+  iter    63/700  reward=-249.323
+  iter    64/700  reward=-266.578
+  iter    65/700  reward=-243.072
+  iter    66/700  reward=-255.249
+  iter    67/700  reward=-275.900
+  iter    68/700  reward=-306.461
+  iter    69/700  reward=-293.977
+  iter    70/700  reward=-303.643
+
+  ── EVAL @ iter 70 ──
+     Accuracy    : 0.7194  (71.94%)  [upstream metric; tracked-only 66.87%]
+     Reward      : -253.238 ± 215.033
+     Ep length   : 209.3 steps
+     Sensors/step: 8.77
+
+  ★ New best: 0.7194 (saved to ./agent_run1591_ppo/best)
+  iter    71/700  reward=-278.055
+  iter    72/700  reward=-255.921
+  iter    73/700  reward=-231.108
+  iter    74/700  reward=-234.807
+  iter    75/700  reward=-234.805
+  iter    76/700  reward=-254.534
+  iter    77/700  reward=-268.420
+  iter    78/700  reward=-288.903
+  iter    79/700  reward=-268.731
+  iter    80/700  reward=-288.516
+
+  ── EVAL @ iter 80 ──
+     Accuracy    : 0.7137  (71.37%)  [upstream metric; tracked-only 65.60%]
+     Reward      : -226.454 ± 210.962
+     Ep length   : 174.7 steps
+     Sensors/step: 9.05
+
+  iter    81/700  reward=-268.974
+  iter    82/700  reward=-269.523
+  iter    83/700  reward=-261.938
+  iter    84/700  reward=-274.978
+  iter    85/700  reward=-266.404
+  iter    86/700  reward=-267.885
+  iter    87/700  reward=-283.349
+  iter    88/700  reward=-277.069
+  iter    89/700  reward=-286.138
+  iter    90/700  reward=-286.660
+
+  ── EVAL @ iter 90 ──
+     Accuracy    : 0.7116  (71.16%)  [upstream metric; tracked-only 64.72%]
+     Reward      : -275.240 ± 222.829
+     Ep length   : 202.8 steps
+     Sensors/step: 9.13
+
+  iter    91/700  reward=-279.976
+  iter    92/700  reward=-271.172
+  iter    93/700  reward=-265.301
+  iter    94/700  reward=-239.987
+  iter    95/700  reward=-220.576
+  iter    96/700  reward=-224.146
+  iter    97/700  reward=-245.361
+  iter    98/700  reward=-246.807
+  iter    99/700  reward=-266.830
+  iter   100/700  reward=-300.318
+
+  ── EVAL @ iter 100 ──
+     Accuracy    : 0.7162  (71.62%)  [upstream metric; tracked-only 65.19%]
+     Reward      : -252.186 ± 224.431
+     Ep length   : 192.2 steps
+     Sensors/step: 8.86
+
+  iter   101/700  reward=-284.732
+  iter   102/700  reward=-280.860
+  iter   103/700  reward=-244.498
+  iter   104/700  reward=-248.734
+  iter   105/700  reward=-251.217
+  iter   106/700  reward=-239.933
+  iter   107/700  reward=-232.767
+  iter   108/700  reward=-202.442
+  iter   109/700  reward=-184.407
+  iter   110/700  reward=-205.332
+
+  ── EVAL @ iter 110 ──
+     Accuracy    : 0.7360  (73.60%)  [upstream metric; tracked-only 68.37%]
+     Reward      : -228.290 ± 240.314
+     Ep length   : 198.3 steps
+     Sensors/step: 8.73
+
+  ★ New best: 0.7360 (saved to ./agent_run1591_ppo/best)
+  iter   111/700  reward=-222.108
+  iter   112/700  reward=-228.646
+  iter   113/700  reward=-239.451
+  iter   114/700  reward=-262.270
+  iter   115/700  reward=-249.632
+  iter   116/700  reward=-243.288
+  iter   117/700  reward=-244.740
+  iter   118/700  reward=-249.073
+  iter   119/700  reward=-246.480
+  iter   120/700  reward=-260.104
+
+  ── EVAL @ iter 120 ──
+     Accuracy    : 0.7372  (73.72%)  [upstream metric; tracked-only 68.33%]
+     Reward      : -189.974 ± 196.948
+     Ep length   : 162.0 steps
+     Sensors/step: 8.52
+
+  ★ New best: 0.7372 (saved to ./agent_run1591_ppo/best)
+  iter   121/700  reward=-283.068
+  iter   122/700  reward=-275.426
+  iter   123/700  reward=-302.305
+  iter   124/700  reward=-272.616
+  iter   125/700  reward=-243.296
+  iter   126/700  reward=-239.284
+  iter   127/700  reward=-244.454
+  iter   128/700  reward=-230.669
+  iter   129/700  reward=-239.951
+  iter   130/700  reward=-255.618
+
+  ── EVAL @ iter 130 ──
+     Accuracy    : 0.7395  (73.95%)  [upstream metric; tracked-only 68.39%]
+     Reward      : -210.093 ± 197.199
+     Ep length   : 181.5 steps
+     Sensors/step: 8.64
+
+  ★ New best: 0.7395 (saved to ./agent_run1591_ppo/best)
+  iter   131/700  reward=-243.296
+  iter   132/700  reward=-243.486
+  iter   133/700  reward=-236.629
+  iter   134/700  reward=-239.964
+  iter   135/700  reward=-230.587
+  iter   136/700  reward=-236.370
+  iter   137/700  reward=-251.010
+  iter   138/700  reward=-247.080
+  iter   139/700  reward=-277.116
+  iter   140/700  reward=-287.226
+
+  ── EVAL @ iter 140 ──
+     Accuracy    : 0.7311  (73.11%)  [upstream metric; tracked-only 69.51%]
+     Reward      : -206.470 ± 175.861
+     Ep length   : 199.2 steps
+     Sensors/step: 8.48
+
+  iter   141/700  reward=-286.577
+  iter   142/700  reward=-273.331
+  iter   143/700  reward=-249.740
+  iter   144/700  reward=-251.978
+  iter   145/700  reward=-243.042
+  iter   146/700  reward=-223.347
+  iter   147/700  reward=-242.282
+  iter   148/700  reward=-233.759
+  iter   149/700  reward=-212.666
+  iter   150/700  reward=-218.021
+
+  ── EVAL @ iter 150 ──
+     Accuracy    : 0.7309  (73.09%)  [upstream metric; tracked-only 69.09%]
+     Reward      : -194.400 ± 170.902
+     Ep length   : 177.8 steps
+     Sensors/step: 8.73
+
+  iter   151/700  reward=-203.284
+  iter   152/700  reward=-215.746
+  iter   153/700  reward=-214.675
+  iter   154/700  reward=-230.338
+  iter   155/700  reward=-219.526
+  iter   156/700  reward=-228.970
+  iter   157/700  reward=-210.768
+  iter   158/700  reward=-180.310
+  iter   159/700  reward=-195.383
+  iter   160/700  reward=-209.865
+
+  ── EVAL @ iter 160 ──
+     Accuracy    : 0.7343  (73.43%)  [upstream metric; tracked-only 69.27%]
+     Reward      : -194.798 ± 188.018
+     Ep length   : 185.1 steps
+     Sensors/step: 8.56
+
+  iter   161/700  reward=-201.736
+  iter   162/700  reward=-205.204
+  iter   163/700  reward=-225.602
+  iter   164/700  reward=-212.559
+  iter   165/700  reward=-226.100
+  iter   166/700  reward=-225.184
+  iter   167/700  reward=-238.300
+  iter   168/700  reward=-238.548
+  iter   169/700  reward=-212.951
+  iter   170/700  reward=-188.924
+
+  ── EVAL @ iter 170 ──
+     Accuracy    : 0.7318  (73.18%)  [upstream metric; tracked-only 69.65%]
+     Reward      : -187.488 ± 179.337
+     Ep length   : 182.6 steps
+     Sensors/step: 8.42
+
+  iter   171/700  reward=-173.522
+  iter   172/700  reward=-182.393
+  iter   173/700  reward=-167.306
+  iter   174/700  reward=-182.768
+  iter   175/700  reward=-203.643
+  iter   176/700  reward=-188.030
+  iter   177/700  reward=-197.289
+  iter   178/700  reward=-216.326
+  iter   179/700  reward=-218.224
+  iter   180/700  reward=-200.677
+
+  ── EVAL @ iter 180 ──
+     Accuracy    : 0.7444  (74.44%)  [upstream metric; tracked-only 70.89%]
+     Reward      : -200.194 ± 162.328
+     Ep length   : 208.6 steps
+     Sensors/step: 8.22
+
+  ★ New best: 0.7444 (saved to ./agent_run1591_ppo/best)
+  iter   181/700  reward=-211.363
+  iter   182/700  reward=-209.165
+  iter   183/700  reward=-216.020
+  iter   184/700  reward=-192.804
+  iter   185/700  reward=-195.253
+  iter   186/700  reward=-195.968
+  iter   187/700  reward=-200.574
+  iter   188/700  reward=-186.469
+  iter   189/700  reward=-208.296
+  iter   190/700  reward=-214.573
+
+  ── EVAL @ iter 190 ──
+     Accuracy    : 0.7422  (74.22%)  [upstream metric; tracked-only 70.10%]
+     Reward      : -194.457 ± 167.952
+     Ep length   : 192.7 steps
+     Sensors/step: 8.32
+
+  iter   191/700  reward=-225.626
+  iter   192/700  reward=-216.094
+  iter   193/700  reward=-218.574
+  iter   194/700  reward=-202.288
+  iter   195/700  reward=-202.278
+  iter   196/700  reward=-202.081
+  iter   197/700  reward=-222.724
+  iter   198/700  reward=-205.283
+  iter   199/700  reward=-213.184
+  iter   200/700  reward=-208.678
+
+  ── EVAL @ iter 200 ──
+     Accuracy    : 0.7480  (74.80%)  [upstream metric; tracked-only 71.48%]
+     Reward      : -186.530 ± 159.918
+     Ep length   : 207.8 steps
+     Sensors/step: 8.09
+
+  ★ New best: 0.7480 (saved to ./agent_run1591_ppo/best)
+  iter   201/700  reward=-195.647
+  iter   202/700  reward=-195.958
+  iter   203/700  reward=-206.776
+  iter   204/700  reward=-191.407
+  iter   205/700  reward=-177.119
+  iter   206/700  reward=-167.567
+  iter   207/700  reward=-194.362
+  iter   208/700  reward=-190.625
+  iter   209/700  reward=-196.432
+  iter   210/700  reward=-196.964
+
+  ── EVAL @ iter 210 ──
+     Accuracy    : 0.7472  (74.72%)  [upstream metric; tracked-only 70.22%]
+     Reward      : -221.603 ± 190.210
+     Ep length   : 223.2 steps
+     Sensors/step: 8.27
+
+  iter   211/700  reward=-219.046
+  iter   212/700  reward=-194.108
+  iter   213/700  reward=-192.999
+  iter   214/700  reward=-204.779
+  iter   215/700  reward=-211.870
+  iter   216/700  reward=-234.743
+  iter   217/700  reward=-232.645
+  iter   218/700  reward=-240.801
+  iter   219/700  reward=-240.314
+  iter   220/700  reward=-199.609
+
+  ── EVAL @ iter 220 ──
+     Accuracy    : 0.7449  (74.49%)  [upstream metric; tracked-only 70.99%]
+     Reward      : -185.130 ± 154.036
+     Ep length   : 190.7 steps
+     Sensors/step: 8.25
+
+  iter   221/700  reward=-189.709
+  iter   222/700  reward=-162.967
+  iter   223/700  reward=-166.911
+  iter   224/700  reward=-171.172
+  iter   225/700  reward=-176.238
+  iter   226/700  reward=-179.809
+  iter   227/700  reward=-172.026
+  iter   228/700  reward=-160.687
+  iter   229/700  reward=-150.096
+  iter   230/700  reward=-169.806
+
+  ── EVAL @ iter 230 ──
+     Accuracy    : 0.7420  (74.20%)  [upstream metric; tracked-only 70.55%]
+     Reward      : -168.821 ± 157.060
+     Ep length   : 175.3 steps
+     Sensors/step: 8.25
+
+  iter   231/700  reward=-181.779
+  iter   232/700  reward=-203.110
+  iter   233/700  reward=-221.506
+  iter   234/700  reward=-219.459
+  iter   235/700  reward=-233.245
+  iter   236/700  reward=-219.970
+  iter   237/700  reward=-200.560
+  iter   238/700  reward=-199.388
+  iter   239/700  reward=-216.145
+  iter   240/700  reward=-223.404
+
+  ── EVAL @ iter 240 ──
+     Accuracy    : 0.7585  (75.85%)  [upstream metric; tracked-only 72.18%]
+     Reward      : -216.520 ± 191.366
+     Ep length   : 248.3 steps
+     Sensors/step: 8.07
+
+  ★ New best: 0.7585 (saved to ./agent_run1591_ppo/best)
+  iter   241/700  reward=-223.512
+  iter   242/700  reward=-212.527
+  iter   243/700  reward=-209.043
+  iter   244/700  reward=-199.155
+  iter   245/700  reward=-161.561
+  iter   246/700  reward=-171.733
+  iter   247/700  reward=-175.067
+*** SIGTERM received at time=1795127930 on cpu 5 ***
+PC: @     0x7a58c1402cdb  (unknown)  pybind11::detail::get_local_internals()
+    @     0x7a5998045cb0  (unknown)  (unknown)
+    @     0x573d678fa600  (unknown)  (unknown)
+[2026-11-19 17:38:50,086 E 3266418 3266418] logging.cc:474: *** SIGTERM received at time=1795127930 on cpu 5 ***
+[2026-11-19 17:38:50,086 E 3266418 3266418] logging.cc:474: PC: @     0x7a58c1402cdb  (unknown)  pybind11::detail::get_local_internals()
+[2026-11-19 17:38:50,089 E 3266418 3266418] logging.cc:474:     @     0x7a5998045cb0  (unknown)  (unknown)
+[2026-11-19 17:38:50,090 E 3266418 3267574] core_worker.cc:472: :info_message: Attempting to recover 1 lost objects by resubmitting their tasks or setting a new primary location from existing copies. To disable object reconstruction, set @ray.remote(max_retries=0).

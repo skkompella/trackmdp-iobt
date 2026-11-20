@@ -69,6 +69,7 @@ DEFAULTS = {
     "delta_f":             0.01,
     "restart_checkpoint":  None,      # warm restart: reload this policy on every alarm
     "restart":             None,      # "warm" (restart_checkpoint) | "cold" (initial random policy)
+    "gpus":                0,         # GPU share for the PPO learner (e.g. 0.25 lets 4 runs share one GPU)
     "plateau_patience":    None,      # also require this many iterations on a plateau
     "plateau_min_delta":   0.005,
     "max_iterations":      None,
@@ -310,7 +311,7 @@ def train(cfg, eval_only=False, checkpoint=None, save_dir_override=None, resume=
         .environment(grid_environment_rect, env_config=env_config)
         .framework("torch")
         .training(lr=cfg["lr"], grad_clip=30.0)
-        .resources(num_gpus=0)
+        .resources(num_gpus=cfg.get("gpus", 0))
         .env_runners(num_env_runners=cfg["num_workers"])
         .api_stack(
             enable_rl_module_and_learner=False,
@@ -528,7 +529,8 @@ def train(cfg, eval_only=False, checkpoint=None, save_dir_override=None, resume=
             if last:
                 print(f"  All open episodes finished; stopping at iteration {i}")
 
-        if i % cfg["eval_interval"] == 0 or last:
+        at_switch = bool(names) and model + 1 < len(names) and i == switch_at[model]
+        if i % cfg["eval_interval"] == 0 or last or at_switch:
             algo.save(os.path.abspath(current_dir))
             row = eval_row(i, f"EVAL @ iter {i}", reward_mean)
             metrics = row
@@ -673,6 +675,9 @@ Examples
                              "%(default)s = 0.5 points)")
     parser.add_argument("--max-iterations", type=int, default=None,
                         help="Hard cap for the plateau rule (default: none)")
+    parser.add_argument("--gpus", type=float, default=DEFAULTS["gpus"],
+                        help="GPU share for the PPO learner update (default 0 = CPU). "
+                             "Fractions let several runs share one GPU; the algorithm is unchanged")
     parser.add_argument("--eval-only",  action="store_true")
     parser.add_argument("--resume",     action="store_true",
                         help="Resume training from the latest checkpoint in save_dir.")
@@ -707,6 +712,7 @@ Examples
     cfg["plateau_patience"]    = args.plateau_patience
     cfg["plateau_min_delta"]   = args.plateau_min_delta
     cfg["max_iterations"]      = args.max_iterations
+    cfg["gpus"]                = args.gpus
     cfg["restart"]             = args.restart
     if args.restart and not args.detector:
         parser.error("--restart needs --detector")

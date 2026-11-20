@@ -187,7 +187,12 @@ Things to know when reading it:
 
 ## 6. Checkpoints and metric history
 
-`examples/training_grid_rect.py` does, at every evaluation (every 10 iterations):
+**Evaluation interval: every 20 iterations** (`--eval-interval 20`), 100 greedy
+episodes each, plus iteration 0, right before and right after every movement
+switch, and the final iteration. (Runs launched before 2026-11-19 evaluated every
+10 iterations; evaluation was ~30% of wall time.)
+
+`examples/training_grid_rect.py` does, at every evaluation:
 
 - saves the **current** checkpoint to `<save_dir>/current/`;
 - copies it to `<save_dir>/best/` when accuracy (§5) beats the best so far;
@@ -350,7 +355,8 @@ per-segment numbers directly comparable. 150 iterations ≈ 3,000 episodes ≈
 600k steps per model; for scale, run 1530 (one model, from scratch) reached 90%
 at iteration 70 and 98% at 140. Both runs use exactly this schedule.
 
-**Evaluation:** 100 greedy episodes every 10 iterations (as §5/§6), plus one at
+**Evaluation:** 100 greedy episodes every 20 iterations (§6; runs 1550–1573
+used 10), plus one at
 iteration 0, so the drop at each switch is visible. Per segment, report: the
 accuracy just before and just after the switch, and the iterations from the
 post-switch accuracy to 90 / 95 / 97 / 98 / 99% (first reached and stays above,

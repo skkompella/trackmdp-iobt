@@ -1,0 +1,1028 @@
+============================================================
+  TRACK-MDP  —  RECTANGULAR GRID TRAINING
+============================================================
+  Run number  : 1593
+  Grid        : 10 rows × 10 cols (100 cells)
+  Iterations  : 700
+  Eval every  : 20
+  Mode        : train + eval (from scratch)
+
+  Grid       : 10 rows × 10 cols  (100 cells)
+  num_trans  : 4
+  movement   : moore   max_sensors (k): 9   seed: 1   train ep cap: none   sensor budget: none
+  missing_state = 201
+  cum_probs  : [0.2817, 0.5633, 0.845, 0.995]
+2026-11-19 17:39:23,076	INFO worker.py:2013 -- Started a local Ray instance.
+/Users/sriharikompella/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/_private/worker.py:2052: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+2026-11-19 17:39:23,588	WARNING training_grid_rect.py:326 -- DeprecationWarning: `build` has been deprecated. Use `AlgorithmConfig.build_algo` instead. This will raise an error in the future!
+/Users/sriharikompella/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm.py:527: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+`UnifiedLogger` will be removed in Ray 2.7.
+  return UnifiedLogger(config, logdir, loggers=None)
+/Users/sriharikompella/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `JsonLogger interface is deprecated in favor of the `ray.tune.json.JsonLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/Users/sriharikompella/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `CSVLogger interface is deprecated in favor of the `ray.tune.csv.CSVLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+/Users/sriharikompella/trackmdp-iobt/track_mdp_env/lib/python3.10/site-packages/ray/tune/logger/unified.py:53: RayDeprecationWarning: This API is deprecated and may be removed in future Ray releases. You could suppress this warning by setting env variable PYTHONWARNINGS="ignore::DeprecationWarning"
+The `TBXLogger interface is deprecated in favor of the `ray.tune.tensorboardx.TBXLoggerCallback` interface and will be removed in Ray 2.7.
+  self._loggers.append(cls(self.config, self.logdir, self.trial))
+[2026-11-19 17:39:23,660 E 57605 1390966] core_worker.cc:2232: Actor with class name: 'RolloutWorker' and ID: '58d5765265e4609210df705b01000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+2026-11-19 17:39:28,039	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+Starting from checkpoint: /Users/sriharikompella/trackmdp-iobt/experiments/port_original/agent_run1500_ppo
+2026-11-19 17:39:28,060	INFO trainable.py:578 -- Restored on 127.0.0.1 from checkpoint: Checkpoint(filesystem=local, path=/Users/sriharikompella/trackmdp-iobt/experiments/port_original/agent_run1500_ppo)
+
+Training for 700 iterations (eval every 20) ...
+
+
+  >>> movement model O4 (model 0) active in 5 worker envs + eval env
+
+2026-11-19 17:39:28,070	WARNING training_grid_rect.py:133 -- DeprecationWarning: `compute_single_action` has been deprecated. `Algorithm.compute_single_action` should no longer be used. Get the RLModule instance through `Algorithm.get_module([module ID])`, then compute actions through `RLModule.forward_inference({'obs': [obs batch]})`. This will raise an error in the future!
+
+  ── EVAL @ iter 0 (before training) ──
+     Accuracy    : 0.7089  (70.89%)  [upstream metric; tracked-only 64.13%]
+     Reward      : -278.547 ± 318.716
+     Ep length   : 190.8 steps
+     Sensors/step: 9.29
+
+2026-11-19 17:39:54,176	WARNING train_ops.py:114 -- DeprecationWarning: `ray.rllib.execution.train_ops.multi_gpu_train_one_step` has been deprecated. This will raise an error in the future!
+  iter     1/700  reward=-267.285
+  iter     2/700  reward=-325.381
+  iter     3/700  reward=-349.139
+  iter     4/700  reward=-365.968
+  iter     5/700  reward=-335.280
+  iter     6/700  reward=-336.581
+  iter     7/700  reward=-347.344
+  iter     8/700  reward=-316.542
+  iter     9/700  reward=-316.904
+  iter    10/700  reward=-304.358
+  iter    11/700  reward=-319.784
+  iter    12/700  reward=-284.456
+  iter    13/700  reward=-267.578
+  iter    14/700  reward=-275.332
+  iter    15/700  reward=-278.883
+  iter    16/700  reward=-256.133
+  iter    17/700  reward=-244.695
+  iter    18/700  reward=-240.274
+  iter    19/700  reward=-220.348
+  iter    20/700  reward=-246.862
+
+  ── EVAL @ iter 20 ──
+     Accuracy    : 0.7175  (71.75%)  [upstream metric; tracked-only 64.54%]
+     Reward      : -260.242 ± 232.822
+     Ep length   : 180.9 steps
+     Sensors/step: 9.22
+
+  ★ New best: 0.7175 (saved to ./agent_run1593_ppo/best)
+  iter    21/700  reward=-258.941
+  iter    22/700  reward=-265.167
+  iter    23/700  reward=-252.210
+  iter    24/700  reward=-247.598
+  iter    25/700  reward=-277.388
+  iter    26/700  reward=-265.626
+  iter    27/700  reward=-274.870
+  iter    28/700  reward=-305.796
+  iter    29/700  reward=-263.113
+  iter    30/700  reward=-260.002
+  iter    31/700  reward=-277.350
+  iter    32/700  reward=-260.656
+  iter    33/700  reward=-261.405
+  iter    34/700  reward=-281.853
+  iter    35/700  reward=-295.787
+  iter    36/700  reward=-289.480
+  iter    37/700  reward=-280.264
+  iter    38/700  reward=-255.299
+  iter    39/700  reward=-262.460
+  iter    40/700  reward=-229.274
+
+  ── EVAL @ iter 40 ──
+     Accuracy    : 0.6977  (69.77%)  [upstream metric; tracked-only 62.95%]
+     Reward      : -299.853 ± 308.969
+     Ep length   : 205.4 steps
+     Sensors/step: 9.42
+
+  iter    41/700  reward=-233.898
+  iter    42/700  reward=-251.411
+  iter    43/700  reward=-259.000
+  iter    44/700  reward=-255.624
+  iter    45/700  reward=-249.911
+  iter    46/700  reward=-252.373
+  iter    47/700  reward=-255.605
+  iter    48/700  reward=-258.703
+  iter    49/700  reward=-255.054
+  iter    50/700  reward=-279.953
+  iter    51/700  reward=-261.585
+  iter    52/700  reward=-276.879
+  iter    53/700  reward=-274.820
+  iter    54/700  reward=-298.786
+  iter    55/700  reward=-293.246
+  iter    56/700  reward=-302.212
+  iter    57/700  reward=-302.129
+  iter    58/700  reward=-294.017
+  iter    59/700  reward=-280.461
+  iter    60/700  reward=-291.754
+
+  ── EVAL @ iter 60 ──
+     Accuracy    : 0.6988  (69.88%)  [upstream metric; tracked-only 64.18%]
+     Reward      : -259.385 ± 227.396
+     Ep length   : 192.8 steps
+     Sensors/step: 8.93
+
+  iter    61/700  reward=-293.258
+  iter    62/700  reward=-253.262
+  iter    63/700  reward=-261.862
+  iter    64/700  reward=-277.876
+  iter    65/700  reward=-248.362
+  iter    66/700  reward=-261.225
+  iter    67/700  reward=-285.735
+  iter    68/700  reward=-319.584
+  iter    69/700  reward=-308.044
+  iter    70/700  reward=-319.624
+  iter    71/700  reward=-294.865
+  iter    72/700  reward=-271.982
+  iter    73/700  reward=-242.595
+  iter    74/700  reward=-247.079
+  iter    75/700  reward=-246.142
+  iter    76/700  reward=-271.119
+  iter    77/700  reward=-280.101
+  iter    78/700  reward=-296.922
+  iter    79/700  reward=-277.110
+  iter    80/700  reward=-294.154
+
+  ── EVAL @ iter 80 ──
+     Accuracy    : 0.7171  (71.71%)  [upstream metric; tracked-only 65.56%]
+     Reward      : -280.253 ± 284.752
+     Ep length   : 216.2 steps
+     Sensors/step: 9.06
+
+  iter    81/700  reward=-271.850
+  iter    82/700  reward=-274.503
+  iter    83/700  reward=-266.893
+  iter    84/700  reward=-278.519
+  iter    85/700  reward=-270.465
+  iter    86/700  reward=-274.442
+  iter    87/700  reward=-291.355
+  iter    88/700  reward=-289.394
+  iter    89/700  reward=-299.647
+  iter    90/700  reward=-296.488
+  iter    91/700  reward=-291.536
+  iter    92/700  reward=-283.198
+  iter    93/700  reward=-273.276
+  iter    94/700  reward=-254.022
+  iter    95/700  reward=-240.364
+  iter    96/700  reward=-243.977
+  iter    97/700  reward=-262.176
+  iter    98/700  reward=-262.225
+  iter    99/700  reward=-281.589
+  iter   100/700  reward=-309.414
+
+  ── EVAL @ iter 100 ──
+     Accuracy    : 0.7112  (71.12%)  [upstream metric; tracked-only 66.12%]
+     Reward      : -264.650 ± 259.077
+     Ep length   : 215.1 steps
+     Sensors/step: 8.86
+
+  iter   101/700  reward=-290.832
+  iter   102/700  reward=-283.702
+  iter   103/700  reward=-241.921
+  iter   104/700  reward=-245.785
+  iter   105/700  reward=-251.381
+  iter   106/700  reward=-242.681
+  iter   107/700  reward=-242.015
+  iter   108/700  reward=-211.480
+  iter   109/700  reward=-197.288
+  iter   110/700  reward=-214.542
+  iter   111/700  reward=-235.040
+  iter   112/700  reward=-238.074
+  iter   113/700  reward=-245.847
+  iter   114/700  reward=-268.651
+  iter   115/700  reward=-257.878
+  iter   116/700  reward=-244.660
+  iter   117/700  reward=-247.772
+  iter   118/700  reward=-253.288
+  iter   119/700  reward=-252.095
+  iter   120/700  reward=-264.810
+
+  ── EVAL @ iter 120 ──
+     Accuracy    : 0.7218  (72.18%)  [upstream metric; tracked-only 65.35%]
+     Reward      : -280.596 ± 280.054
+     Ep length   : 215.4 steps
+     Sensors/step: 9.00
+
+  ★ New best: 0.7218 (saved to ./agent_run1593_ppo/best)
+  iter   121/700  reward=-292.268
+  iter   122/700  reward=-283.180
+  iter   123/700  reward=-316.138
+  iter   124/700  reward=-285.892
+  iter   125/700  reward=-253.310
+  iter   126/700  reward=-248.040
+  iter   127/700  reward=-252.868
+  iter   128/700  reward=-234.806
+  iter   129/700  reward=-247.428
+  iter   130/700  reward=-265.144
+  iter   131/700  reward=-255.494
+  iter   132/700  reward=-261.146
+  iter   133/700  reward=-249.832
+  iter   134/700  reward=-258.322
+  iter   135/700  reward=-244.244
+  iter   136/700  reward=-243.884
+  iter   137/700  reward=-260.510
+  iter   138/700  reward=-254.577
+  iter   139/700  reward=-285.776
+  iter   140/700  reward=-296.265
+
+  ── EVAL @ iter 140 ──
+     Accuracy    : 0.7141  (71.41%)  [upstream metric; tracked-only 66.85%]
+     Reward      : -244.002 ± 192.053
+     Ep length   : 209.3 steps
+     Sensors/step: 8.67
+
+  iter   141/700  reward=-296.962
+  iter   142/700  reward=-284.782
+  iter   143/700  reward=-260.585
+  iter   144/700  reward=-265.346
+  iter   145/700  reward=-256.322
+  iter   146/700  reward=-238.594
+  iter   147/700  reward=-258.703
+  iter   148/700  reward=-246.755
+  iter   149/700  reward=-220.438
+  iter   150/700  reward=-226.036
+  iter   151/700  reward=-208.051
+  iter   152/700  reward=-224.215
+  iter   153/700  reward=-223.808
+  iter   154/700  reward=-241.213
+  iter   155/700  reward=-229.908
+  iter   156/700  reward=-240.150
+  iter   157/700  reward=-218.060
+  iter   158/700  reward=-187.552
+  iter   159/700  reward=-205.911
+  iter   160/700  reward=-220.958
+
+  ── EVAL @ iter 160 ──
+     Accuracy    : 0.7283  (72.83%)  [upstream metric; tracked-only 67.58%]
+     Reward      : -197.601 ± 179.379
+     Ep length   : 174.7 steps
+     Sensors/step: 8.54
+
+  ★ New best: 0.7283 (saved to ./agent_run1593_ppo/best)
+  iter   161/700  reward=-212.286
+  iter   162/700  reward=-221.604
+  iter   163/700  reward=-242.002
+  iter   164/700  reward=-222.624
+  iter   165/700  reward=-239.218
+  iter   166/700  reward=-238.122
+  iter   167/700  reward=-245.964
+  iter   168/700  reward=-242.919
+  iter   169/700  reward=-217.728
+  iter   170/700  reward=-187.816
+  iter   171/700  reward=-174.847
+  iter   172/700  reward=-185.448
+  iter   173/700  reward=-172.339
+  iter   174/700  reward=-190.182
+  iter   175/700  reward=-210.531
+  iter   176/700  reward=-194.526
+  iter   177/700  reward=-208.002
+  iter   178/700  reward=-224.543
+  iter   179/700  reward=-225.759
+  iter   180/700  reward=-210.525
+
+  ── EVAL @ iter 180 ──
+     Accuracy    : 0.7457  (74.57%)  [upstream metric; tracked-only 69.68%]
+     Reward      : -209.318 ± 173.739
+     Ep length   : 202.8 steps
+     Sensors/step: 8.35
+
+  ★ New best: 0.7457 (saved to ./agent_run1593_ppo/best)
+  iter   181/700  reward=-225.226
+  iter   182/700  reward=-218.543
+  iter   183/700  reward=-228.338
+  iter   184/700  reward=-206.699
+  iter   185/700  reward=-207.276
+  iter   186/700  reward=-205.270
+  iter   187/700  reward=-206.318
+  iter   188/700  reward=-185.337
+  iter   189/700  reward=-206.761
+  iter   190/700  reward=-214.725
+  iter   191/700  reward=-224.538
+  iter   192/700  reward=-218.968
+  iter   193/700  reward=-229.424
+  iter   194/700  reward=-212.439
+  iter   195/700  reward=-217.081
+  iter   196/700  reward=-218.218
+  iter   197/700  reward=-239.689
+  iter   198/700  reward=-220.677
+  iter   199/700  reward=-228.328
+  iter   200/700  reward=-219.575
+
+  ── EVAL @ iter 200 ──
+     Accuracy    : 0.7444  (74.44%)  [upstream metric; tracked-only 70.00%]
+     Reward      : -195.372 ± 167.065
+     Ep length   : 192.2 steps
+     Sensors/step: 8.20
+
+  iter   201/700  reward=-203.145
+  iter   202/700  reward=-205.685
+  iter   203/700  reward=-214.826
+  iter   204/700  reward=-198.700
+  iter   205/700  reward=-184.921
+  iter   206/700  reward=-170.912
+  iter   207/700  reward=-202.488
+  iter   208/700  reward=-196.408
+  iter   209/700  reward=-203.954
+  iter   210/700  reward=-208.515
+  iter   211/700  reward=-228.393
+  iter   212/700  reward=-198.665
+  iter   213/700  reward=-200.104
+  iter   214/700  reward=-210.378
+  iter   215/700  reward=-213.548
+  iter   216/700  reward=-235.412
+  iter   217/700  reward=-231.648
+  iter   218/700  reward=-243.493
+  iter   219/700  reward=-237.658
+  iter   220/700  reward=-197.928
+
+  ── EVAL @ iter 220 ──
+     Accuracy    : 0.7507  (75.07%)  [upstream metric; tracked-only 71.28%]
+     Reward      : -191.000 ± 184.930
+     Ep length   : 198.3 steps
+     Sensors/step: 8.41
+
+  ★ New best: 0.7507 (saved to ./agent_run1593_ppo/best)
+  iter   221/700  reward=-191.112
+  iter   222/700  reward=-162.586
+  iter   223/700  reward=-163.052
+  iter   224/700  reward=-165.382
+  iter   225/700  reward=-167.603
+  iter   226/700  reward=-166.632
+  iter   227/700  reward=-165.854
+  iter   228/700  reward=-156.322
+  iter   229/700  reward=-149.078
+  iter   230/700  reward=-168.998
+  iter   231/700  reward=-182.609
+  iter   232/700  reward=-202.631
+  iter   233/700  reward=-218.697
+  iter   234/700  reward=-218.967
+  iter   235/700  reward=-232.150
+  iter   236/700  reward=-216.447
+  iter   237/700  reward=-196.252
+  iter   238/700  reward=-196.872
+  iter   239/700  reward=-214.558
+  iter   240/700  reward=-220.864
+
+  ── EVAL @ iter 240 ──
+     Accuracy    : 0.7644  (76.44%)  [upstream metric; tracked-only 72.49%]
+     Reward      : -147.930 ± 145.180
+     Ep length   : 162.0 steps
+     Sensors/step: 7.92
+
+  ★ New best: 0.7644 (saved to ./agent_run1593_ppo/best)
+  iter   241/700  reward=-219.563
+  iter   242/700  reward=-215.486
+  iter   243/700  reward=-212.590
+  iter   244/700  reward=-199.893
+  iter   245/700  reward=-164.526
+  iter   246/700  reward=-175.380
+  iter   247/700  reward=-173.012
+  iter   248/700  reward=-160.727
+  iter   249/700  reward=-171.632
+  iter   250/700  reward=-184.467
+  iter   251/700  reward=-177.555
+  iter   252/700  reward=-169.314
+  iter   253/700  reward=-181.763
+  iter   254/700  reward=-173.498
+  iter   255/700  reward=-181.069
+  iter   256/700  reward=-178.085
+  iter   257/700  reward=-182.200
+  iter   258/700  reward=-166.163
+  iter   259/700  reward=-158.284
+  iter   260/700  reward=-173.604
+
+  ── EVAL @ iter 260 ──
+     Accuracy    : 0.7683  (76.83%)  [upstream metric; tracked-only 72.33%]
+     Reward      : -161.905 ± 152.380
+     Ep length   : 181.5 steps
+     Sensors/step: 7.96
+
+  ★ New best: 0.7683 (saved to ./agent_run1593_ppo/best)
+  iter   261/700  reward=-182.830
+  iter   262/700  reward=-176.941
+  iter   263/700  reward=-182.377
+  iter   264/700  reward=-165.736
+  iter   265/700  reward=-158.601
+  iter   266/700  reward=-165.238
+  iter   267/700  reward=-165.557
+  iter   268/700  reward=-156.494
+  iter   269/700  reward=-167.738
+  iter   270/700  reward=-163.235
+  iter   271/700  reward=-161.854
+  iter   272/700  reward=-173.127
+  iter   273/700  reward=-171.446
+  iter   274/700  reward=-181.767
+  iter   275/700  reward=-186.204
+  iter   276/700  reward=-162.210
+  iter   277/700  reward=-147.790
+  iter   278/700  reward=-153.488
+  iter   279/700  reward=-148.729
+  iter   280/700  reward=-161.541
+
+  ── EVAL @ iter 280 ──
+     Accuracy    : 0.7640  (76.40%)  [upstream metric; tracked-only 73.75%]
+     Reward      : -156.133 ± 134.240
+     Ep length   : 199.2 steps
+     Sensors/step: 7.91
+
+  iter   281/700  reward=-152.790
+  iter   282/700  reward=-159.187
+  iter   283/700  reward=-158.398
+  iter   284/700  reward=-173.248
+  iter   285/700  reward=-172.945
+  iter   286/700  reward=-188.675
+  iter   287/700  reward=-192.846
+  iter   288/700  reward=-177.776
+  iter   289/700  reward=-161.349
+  iter   290/700  reward=-165.944
+  iter   291/700  reward=-163.145
+  iter   292/700  reward=-172.862
+  iter   293/700  reward=-178.368
+  iter   294/700  reward=-176.484
+  iter   295/700  reward=-187.011
+  iter   296/700  reward=-170.570
+  iter   297/700  reward=-147.165
+  iter   298/700  reward=-151.983
+  iter   299/700  reward=-145.736
+  iter   300/700  reward=-164.415
+
+  ── EVAL @ iter 300 ──
+     Accuracy    : 0.7681  (76.81%)  [upstream metric; tracked-only 73.67%]
+     Reward      : -146.084 ± 129.482
+     Ep length   : 177.8 steps
+     Sensors/step: 8.02
+
+  iter   301/700  reward=-180.641
+  iter   302/700  reward=-160.123
+  iter   303/700  reward=-172.447
+  iter   304/700  reward=-178.389
+  iter   305/700  reward=-162.716
+  iter   306/700  reward=-157.916
+  iter   307/700  reward=-159.331
+  iter   308/700  reward=-142.390
+  iter   309/700  reward=-149.265
+  iter   310/700  reward=-163.015
+  iter   311/700  reward=-165.903
+  iter   312/700  reward=-162.591
+  iter   313/700  reward=-176.586
+  iter   314/700  reward=-180.006
+  iter   315/700  reward=-177.614
+  iter   316/700  reward=-188.777
+  iter   317/700  reward=-191.118
+  iter   318/700  reward=-171.428
+  iter   319/700  reward=-165.276
+  iter   320/700  reward=-155.210
+
+  ── EVAL @ iter 320 ──
+     Accuracy    : 0.7689  (76.89%)  [upstream metric; tracked-only 73.49%]
+     Reward      : -152.546 ± 143.475
+     Ep length   : 185.1 steps
+     Sensors/step: 7.88
+
+  ★ New best: 0.7689 (saved to ./agent_run1593_ppo/best)
+  iter   321/700  reward=-167.928
+  iter   322/700  reward=-153.819
+  iter   323/700  reward=-164.666
+  iter   324/700  reward=-167.345
+  iter   325/700  reward=-162.217
+  iter   326/700  reward=-155.400
+  iter   327/700  reward=-162.542
+  iter   328/700  reward=-151.792
+  iter   329/700  reward=-152.427
+  iter   330/700  reward=-161.808
+  iter   331/700  reward=-152.312
+  iter   332/700  reward=-149.310
+  iter   333/700  reward=-157.213
+  iter   334/700  reward=-170.810
+  iter   335/700  reward=-170.113
+  iter   336/700  reward=-166.140
+  iter   337/700  reward=-164.518
+  iter   338/700  reward=-165.129
+  iter   339/700  reward=-155.414
+  iter   340/700  reward=-161.118
+
+  ── EVAL @ iter 340 ──
+     Accuracy    : 0.7702  (77.02%)  [upstream metric; tracked-only 75.06%]
+     Reward      : -130.558 ± 121.880
+     Ep length   : 182.6 steps
+     Sensors/step: 7.62
+
+  ★ New best: 0.7702 (saved to ./agent_run1593_ppo/best)
+  iter   341/700  reward=-166.645
+  iter   342/700  reward=-159.463
+  iter   343/700  reward=-180.904
+  iter   344/700  reward=-180.868
+  iter   345/700  reward=-164.672
+  iter   346/700  reward=-152.495
+  iter   347/700  reward=-141.650
+  iter   348/700  reward=-133.038
+  iter   349/700  reward=-133.471
+  iter   350/700  reward=-128.847
+  iter   351/700  reward=-139.843
+  iter   352/700  reward=-140.704
+  iter   353/700  reward=-133.031
+  iter   354/700  reward=-122.866
+  iter   355/700  reward=-124.878
+  iter   356/700  reward=-134.073
+  iter   357/700  reward=-131.566
+  iter   358/700  reward=-127.042
+  iter   359/700  reward=-133.140
+  iter   360/700  reward=-134.309
+
+  ── EVAL @ iter 360 ──
+     Accuracy    : 0.7722  (77.22%)  [upstream metric; tracked-only 74.80%]
+     Reward      : -149.156 ± 125.882
+     Ep length   : 208.6 steps
+     Sensors/step: 7.55
+
+  ★ New best: 0.7722 (saved to ./agent_run1593_ppo/best)
+  iter   361/700  reward=-137.224
+  iter   362/700  reward=-142.665
+  iter   363/700  reward=-143.446
+  iter   364/700  reward=-150.057
+  iter   365/700  reward=-147.028
+  iter   366/700  reward=-150.131
+  iter   367/700  reward=-164.126
+  iter   368/700  reward=-156.859
+  iter   369/700  reward=-152.517
+  iter   370/700  reward=-144.538
+  iter   371/700  reward=-143.259
+  iter   372/700  reward=-145.452
+  iter   373/700  reward=-151.647
+  iter   374/700  reward=-145.235
+  iter   375/700  reward=-153.332
+  iter   376/700  reward=-158.914
+  iter   377/700  reward=-144.947
+  iter   378/700  reward=-146.730
+  iter   379/700  reward=-153.801
+  iter   380/700  reward=-150.865
+
+  ── EVAL @ iter 380 ──
+     Accuracy    : 0.7808  (78.08%)  [upstream metric; tracked-only 75.83%]
+     Reward      : -127.464 ± 103.576
+     Ep length   : 192.7 steps
+     Sensors/step: 7.50
+
+  ★ New best: 0.7808 (saved to ./agent_run1593_ppo/best)
+  iter   381/700  reward=-163.992
+  iter   382/700  reward=-160.804
+  iter   383/700  reward=-152.106
+  iter   384/700  reward=-148.642
+  iter   385/700  reward=-140.141
+  iter   386/700  reward=-134.684
+  iter   387/700  reward=-124.835
+  iter   388/700  reward=-124.616
+  iter   389/700  reward=-130.262
+  iter   390/700  reward=-131.547
+  iter   391/700  reward=-134.875
+  iter   392/700  reward=-137.600
+  iter   393/700  reward=-122.821
+  iter   394/700  reward=-125.278
+  iter   395/700  reward=-140.008
+  iter   396/700  reward=-142.684
+  iter   397/700  reward=-144.174
+  iter   398/700  reward=-163.426
+  iter   399/700  reward=-176.188
+  iter   400/700  reward=-190.842
+
+  ── EVAL @ iter 400 ──
+     Accuracy    : 0.7921  (79.21%)  [upstream metric; tracked-only 77.42%]
+     Reward      : -125.977 ± 101.488
+     Ep length   : 207.8 steps
+     Sensors/step: 7.44
+
+  ★ New best: 0.7921 (saved to ./agent_run1593_ppo/best)
+  iter   401/700  reward=-186.407
+  iter   402/700  reward=-181.932
+  iter   403/700  reward=-160.567
+  iter   404/700  reward=-149.375
+  iter   405/700  reward=-136.479
+  iter   406/700  reward=-115.673
+  iter   407/700  reward=-125.137
+  iter   408/700  reward=-119.789
+  iter   409/700  reward=-128.004
+  iter   410/700  reward=-119.306
+  iter   411/700  reward=-123.763
+  iter   412/700  reward=-113.068
+  iter   413/700  reward=-110.228
+  iter   414/700  reward=-116.421
+  iter   415/700  reward=-121.544
+  iter   416/700  reward=-128.984
+  iter   417/700  reward=-140.914
+  iter   418/700  reward=-145.889
+  iter   419/700  reward=-143.522
+  iter   420/700  reward=-128.078
+
+  ── EVAL @ iter 420 ──
+     Accuracy    : 0.7949  (79.49%)  [upstream metric; tracked-only 76.80%]
+     Reward      : -142.844 ± 116.006
+     Ep length   : 223.2 steps
+     Sensors/step: 7.47
+
+  ★ New best: 0.7949 (saved to ./agent_run1593_ppo/best)
+  iter   421/700  reward=-133.055
+  iter   422/700  reward=-120.040
+  iter   423/700  reward=-132.236
+  iter   424/700  reward=-130.842
+  iter   425/700  reward=-132.960
+  iter   426/700  reward=-128.257
+  iter   427/700  reward=-116.411
+  iter   428/700  reward=-123.966
+  iter   429/700  reward=-119.946
+  iter   430/700  reward=-124.620
+  iter   431/700  reward=-135.091
+  iter   432/700  reward=-148.272
+  iter   433/700  reward=-148.735
+  iter   434/700  reward=-144.266
+  iter   435/700  reward=-144.997
+  iter   436/700  reward=-125.149
+  iter   437/700  reward=-127.011
+  iter   438/700  reward=-123.770
+  iter   439/700  reward=-122.817
+  iter   440/700  reward=-133.555
+
+  ── EVAL @ iter 440 ──
+     Accuracy    : 0.7864  (78.64%)  [upstream metric; tracked-only 77.05%]
+     Reward      : -111.183 ± 91.843
+     Ep length   : 190.7 steps
+     Sensors/step: 7.26
+
+  iter   441/700  reward=-130.815
+  iter   442/700  reward=-135.338
+  iter   443/700  reward=-128.525
+  iter   444/700  reward=-138.541
+  iter   445/700  reward=-133.997
+  iter   446/700  reward=-142.645
+  iter   447/700  reward=-139.592
+  iter   448/700  reward=-147.748
+  iter   449/700  reward=-147.014
+  iter   450/700  reward=-139.729
+  iter   451/700  reward=-148.513
+  iter   452/700  reward=-157.205
+  iter   453/700  reward=-158.892
+  iter   454/700  reward=-167.042
+  iter   455/700  reward=-162.580
+  iter   456/700  reward=-162.848
+  iter   457/700  reward=-149.945
+  iter   458/700  reward=-146.642
+  iter   459/700  reward=-138.152
+  iter   460/700  reward=-145.573
+
+  ── EVAL @ iter 460 ──
+     Accuracy    : 0.8014  (80.14%)  [upstream metric; tracked-only 77.67%]
+     Reward      : -107.173 ± 90.325
+     Ep length   : 175.3 steps
+     Sensors/step: 7.24
+
+  ★ New best: 0.8014 (saved to ./agent_run1593_ppo/best)
+  iter   461/700  reward=-142.206
+  iter   462/700  reward=-155.948
+  iter   463/700  reward=-152.289
+  iter   464/700  reward=-151.901
+  iter   465/700  reward=-150.008
+  iter   466/700  reward=-148.730
+  iter   467/700  reward=-143.262
+  iter   468/700  reward=-147.839
+  iter   469/700  reward=-143.140
+  iter   470/700  reward=-126.375
+  iter   471/700  reward=-134.084
+  iter   472/700  reward=-140.686
+  iter   473/700  reward=-141.192
+  iter   474/700  reward=-147.292
+  iter   475/700  reward=-147.513
+  iter   476/700  reward=-156.422
+  iter   477/700  reward=-164.415
+  iter   478/700  reward=-148.793
+  iter   479/700  reward=-142.560
+  iter   480/700  reward=-136.854
+
+  ── EVAL @ iter 480 ──
+     Accuracy    : 0.8173  (81.73%)  [upstream metric; tracked-only 79.09%]
+     Reward      : -130.378 ± 118.331
+     Ep length   : 248.3 steps
+     Sensors/step: 7.17
+
+  ★ New best: 0.8173 (saved to ./agent_run1593_ppo/best)
+  iter   481/700  reward=-138.209
+  iter   482/700  reward=-134.573
+  iter   483/700  reward=-140.084
+  iter   484/700  reward=-139.574
+  iter   485/700  reward=-140.109
+  iter   486/700  reward=-130.040
+  iter   487/700  reward=-128.216
+  iter   488/700  reward=-119.534
+  iter   489/700  reward=-125.869
+  iter   490/700  reward=-121.976
+  iter   491/700  reward=-129.363
+  iter   492/700  reward=-136.681
+  iter   493/700  reward=-140.076
+  iter   494/700  reward=-141.489
+  iter   495/700  reward=-136.620
+  iter   496/700  reward=-134.746
+  iter   497/700  reward=-113.091
+  iter   498/700  reward=-132.569
+  iter   499/700  reward=-138.861
+  iter   500/700  reward=-139.200
+
+  ── EVAL @ iter 500 ──
+     Accuracy    : 0.7981  (79.81%)  [upstream metric; tracked-only 77.51%]
+     Reward      : -108.608 ± 88.722
+     Ep length   : 179.8 steps
+     Sensors/step: 7.24
+
+  iter   501/700  reward=-131.459
+  iter   502/700  reward=-136.066
+  iter   503/700  reward=-131.375
+  iter   504/700  reward=-127.032
+  iter   505/700  reward=-128.692
+  iter   506/700  reward=-140.490
+  iter   507/700  reward=-137.420
+  iter   508/700  reward=-134.424
+  iter   509/700  reward=-146.708
+  iter   510/700  reward=-149.056
+  iter   511/700  reward=-154.630
+  iter   512/700  reward=-151.220
+  iter   513/700  reward=-150.986
+  iter   514/700  reward=-147.989
+  iter   515/700  reward=-142.558
+  iter   516/700  reward=-126.921
+  iter   517/700  reward=-131.992
+  iter   518/700  reward=-130.987
+  iter   519/700  reward=-134.595
+  iter   520/700  reward=-129.462
+
+  ── EVAL @ iter 520 ──
+     Accuracy    : 0.8109  (81.09%)  [upstream metric; tracked-only 78.66%]
+     Reward      : -105.798 ± 92.634
+     Ep length   : 186.1 steps
+     Sensors/step: 7.23
+
+  iter   521/700  reward=-135.157
+  iter   522/700  reward=-145.004
+  iter   523/700  reward=-140.850
+  iter   524/700  reward=-139.898
+  iter   525/700  reward=-144.304
+  iter   526/700  reward=-144.621
+  iter   527/700  reward=-148.951
+  iter   528/700  reward=-139.811
+  iter   529/700  reward=-135.037
+  iter   530/700  reward=-144.062
+  iter   531/700  reward=-141.135
+  iter   532/700  reward=-124.768
+  iter   533/700  reward=-130.198
+  iter   534/700  reward=-132.468
+  iter   535/700  reward=-127.329
+  iter   536/700  reward=-133.754
+  iter   537/700  reward=-140.643
+  iter   538/700  reward=-142.684
+  iter   539/700  reward=-135.453
+  iter   540/700  reward=-134.893
+
+  ── EVAL @ iter 540 ──
+     Accuracy    : 0.8080  (80.80%)  [upstream metric; tracked-only 78.70%]
+     Reward      : -100.653 ± 76.268
+     Ep length   : 184.9 steps
+     Sensors/step: 7.11
+
+  iter   541/700  reward=-126.390
+  iter   542/700  reward=-125.345
+  iter   543/700  reward=-128.699
+  iter   544/700  reward=-129.816
+  iter   545/700  reward=-127.676
+  iter   546/700  reward=-128.163
+  iter   547/700  reward=-125.074
+  iter   548/700  reward=-117.181
+  iter   549/700  reward=-110.002
+  iter   550/700  reward=-116.216
+  iter   551/700  reward=-112.765
+  iter   552/700  reward=-105.680
+  iter   553/700  reward=-117.100
+  iter   554/700  reward=-118.871
+  iter   555/700  reward=-122.260
+  iter   556/700  reward=-131.931
+  iter   557/700  reward=-132.907
+  iter   558/700  reward=-135.672
+  iter   559/700  reward=-128.366
+  iter   560/700  reward=-132.566
+
+  ── EVAL @ iter 560 ──
+     Accuracy    : 0.8101  (81.01%)  [upstream metric; tracked-only 78.42%]
+     Reward      : -97.440 ± 82.554
+     Ep length   : 176.7 steps
+     Sensors/step: 7.15
+
+  iter   561/700  reward=-130.700
+  iter   562/700  reward=-131.427
+  iter   563/700  reward=-134.761
+  iter   564/700  reward=-136.459
+  iter   565/700  reward=-137.136
+  iter   566/700  reward=-128.947
+  iter   567/700  reward=-125.867
+  iter   568/700  reward=-121.001
+  iter   569/700  reward=-130.026
+  iter   570/700  reward=-119.446
+  iter   571/700  reward=-118.724
+  iter   572/700  reward=-123.672
+  iter   573/700  reward=-123.963
+  iter   574/700  reward=-125.710
+  iter   575/700  reward=-128.124
+  iter   576/700  reward=-127.725
+  iter   577/700  reward=-118.446
+  iter   578/700  reward=-113.235
+  iter   579/700  reward=-106.999
+  iter   580/700  reward=-115.862
+
+  ── EVAL @ iter 580 ──
+     Accuracy    : 0.8113  (81.13%)  [upstream metric; tracked-only 78.85%]
+     Reward      : -94.847 ± 82.299
+     Ep length   : 188.4 steps
+     Sensors/step: 6.96
+
+  iter   581/700  reward=-111.553
+  iter   582/700  reward=-114.416
+  iter   583/700  reward=-110.798
+  iter   584/700  reward=-106.862
+  iter   585/700  reward=-115.033
+  iter   586/700  reward=-120.763
+  iter   587/700  reward=-123.466
+  iter   588/700  reward=-131.783
+  iter   589/700  reward=-132.323
+  iter   590/700  reward=-119.793
+  iter   591/700  reward=-122.616
+  iter   592/700  reward=-127.332
+  iter   593/700  reward=-123.633
+  iter   594/700  reward=-124.363
+  iter   595/700  reward=-127.898
+  iter   596/700  reward=-122.464
+  iter   597/700  reward=-119.602
+  iter   598/700  reward=-103.246
+  iter   599/700  reward= -96.929
+  iter   600/700  reward=-103.757
+
+  ── EVAL @ iter 600 ──
+     Accuracy    : 0.8182  (81.82%)  [upstream metric; tracked-only 80.28%]
+     Reward      : -84.986 ± 72.700
+     Ep length   : 178.3 steps
+     Sensors/step: 6.94
+
+  ★ New best: 0.8182 (saved to ./agent_run1593_ppo/best)
+  iter   601/700  reward=-106.705
+  iter   602/700  reward=-115.601
+  iter   603/700  reward=-123.571
+  iter   604/700  reward=-130.178
+  iter   605/700  reward=-128.112
+  iter   606/700  reward=-134.106
+  iter   607/700  reward=-131.947
+  iter   608/700  reward=-134.362
+  iter   609/700  reward=-130.379
+  iter   610/700  reward=-140.851
+  iter   611/700  reward=-121.405
+  iter   612/700  reward=-121.270
+  iter   613/700  reward=-118.747
+  iter   614/700  reward=-124.366
+  iter   615/700  reward=-117.372
+  iter   616/700  reward=-125.128
+  iter   617/700  reward=-130.692
+  iter   618/700  reward=-129.616
+  iter   619/700  reward=-115.195
+  iter   620/700  reward=-112.769
+
+  ── EVAL @ iter 620 ──
+     Accuracy    : 0.8252  (82.52%)  [upstream metric; tracked-only 80.58%]
+     Reward      : -78.373 ± 56.281
+     Ep length   : 172.4 steps
+     Sensors/step: 6.91
+
+  ★ New best: 0.8252 (saved to ./agent_run1593_ppo/best)
+  iter   621/700  reward=-112.979
+  iter   622/700  reward=-123.218
+  iter   623/700  reward=-118.874
+  iter   624/700  reward=-125.088
+  iter   625/700  reward=-126.402
+  iter   626/700  reward=-104.579
+  iter   627/700  reward=-100.474
+  iter   628/700  reward=-106.619
+  iter   629/700  reward=-118.946
+  iter   630/700  reward=-113.264
+  iter   631/700  reward=-116.991
+  iter   632/700  reward=-128.010
+  iter   633/700  reward=-134.347
+  iter   634/700  reward=-117.005
+  iter   635/700  reward=-119.010
+  iter   636/700  reward=-108.978
+  iter   637/700  reward=-100.944
+  iter   638/700  reward=-104.303
+  iter   639/700  reward=-102.433
+  iter   640/700  reward=-107.038
+
+  ── EVAL @ iter 640 ──
+     Accuracy    : 0.8051  (80.51%)  [upstream metric; tracked-only 79.57%]
+     Reward      : -98.890 ± 83.066
+     Ep length   : 191.7 steps
+     Sensors/step: 7.18
+
+  iter   641/700  reward=-108.257
+  iter   642/700  reward=-109.926
+  iter   643/700  reward=-111.965
+  iter   644/700  reward=-118.083
+  iter   645/700  reward=-110.336
+  iter   646/700  reward=-115.491
+  iter   647/700  reward=-116.429
+  iter   648/700  reward=-120.802
+  iter   649/700  reward=-117.791
+  iter   650/700  reward=-128.686
+  iter   651/700  reward=-124.288
+  iter   652/700  reward=-125.721
+  iter   653/700  reward=-130.626
+  iter   654/700  reward=-123.708
+  iter   655/700  reward=-115.166
+  iter   656/700  reward=-114.153
+  iter   657/700  reward=-107.596
+  iter   658/700  reward= -95.725
+  iter   659/700  reward=-100.317
+  iter   660/700  reward= -99.357
+
+  ── EVAL @ iter 660 ──
+     Accuracy    : 0.8153  (81.53%)  [upstream metric; tracked-only 80.36%]
+     Reward      : -73.940 ± 57.973
+     Ep length   : 156.1 steps
+     Sensors/step: 6.89
+
+  iter   661/700  reward=-102.308
+  iter   662/700  reward=-113.737
+  iter   663/700  reward=-112.804
+  iter   664/700  reward=-108.361
+  iter   665/700  reward=-109.566
+  iter   666/700  reward=-111.598
+  iter   667/700  reward= -99.979
+  iter   668/700  reward=-110.623
+  iter   669/700  reward=-108.198
+  iter   670/700  reward=-104.219
+  iter   671/700  reward=-110.714
+  iter   672/700  reward=-106.056
+  iter   673/700  reward= -97.993
+  iter   674/700  reward=-101.749
+  iter   675/700  reward=-102.758
+  iter   676/700  reward=-110.836
+  iter   677/700  reward=-114.390
+  iter   678/700  reward=-111.804
+  iter   679/700  reward=-110.818
+  iter   680/700  reward=-106.608
+
+  ── EVAL @ iter 680 ──
+     Accuracy    : 0.8259  (82.59%)  [upstream metric; tracked-only 80.92%]
+     Reward      : -84.194 ± 74.589
+     Ep length   : 195.5 steps
+     Sensors/step: 7.07
+
+  ★ New best: 0.8259 (saved to ./agent_run1593_ppo/best)
+  iter   681/700  reward= -83.464
+  iter   682/700  reward= -89.846
+  iter   683/700  reward= -89.650
+  iter   684/700  reward= -90.829
+  iter   685/700  reward= -96.430
+  iter   686/700  reward=-107.643
+  iter   687/700  reward=-107.496
+  iter   688/700  reward=-107.518
+  iter   689/700  reward=-108.672
+  iter   690/700  reward=-110.544
+  iter   691/700  reward=-118.759
+  iter   692/700  reward=-117.658
+  iter   693/700  reward=-119.893
+  iter   694/700  reward=-122.414
+  iter   695/700  reward=-115.913
+  iter   696/700  reward=-107.945
+  iter   697/700  reward=-102.740
+  iter   698/700  reward= -96.913
+  iter   699/700  reward=-103.537
+  iter   700/700  reward=-108.103
+  Stop rule met at iteration 700 (700 iterations); finishing 4 open episode(s)
+
+  ── EVAL @ iter 700 ──
+     Accuracy    : 0.8301  (83.01%)  [upstream metric; tracked-only 81.73%]
+     Reward      : -80.068 ± 63.881
+     Ep length   : 189.6 steps
+     Sensors/step: 6.87
+
+  ★ New best: 0.8301 (saved to ./agent_run1593_ppo/best)
+  iter   701/700  reward=-111.230
+  All open episodes finished; stopping at iteration 701
+
+  ── EVAL @ iter 701 ──
+     Accuracy    : 0.8180  (81.80%)  [upstream metric; tracked-only 79.69%]
+     Reward      : -97.753 ± 79.157
+     Ep length   : 219.4 steps
+     Sensors/step: 6.87
+
+
+  Best accuracy: 0.8301 (83.01%) at iteration 700  [tracked 81.73%, 6.87 sensors/step]
+  Best checkpoint   : ./agent_run1593_ppo/best
+  Current checkpoint: ./agent_run1593_ppo/current
+  Metric history    : ./agent_run1593_ppo/metrics_history.csv
